@@ -340,7 +340,7 @@ canvas#stage,#pads,#pads *{touch-action:none}
       </ul></details>
       <details><summary>羽蛇ミレイ（青・ディフェンダー）の技と特性</summary><ul>
         <li>スキル1「ひれ伏しなさい」：左足を軸に3回転しながら、中距離の敵に3連続攻撃（被ダメージ軽減を無視）。3回当たった敵は5秒の魅了石化（行動不能）。石化できなければ吹っ飛ばす。発動中はよろけ無効</li>
-        <li>スキル2「恋煩いの吐息」：ジャンプして大きなハートを6発前方へ、着地して遠距離へレーザーを1発。その中心が半球状に爆発し、中心にいる敵1体を5秒の魅了石化に、周りの敵にはダメージ（ゲッターには+100%・軽減無視）と吹っ飛ばし。発動中は無敵</li>
+        <li>スキル2「恋煩いの吐息」：小さくジャンプして大きなハートを6発前方へ。ハートが直撃した敵は5秒の魅了石化。着地して遠距離へレーザーを発射し、着弾点から広がる爆発で範囲内の敵にダメージ（ゲッターには+100%・軽減無視）と吹っ飛ばし（石化中の敵は吹っ飛ばない）。発動中は無敵</li>
         <li>スキル1で敵に当てると、自分の状態異常を解除し、3回だけ攻撃を無効化（再発動で3回に戻る）。残っている間は状態異常も無効で、背中に炎が灯る</li>
         <li>通常攻撃は手のひらから出す黄色いレーザー。1段目を長押し（連打は不可）すると、2段目が足から煙を出して上空へ消え、自チームのいちばん遠いお宝エリアへ降りる移動に変わる（なければ移動しない）。3段目は吹っ飛ばす</li>
         <li>お宝エリア内：よろけ・吹っ飛びなし、状態異常無効、被ダメージ-30%、通常攻撃+50%</li>
@@ -1793,7 +1793,6 @@ function inflictStone(o, seconds) {
   leaveCapture(o);
   o.stone = Math.max(o.stone || 0, seconds); o.faint = Math.max(o.faint, seconds); o.holding = false;
   if (o.state !== 'stun') o.state = 'faint';
-  heartRise(o.x, o.z, 6);
   if (near(o)) floatText(o.x, 3.4, o.z, '魅了石化！', 'big');
   return true;
 }
@@ -1815,7 +1814,6 @@ function makeStone(f) {
   const g = new T.Group(), m = mat(0x8f969f);
   f.own.push(m);
   mesh(box(1.5, 1.8, 1.1), m, g, 0, 1.5, 0); mesh(box(1.1, 0.9, 0.9), m, g, 0, 0.45, 0); mesh(box(0.85, 0.85, 0.85), m, g, 0, 2.7, 0);
-  const h = makeHeart(0xff7fb8, 1.6); h.position.y = 3.9; g.add(h);
   f.root.add(g); f.stoneG = g;
 }
 function makeHeart(color, k = 1) {
@@ -1836,13 +1834,37 @@ function laserBeam(a, b, w, life) {
   const m0 = mesh(bit(), own[0], root, 0, 0, 0, false), m1 = mesh(bit(), own[1], root, 0, 0, 0, false);
   blaze(root, life, k => { strut(m0, a, b, w * (1 - k * 0.6)); strut(m1, a, b, w * 0.4 * (1 - k)); own[0].opacity = 0.85 * (1 - k * k); }, own);
 }
-function halfDome(x, z, R) {
+// a fast yellow bolt that flies from the hand out to the burst point
+function snakeBolt(a, b, life) {
+  const root = new T.Group(), own = [glow(0xffe44a, 0.9), glow(0xffffff, 1)];
+  const m0 = mesh(bit(), own[0], root, 0, 0, 0, false), m1 = mesh(bit(), own[1], root, 0, 0, 0, false);
+  const at = t => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+  blaze(root, life, k => {
+    const head = clamp(k, 0, 1), tail = Math.max(0, head - 0.3);
+    strut(m0, at(tail), at(head), 1.0); strut(m1, at(tail), at(head), 0.42);
+    root.visible = k < 0.98;
+  }, own);
+}
+function domeShell(x, z, R, color, op, life) {
   const g = geo('halfDome', () => new T.SphereGeometry(1, 28, 14, 0, TAU, 0, Math.PI / 2));
-  [[0xffffff, 0.5, 1, 0.5], [0xff7fb8, 0.45, 0.82, 0.6]].forEach(([c, op, sc, life]) => {
-    const m = new T.Mesh(g, glow(c, op)); m.position.set(x, 0, z);
-    addFx(m, life, k => { const r = R * sc * (1 - Math.pow(1 - k, 3)) + 0.1; m.scale.set(r, r, r); m.material.opacity = op * (1 - k * k); });
-  });
-  shockwave(x, z, R, 0xffe44a, 0.5); dust(x, z, R * 0.6, 12);
+  const m = new T.Mesh(g, glow(color, op)); m.position.set(x, 0, z);
+  addFx(m, life, k => { const r = R * (1 - Math.pow(1 - k, 3)) + 0.1; m.scale.set(r, r * 0.9, r); m.material.opacity = op * (1 - k * k); });
+}
+// a heavy fiery burst that spreads from its centre into a dome, with a flash, shock rings, sparks, smoke and a scorch mark
+function snakeBlast(x, z, R) {
+  flare(x, 2.4, z, 3.8, [0xffffff, 0xffc83a, 0xff8a1f]);
+  domeShell(x, z, R * 0.55, 0xfff4b8, 0.95, 0.3);
+  domeShell(x, z, R * 0.85, 0xffa52e, 0.7, 0.5);
+  domeShell(x, z, R * 1.0, 0xc2411a, 0.45, 0.68);
+  domeShell(x, z, R * 1.08, 0xffffff, 0.22, 0.36);
+  shockwave(x, z, R * 1.2, 0xfff2b0, 0.5); shockwave(x, z, R * 0.7, 0xff9a2a, 0.4);
+  const col = new T.Mesh(cyl(1, 1, 1, 18), glow(0xfff4b8, 0.6)); col.position.set(x, 4, z);
+  addFx(col, 0.3, k => { const r = R * 0.22 * (1 - k * 0.6); col.scale.set(r, 14 * (0.4 + k), r); col.material.opacity = 0.6 * (1 - k); });
+  for (let i = 0; i < 48; i++) { const a = rand(0, TAU), sp = rand(5, 17); ember(x, 0.4, z, Math.cos(a) * sp, rand(5, 15), Math.sin(a) * sp, rand(0.5, 1.1), rand(0.5, 1.1)); }
+  for (let i = 0; i < 10; i++) { const a = rand(0, TAU), r = rand(0, R * 0.8); puff(x + Math.cos(a) * r, z + Math.sin(a) * r, rand(2, 3.6)); }
+  dust(x, z, R * 0.85, 18);
+  const sc = new T.Mesh(new T.CircleGeometry(1, 32), glow(0x18120d, 0.55)); sc.rotation.x = -Math.PI / 2; sc.position.set(x, 0.06, z);
+  addFx(sc, 2.6, k => { const r = R * 0.75 * Math.min(1, k * 8 + 0.2); sc.scale.set(r, r, r); sc.material.opacity = 0.55 * (1 - k); });
 }
 // the palm held out, a yellow laser slanting down onto the floor, a little smoke where it lands
 function snakeLaser(f, reach, heavy) {
@@ -1854,22 +1876,30 @@ function smallHeart(f) {
   const h = makeHeart(0xff9fcb, 0.45), a = rand(0, TAU), r = rand(0.7, 1.1), dy = rand(1.5, 2.4);
   addFx(h, 0.5, k => { const aa = a + k * 2; h.position.set(f.x + Math.cos(aa) * r, dy + (f.lift || 0) + k * 0.4, f.z + Math.sin(aa) * r); h.scale.setScalar(1 - k * 0.4); h.rotation.y = clock * 6; });
 }
-// one of six big hollow hearts sent straight ahead, the hands joined in front of the body
+// one of six big hollow hearts sent straight ahead, the hands joined in front of the body; a heart that strikes an enemy turns it to stone
 function snakeHeart(f, i) {
   const fx = Math.sin(f.face), fz = Math.cos(f.face), lx = Math.cos(f.face), lz = -Math.sin(f.face);
-  const side = ((i % 3) - 1) * 1.5, x0 = f.x + fx * 1.2 + lx * side, z0 = f.z + fz * 1.2 + lz * side, y0 = 1.8 + (f.lift || 0) + (i % 2 ? 0.7 : -0.1);
+  const side = ((i % 3) - 1) * 1.5, x0 = f.x + fx * 1.2 + lx * side, z0 = f.z + fz * 1.2 + lz * side, y0 = 1.5 + (f.lift || 0) + (i % 2 ? 0.6 : -0.1);
+  const e = { x0, z0, fx, fz, age: 0, x: x0 + fx, z: z0 + fz, done: false };
+  f.hearts.push(e);
   const h = heartOutline(i % 2 ? 0xff7fb8 : 0xffb0d4, 2.2); h.rotation.y = f.face;
-  addFx(h, 0.8, k => { const L = 1 + k * 28; h.position.set(x0 + fx * L, y0 - k * 0.8, z0 + fz * L); h.scale.setScalar(1 - 0.25 * k * k); });
+  addFx(h, 0.8, k => { if (e.done) { h.visible = false; return; } const L = 1 + k * 28; h.position.set(x0 + fx * L, y0 - k * 0.6, z0 + fz * L); h.scale.setScalar(1 - 0.2 * k * k); });
   flare(x0, y0, z0, 0.6, [0xffffff, 0xff7fb8, 0xffc2e0]);
 }
-function heartRise(x, z, n) {
-  for (let i = 0; i < n; i++) {
-    const h = makeHeart(i % 2 ? 0xff7fb8 : 0xffc2e0, 0.9), a = rand(0, TAU), r = rand(0.2, 1.1), y0 = rand(0.8, 2);
-    h.position.set(x + Math.cos(a) * r, y0, z + Math.sin(a) * r);
-    addFx(h, 0.9 + i * 0.05, k => { h.position.y = y0 + k * 2.2; h.rotation.y = k * 9; h.scale.setScalar(1 - k * 0.5); });
+function snakeHeartsTick(f, dt) {
+  for (const e of f.hearts) {
+    if (e.done) continue;
+    e.age += dt;
+    if (e.age >= 0.8) { e.done = true; continue; }
+    const L = 1 + e.age / 0.8 * 28; e.x = e.x0 + e.fx * L; e.z = e.z0 + e.fz * L;
+    for (const o of F) {
+      if (o.team === f.team || !targetable(o) || o.stone > 0 || Math.hypot(o.x - e.x, o.z - e.z) > 2 + o.r || covered(f, o)) continue;
+      e.done = true; flare(e.x, 1.8, e.z, 1.2, [0xffffff, 0xff7fb8, 0xffc2e0]);
+      inflictStone(o, 5); break;
+    }
   }
+  f.hearts = f.hearts.filter(e => !e.done);
 }
-// the first skill: three spins on the left foot with the right leg swung round; those hit by all three turn to stone, those who cannot are blown away
 function snakeSkill1(f) {
   f.s1 = f.d.cd1; f.state = 'skill1'; f.el = 0; f.hit = false; f.shot = 0; f.hitAt = f.human ? 0.2 : 0.4; f.t = f.hitAt + SNAKE_S1.gap * 3 + 0.25;
   f.skHeal = true; f.s1Hit = false; f.hitMap = new Map();
@@ -1907,8 +1937,8 @@ function snakeKick(f, i) {
 // then a landing and one long laser whose centre bursts in a dome
 function snakeSkill2(f) {
   const lead = f.human ? 0 : 0.2;
-  f.s2 = f.d.cd2; f.state = 'skill2'; f.el = 0; f.hit = false; f.tf = 0.55 + lead; f.hitAt = f.tf + 0.8; f.t = f.hitAt + 0.5; f.skHeal = true;
-  f.aimed = false; f.hn = 0; f.sh = 0;
+  f.s2 = f.d.cd2; f.state = 'skill2'; f.el = 0; f.hit = false; f.tf = 0.55 + lead; f.hitAt = f.tf + 0.8; f.t = f.hitAt + 0.8; f.skHeal = true;
+  f.aimed = false; f.hn = 0; f.sh = 0; f.boom = false; f.hearts = [];
   f.mark = aim(f, SNAKE_S2_RANGE, true);
   if (mine(f)) banner('恋煩いの吐息', '#ff7fb8'); else say(f, '恋煩いの吐息', 'big');
   if (near(f)) sfx.grab();
@@ -1916,11 +1946,8 @@ function snakeSkill2(f) {
 }
 function snakeBreath(f) {
   const cx = f.cx, cz = f.cz, R = SNAKE_S2_R;
-  laserBeam(hakiHand(f, -0.45, 1.4, 1.4)(), [cx, 0.4, cz], 1.0, 0.45);
-  halfDome(cx, cz, R); flare(cx, 1.8, cz, 2.2, [0xffffff, 0xff7fb8, 0xffc2e0]);
-  if (near(f)) { sfx.slam(); shake = Math.max(shake, 0.4); }
-  let foe = null, bd = 1e9;
-  for (const o of F) { if (o.team === f.team || !targetable(o)) continue; const d = Math.hypot(o.x - cx, o.z - cz) - (o === f.mark ? 3 : 0); if (d <= R && d < bd) { bd = d; foe = o; } }
+  snakeBlast(cx, cz, R);
+  if (near(f)) { sfx.slam(); shake = Math.max(shake, 0.5); }
   const covers = q => Math.hypot(q.x - cx, q.z - cz) <= R + q.r && !covered(f, q);
   for (const o of F) {
     if (o.team === f.team) continue;
@@ -1928,21 +1955,14 @@ function snakeBreath(f) {
     if (!targetable(o) || !covers(o)) continue;
     const dx = o.x - f.x, dz = o.z - f.z, amount = SNAKE_S2_HIT * (styleOf(o) === 'getter' ? 2 : 1);
     const opt = { kind: 'skill2', pierce: true, ignoreDef: true, from: f };
-    if (o === foe) {
-      if (damage(o, amount, f, dx * 0.1, dz * 0.1, 'stun', { ...opt, still: true }) > 0 && alive(o) && !inflictStone(o, 5) && o.state !== 'down' && o.state !== 'blown') damage(o, 1, f, dx, dz, 'blown', { ...opt, launch: 17 });
-    } else damage(o, amount, f, dx, dz, 'blown', { ...opt, launch: 18 });
+    // one already turned to stone by a heart is hurt but not blown away
+    if (o.stone > 0) damage(o, amount, f, dx * 0.1, dz * 0.1, 'stun', { ...opt, still: true });
+    else damage(o, amount, f, dx, dz, 'blown', { ...opt, launch: 18 });
   }
 }
 // holding the first normal attack (not mashing it) turns the second into a rise into the sky and a drop at the farthest treasure area of her team
 function snakeDash(f, t) {
   f.dashTo = t; f.state = 'sdash'; f.el = 0; f.lastAtk = -9; f.step = 0; f.kept = false; f.face = angTo(f, t); f.moved = false; f.lift = 0; f.inv = Math.max(f.inv, 1.6);
-  if (near(f)) sfx.dash();
-  return true;
-}
-// holding the first normal attack turns the second into a dash to the farthest treasure area of her team
-function snakeDash(f, t) {
-  f.dashTo = t; f.state = 'sdash'; f.el = 0; f.lastAtk = -9; f.step = 0; f.kept = false; f.face = angTo(f, t);
-  speedLines(f.x, f.z, f.face, Math.min(dist(f, t), 14));
   if (near(f)) sfx.dash();
   return true;
 }
@@ -1996,7 +2016,8 @@ function attack(f) {
   if (f.role === 'snake') {
     const st = clock - f.lastAtk < 0.85 ? (f.step + 1) % 3 : 0;
     if (st === 0) f.kept = f.human ? f.atkHeld : (f.hp < f.max * 0.4 && R() < 0.5);
-    if (st === 1 && (f.human ? f.atkHeld && (f.atkHeldT || 0) >= 0.25 : f.kept)) { const t = farTre(f); if (t && dist(f, t) > 3) return snakeDash(f, t); }
+    if (f.human) { if (f.atkHeld && (f.atkHeldT || 0) >= 0.25) { const t = farTre(f); if (t && dist(f, t) > 3) { f.atkHeldT = 0; f.relock = true; return snakeDash(f, t); } } }
+    else if (st === 1 && f.kept) { const t = farTre(f); if (t && dist(f, t) > 3) return snakeDash(f, t); }
   }
   const wave = f.role === 'flame' && flameOn(f), count = wave ? 2 : 3;
   f.step = clock - f.lastAtk < 0.85 ? (f.step + 1) % count : 0;
@@ -3537,12 +3558,15 @@ function updateFighter(f, dt) {
     }
     if (f.el < f.tf && (f.sh -= dt) <= 0) { f.sh = 0.09; smallHeart(f); }
     while (f.aimed && f.hn < 6 && f.el >= f.tf + f.hn * 0.09) snakeHeart(f, f.hn++);
-    const air = f.hitAt - 0.15; f.lift = f.el < air ? 3.2 * Math.sin(clamp(f.el / air, 0, 1) * Math.PI) : 0;
-    if (!f.hit && f.el >= f.hitAt) { f.hit = true; snakeBreath(f); }
+    snakeHeartsTick(f, dt);
+    const air = f.hitAt - 0.15; f.lift = f.el < air ? 1.2 * Math.sin(clamp(f.el / air, 0, 1) * Math.PI) : 0;
+    if (!f.hit && f.el >= f.hitAt) { f.hit = true; snakeBolt(hakiHand(f, -0.45, 1.4, 1.4)(), [f.cx, 0.6, f.cz], 0.26); }
+    if (f.hit && !f.boom && f.el >= f.hitAt + 0.25) { f.boom = true; snakeBreath(f); }
     if (f.t <= 0 && f.state === 'skill2') { f.state = 'free'; f.lift = 0; }
   } else if (f.state === 'sdash') {
     f.el += dt; f.inv = Math.max(f.inv, 0.2);
     const t = f.dashTo;
+    if (t && f.el >= 0.5 && !f.moved) { f.moved = true; f.x = t.x + 2.2; f.z = t.z; constrain(f); }
     if (!t) { f.state = 'free'; f.lift = 0; }
     else if (f.el < 0.5) {
       f.lift = 60 * Math.pow(f.el / 0.5, 2);
@@ -4561,7 +4585,7 @@ function animate(f, dt) {
   f.model.position.y = y;
   if (f.aura) animateFire(f, dt);
   if (f.wind) animateGale(f, dt);
-  if (f.stone > 0) { if (!f.stoneG) makeStone(f); f.stoneG.visible = true; const h = f.stoneG.children[3]; h.rotation.y = clock * 3; h.position.y = 3.9 + Math.sin(clock * 4) * 0.15; f.model.visible = false; }
+  if (f.stone > 0) { if (!f.stoneG) makeStone(f); f.stoneG.visible = true; f.model.visible = false; }
   else { if (f.stoneG) f.stoneG.visible = false; f.model.visible = true; }
   f.stars.visible = f.faint > 0 && !(f.vib > 0) && !(f.stone > 0); f.stars.rotation.y = clock * 5;
   f.model.rotation.x += (tilt - f.model.rotation.x) * Math.min(1, dt * 16);
