@@ -220,9 +220,14 @@ button:disabled{opacity:.4;cursor:default}
 .plate .nm{position:absolute;left:0;right:0;top:-15px;text-align:center;font:700 11px var(--body);font-style:normal;white-space:nowrap;text-shadow:0 0 3px #000,0 1px 2px #000}
 .plate.self>.badge,.plate.self>b,.plate.self>s{visibility:hidden}
 .plate .talk{position:absolute;left:50%;bottom:calc(100% + 16px);transform:translateX(-50%);padding:2px 10px;background:#fff;color:#111;border-radius:10px;font-size:12px;white-space:nowrap;quotes:none}
-#stampBtn{pointer-events:auto;display:block;margin:4px 0 0 auto;width:40px;height:34px;font-size:18px;padding:0}
-#stamps{pointer-events:auto;display:flex;flex-direction:column;gap:4px;margin-top:4px;align-items:flex-end}
-#stamps button{padding:5px 10px;font-size:12px}
+#stampBtn{pointer-events:auto;width:40px;height:36px;font-size:18px;line-height:1;padding:0}
+#stamps{pointer-events:auto;display:grid;grid-template-columns:repeat(4,56px);grid-auto-rows:50px;gap:4px;margin-top:6px;padding:6px;width:max-content;margin-left:auto;background:#0b1626ee;border:2px solid var(--line);border-radius:4px}
+#stamps button,#stampPick button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:2px;font:700 9px/1.1 var(--body);border-radius:4px;color:var(--ink);background:#2a3340;border:1px solid #6b7686}
+#stamps button i,#stampPick button i{font-style:normal;font-size:16px;line-height:1}
+#stamps button:empty{visibility:hidden}
+#stampPick{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;max-height:200px;overflow:auto;padding:4px}
+#stampPick button{min-height:46px}
+#stampPick button.on{background:#7a5a10;border-color:var(--gold);color:#fff}
 
 html,body,#game{touch-action:manipulation}
 canvas#stage,#pads,#pads *{touch-action:none}
@@ -251,14 +256,14 @@ canvas#stage,#pads,#pads *{touch-action:none}
       <div id="gauges" title="お宝ゲージ"></div>
     </div>
     <div id="feed"></div>
-    <div class="cl" id="mapWrap"><canvas id="map" width="200" height="280" aria-label="マップ"></canvas><button id="stampBtn" aria-label="スタンプ">💬</button><div id="stamps" hidden></div></div>
+    <div class="cl" id="mapWrap"><canvas id="map" width="200" height="280" aria-label="マップ"></canvas><div id="stamps" hidden></div></div>
     <div id="capBox" hidden><span id="capText"></span><s><i></i><em><i></i></em></s><div class="crewRow"><div class="crew" id="capCrew"><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u></div><span id="capSpeed"></span></div></div>
     <div id="notice" hidden></div>
     <div class="cl" id="bottom">
       <div id="myScore"><span>スコア</span><b id="score">0</b></div>
       <div id="status"></div>
       <div class="life"><span id="myBadge"></span><span class="no">1</span><div id="hpBar"><i></i><span id="hpText"></span></div></div>
-      <button id="menuBtn" aria-label="メニュー">≡</button>
+      <button id="menuBtn" aria-label="メニュー">≡</button><button id="stampBtn" aria-label="スタンプ">💬</button>
     </div>
     <div id="respawn" hidden></div>
     <div id="stick"><div id="stickBase">
@@ -288,6 +293,8 @@ canvas#stage,#pads,#pads *{touch-action:none}
           <button class="main" id="joinBtn">部屋に入る</button>
           <button class="sub" id="createBtn" hidden>この合言葉で部屋を作る</button>
         </div>
+        <button class="sub" id="stampPickBtn" type="button">スタンプを選ぶ（<span id="stampCount">8</span>/8）</button>
+        <div id="stampPick" hidden></div>
         <p id="joinMsg" role="status"></p>
       </div>
       <p>旗は最初すべて白。旗を抜くとゲージ30%で自チームのお宝になります。握れるのは1人で、仲間がエリアにいるほど速く抜けます。味方のお宝は、敵のいないエリアに味方がいる間だけ回復します。ゲージを削り切ると敵の旗を引き抜いて自分の旗を刺し（この間は無敵）、そのあと1秒は何もできません（無敵ではありません）。人がいない枠はNPCが入ります（毎試合ランダム）。樽や木箱はスキルを防ぎます。3分後に旗が多いチームの勝ち、5本すべて取れば即勝利です。体力は肉で回復します。敵の攻撃に合わせて回避すると「ジャスト回避」になり、無敵が1秒延びます。</p>
@@ -4411,19 +4418,55 @@ $('menuBtn').addEventListener('click', e => { e.currentTarget.blur(); toggleMenu
 $('muteBtn').addEventListener('click', e => { muted = !muted; e.currentTarget.textContent = muted ? '音：OFF' : '音：ON'; });
 
 /* ---------- stamps ---------- */
-const STAMPS = ['よろしく！', 'ナイス！', '助けて！', 'ありがとう！'];
-STAMPS.forEach((label_, i) => {
-  const b = document.createElement('button');
-  b.textContent = label_;
-  b.addEventListener('click', () => { if (link) link.send({ t: 'stamp', i }); $('stamps').hidden = true; });
-  $('stamps').appendChild(b);
-});
+const STAMPS = [
+  ['⭐','ドンマイ！'],['💦','うわー！'],['✦','散らばろう！'],['🌀','裏取りに注意！'],['💧','ごめーん！'],['⚡','助けて！'],
+  ['🙏','よろしく！'],['🛡️','守ります！'],['💪','任せろ！'],['🎁','お宝を守ろう！'],['✨','お疲れ様！'],['⭕','了解！'],
+  ['📍','集まって！'],['⚠️','敵注意！'],['↗️','いくぞー！'],['⚔️','攻めます！'],['👍','Good Job！'],['👍','やるねぇ！'],
+  ['🚩','お宝を取ろう！'],['✴️','攻めよう！'],['🔗','コンボをつなごう！'],
+  ['😠',''],['💛',''],['😄',''],['😲',''],['😢','']
+];
+const stampText = i => STAMPS[i] ? (STAMPS[i][0] + (STAMPS[i][1] ? ' ' + STAMPS[i][1] : '')) : '';
+let myStamps = [6, 16, 5, 11, 4, 0, 13, 15];   // eight chosen on the title screen (indexes into STAMPS)
+try { const s = JSON.parse(localStorage.getItem('hoshikudaki-online-stamps') || 'null'); if (Array.isArray(s) && s.length && s.length <= 8 && s.every(i => STAMPS[i])) myStamps = s; } catch (e) {}
+function stampBtnEl(i) {
+  const b = document.createElement('button'); b.type = 'button';
+  const ic = document.createElement('i'); ic.textContent = STAMPS[i][0]; b.appendChild(ic);
+  if (STAMPS[i][1]) b.appendChild(document.createTextNode(STAMPS[i][1]));
+  return b;
+}
+function drawStampTray() {
+  const tray = $('stamps'); tray.textContent = '';
+  for (let k = 0; k < 8; k++) {
+    if (k >= myStamps.length) { tray.appendChild(document.createElement('button')); continue; }
+    const i = myStamps[k], b = stampBtnEl(i);
+    b.addEventListener('click', () => { if (link) link.send({ t: 'stamp', i }); tray.hidden = true; });
+    tray.appendChild(b);
+  }
+}
+function drawStampPick() {
+  const box = $('stampPick'); box.textContent = '';
+  STAMPS.forEach((_, i) => {
+    const b = stampBtnEl(i); if (myStamps.includes(i)) b.classList.add('on');
+    b.addEventListener('click', () => {
+      const at = myStamps.indexOf(i);
+      if (at >= 0) { if (myStamps.length > 1) myStamps.splice(at, 1); }
+      else if (myStamps.length < 8) myStamps.push(i);
+      else return;
+      try { localStorage.setItem('hoshikudaki-online-stamps', JSON.stringify(myStamps)); } catch (e) {}
+      $('stampCount').textContent = myStamps.length; drawStampPick(); drawStampTray();
+    });
+    box.appendChild(b);
+  });
+}
+$('stampCount').textContent = myStamps.length;
+drawStampPick(); drawStampTray();
+$('stampPickBtn').addEventListener('click', () => { $('stampPick').hidden = !$('stampPick').hidden; });
 $('stampBtn').addEventListener('click', e => { e.currentTarget.blur(); $('stamps').hidden = !$('stamps').hidden; });
 function showStamp(seat, i) {
   const f = F[seat];
   if (!f || !STAMPS[i] || !(inMatch() || state === 'ending')) return;
-  f.stamp = { text: STAMPS[i], until: performance.now() + 2500 };
-  feed(`${f === P ? 'あなた' : f.name}「${STAMPS[i]}」`, f.team);
+  f.stamp = { text: stampText(i), until: performance.now() + 2500 };
+  feed(`${f === P ? 'あなた' : f.name}「${stampText(i)}」`, f.team);
 }
 
 // character picker, skill buttons and attribute chart
