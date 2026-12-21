@@ -148,6 +148,10 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .pad small{position:absolute;z-index:2;bottom:-7px;font-size:10px;padding:0 6px;background:#111d;border-radius:8px;white-space:nowrap;pointer-events:none}
 .pad.on{filter:brightness(1.6)}
 .pad.off{filter:grayscale(1) brightness(.6)}
+.pad.sealed{filter:grayscale(1) brightness(.6)}
+.pad.sealed::before{content:"✕";position:absolute;inset:0;display:grid;place-items:center;font:900 46px/1 sans-serif;color:#ff2a2a;text-shadow:0 0 4px #000,0 0 2px #000;z-index:3;pointer-events:none}
+.face[data-form]::before{content:"⇅";position:absolute;left:2px;bottom:8px;font:700 13px/1 sans-serif;color:#9fe6ff;text-shadow:0 0 3px #000,0 1px 0 #000;z-index:2}
+.face[data-form=beast]::before{content:"✦";color:#c4b5ff}
 .pad.counter{border-color:#fff;background:radial-gradient(circle,#ffe27a,#c43d0c 75%);animation:glow .6s infinite alternate}
 #pAtk{width:100px;height:100px;right:20px;bottom:11px}
 #pS1{width:66px;height:66px;right:103px;bottom:104px}
@@ -355,6 +359,19 @@ canvas#stage,#pads,#pads *{touch-action:none}
         <li>敵のスキルを受けた：敵の攻撃アップ解除＋攻撃-30%（10秒・重複なし）／強化中の敵から攻撃された：敵の強化を解除し、その攻撃の状態異常を無効</li>
         <li>自分のいるお宝エリアを敵に奪取され始めた：スキル1の待ち時間-50%＆体力50%回復／ゲッターに攻撃：敵の防御アップを解除／スキルで攻撃：体力5%回復</li>
       </ul></details>
+      <details><summary>豹牙ガルド（青・ゲッター／覚醒でアタッカー）の技と特性</summary><ul>
+        <li>通常攻撃の1段目を長押しすると2段目が変化し、攻撃後に変身／解除。変身：アタッカーになり攻撃+30%（20秒）／解除：ゲッターに戻り移動速度+10%（20秒）（どちらも重複なし）。ゲッターの顔アイコンは⇅、アタッカーは✦</li>
+        <li>ゲッター スキル1「嵐脚」：ボタンを押している間、自分にだけ見えるマーカーを動かせる。離す（3秒で自動・距離は無制限）とマーカーへ移動し、高く跳んで蹴り下ろし、範囲内の敵の残り体力の70%の割合ダメージ＋吹っ飛ばし（発動中よろけ無効）</li>
+        <li>ゲッター スキル2「剃刀」：縦・横・斜めにジグザグに進んで遠い敵へ突進（無敵）。使うと移動速度+20%（10秒）＆体力20%回復</li>
+        <li>アタッカー スキル1「手銃」：遠い敵へ移動して突き刺す。防御無視、体力70%以上の敵に固定3000追加、25秒の爪痕（発動中よろけ無効）</li>
+        <li>アタッカー スキル2「六王銃」：遠距離の範囲へ2段攻撃（2段目は2倍・吹っ飛ばし）。防御無視、爪痕の敵に固定3000追加（無敵）</li>
+        <li>爪痕：付与時に最大体力の5%ダメージ。中は長押しボタンが封印（灰色に赤い×）され、体が赤っぽくなる</li>
+        <li>通常攻撃1・2段目：50%で爪痕15秒＋敵の移動速度-30%（10秒）／お宝エリアの敵に攻撃：体力5%回復＆「K.O.回復」無効／防御アップ中の敵に攻撃：防御+50%（10秒）＆与ダメ+30%</li>
+        <li>敵陣のお宝エリア：よろけ・吹っ飛びなし、自分のパラメーター減少を解除し無効化／奪取中：よろけ・ダウン・吹っ飛びなし／味方なしの敵陣：奪取速度+50%</li>
+        <li>敵の状態異常の時間-80%／最大体力20%以下の被ダメでよろけない／強化中の敵（攻撃・防御・移動速度。焔装・翠嵐は除く）から攻撃されると被ダメ-30%で強化を解除／状態異常を受けると防御+50%（10秒）＆体力10%回復／お宝奪取：体力30%回復＆スキル2待ち時間-30%</li>
+        <li>ゲッター時：体力50%以上で敵のミニマップに映らず敵を無視して奪取／得意属性の敵から被ダメ-50%＆スキル2-5%短縮</li>
+        <li>アタッカー時：体力50%以上で通常攻撃が防御無視＆被ダメ-50%／スキルで与えたダメージの50%回復（最大10000）＆敵のスキル待ち時間+10%／得意属性の敵に与ダメ+30%＆「K.O.回復」無効</li>
+      </ul></details>
       <details><summary>震鯨ガロウ（白・ディフェンダー）の技と特性</summary><ul>
         <li>スキル1「鬨の轟」：自分の周りの敵に防御無視の連続ダメージ＋5秒の振動。敵に奪取されている自チームのお宝エリアがあれば、いちばん近い1か所の周りにも同じ攻撃（なければ自分の周りだけ）。発動中は無敵</li>
         <li>スキル2「潮壁の陣」：自分と自チームのお宝エリア（最大5か所）の周りの敵に連続ダメージ＋5秒の振動。お宝エリアには、敵の攻撃と移動を防ぐシールドが出る（体力の50%分のダメージか10秒で消える）。発動中はよろけ無効。敵に当てると体力7%回復＋敵の強化状態を解除、受けている状態異常は無効化</li>
@@ -512,6 +529,8 @@ const ROLES = {
   quake:  { name: '震鯨ガロウ', icon: '鯨', style: 'defender', attr: 'white', hp: 22000, def: 0.16, speed: 8.6, reach: 4.6, arc: 2.1, r: 1.05, dmg: [1300, 1300, 2300], cd1: 18, cd2: 26, aggro: 10, calm: 6, hair: 0xdfe6f2 },
   // a black getter with a katana on his shoulder: a stun-proof flag thief who ignores enemies at the pole
   snake:  { name: '羽蛇ミレイ', icon: '羽', style: 'defender', attr: 'blue', hp: 22000, def: 0.18, speed: 9.3, reach: 3.5, arc: 2.2, dmg: [950, 950, 1500], cd1: 12, cd2: 26, aggro: 12, calm: 4, hair: 0xe8f4f0 },
+  // a blue leopard-man in a white suit: a getter that turns into an attacker and back
+  leo:    { name: '豹牙ガルド', icon: '豹', style: 'getter', attr: 'blue', hp: 21000, def: 0.12, speed: 9.7, reach: 3.8, arc: 2.2, dmg: [1200, 1200, 2000], cd1: 14, cd2: 20, aggro: 13, calm: 4, hair: 0x1b1722 },
   haki:   { name: '覇海ジンバ', icon: '覇', style: 'getter', attr: 'black', hp: 21000, def: 0.14, speed: 9.4, reach: 3.9, arc: 2.4, dmg: [1200, 1200, 2000], cd1: 14, cd2: 24, aggro: 13, calm: 4, hair: 0x15131c },
   // a rubbery pirate who changes shape: long and coiling (a getter) or round and heavy (an attacker)
   gum:    { name: '弾丸ガムロ', icon: '弾', style: 'attacker', attr: 'blue',  hp: 20000, def: 0.12, speed: 9.6, reach: 3.7, arc: 2.3, dmg: [1500, 1500, 2500], cd1: 12, cd2: 15, aggro: 13, calm: 4.5, hair: 0x1c2a4a },
@@ -529,7 +548,7 @@ const ADV = {
   white: { red: 0.175,  blue: 0.175,  green: 0.175,  white: 0,      black: -0.4 },
   black: { red: -0.175, blue: -0.175, green: -0.175, white: 0.4,    black: 0 },
 };
-const styleOf = f => f.role === 'gum' && f.form === 'snake' ? 'getter' : f.d.style;
+const styleOf = f => f.role === 'gum' && f.form === 'snake' ? 'getter' : f.role === 'leo' ? (f.form === 'beast' ? 'attacker' : 'getter') : f.d.style;
 const STYLE = {
   attacker: { name: 'アタッカー', icon: 'M4 8h3V5h3v3h1V4h3v4h1V5h3v3h2v7l-4 6H8l-4-5zM7 12v3h8v-3z' },
   defender: { name: 'ディフェンダー', icon: 'M12 2l9 3v7c0 5-4 8-9 10-5-2-9-5-9-10V5zm0 4v12c3-1.5 5-3.5 5-6V8z' },
@@ -1266,7 +1285,7 @@ function buildModel(f) {
   const root = new T.Group(), model = new T.Group(), body = new T.Group();
   root.add(model); model.add(body);
   model.rotation.order = 'YXZ';
-  const armor = mat(team.color), light = mat(0xf1f3f8), dark = mat(role === 'flame' ? 0x1d4a3a : role === 'storm' ? 0x2b3d44 : role === 'oni' ? 0x3a3c45 : role === 'gum' ? 0x2a2f4a : role === 'quake' ? 0x33425e : role === 'haki' ? 0x1b1722 : 0x232a44), hair = mat(ROLES[role].hair);
+  const armor = mat(team.color), light = mat(0xf1f3f8), dark = mat(role === 'flame' ? 0x1d4a3a : role === 'storm' ? 0x2b3d44 : role === 'oni' ? 0x3a3c45 : role === 'gum' ? 0x2a2f4a : role === 'quake' ? 0x33425e : role === 'haki' ? 0x1b1722 : role === 'leo' ? 0xeef0f6 : 0x232a44), hair = mat(ROLES[role].hair);
   const flesh = mat(0xf0c49c), trim = mat(0xffd23f, 0);
   const wide = role === 'guard' ? 1.35 : role === 'runner' ? 0.82 : role === 'flame' ? 0.88 : role === 'storm' ? 1.12 : role === 'oni' ? 1.06 : role === 'quake' ? 1.3 : role === 'haki' ? 1.12 : 1;
   mesh(box(0.9, 0.9, 0.55), armor, body, 0, 1.35, 0).scale.x = wide;
@@ -1276,13 +1295,13 @@ function buildModel(f) {
   mesh(box(0.66, 0.42, 0.14), hair, body, 0, 2.18, -0.29);
   [-1, 1].forEach(s => mesh(box(0.1, 0.07, 0.05), dark, body, s * 0.13, 2.12, 0.27, false));
   [-1, 1].forEach(s => {
-    if (role !== 'snake') {
+    if (role !== 'snake' && role !== 'leo') {
       mesh(box(0.4, 0.32, 0.52), role === 'guard' ? light : armor, body, s * 0.66 * wide, 1.7, 0);
       mesh(box(0.24, 0.65, 0.28), dark, body, s * 0.66 * wide, 1.25, 0.04);
     }
   });
   let cape = null, hakama = null, jade = null, accent = null, ivory = null, lacquer = null, silver = null, arm2 = null, ki = null, wisps = null;
-  let hilt = null, fang = null, spirit = null, gum = null, kat = null;
+  let hilt = null, fang = null, spirit = null, gum = null, kat = null, leo = null, leoSk = null;
   const own = [];
   if (role === 'oni') {
     const hue = ATTR_HEX[f.attr];
@@ -1556,6 +1575,44 @@ function buildModel(f) {
     });
     model.scale.setScalar(0.84);
     body.userData.wings = wings; body.userData.back = back;
+  } else if (role === 'leo') {
+    // getter: a white suit with the jacket draped over the shoulders and a top hat; attacker: a spotted leopard-man, bare chested, with a tail and a violet wrap
+    const white = mat(0xf4f6fb), shirt = mat(0xcfe6ff), fur = mat(0xd9a441), spot = mat(0x2a1a12), dk = mat(0x14121a), fair = mat(0xe9d9b0), claw = mat(0xf2f2f2);
+    const wrapA = glow(0x7a6cff, 0.6), wrapB = glow(0x2c2488, 0.55);
+    own.push(white, shirt, fur, spot, dk, fair, claw, wrapA, wrapB); leoSk = [white, shirt, fur, fair];
+    const suit = new T.Group(), beast = new T.Group(); body.add(suit); body.add(beast); beast.visible = false;
+    mesh(box(1.02, 1.02, 0.66), shirt, suit, 0, 1.35, 0);
+    mesh(box(0.14, 0.5, 0.06), mat(team.color), suit, 0, 1.45, 0.35);
+    cape = new T.Group(); cape.position.set(0, 1.9, -0.32); suit.add(cape);
+    mesh(box(1.5, 1.7, 0.12), white, cape, 0, -0.85, -0.04);
+    [-1, 1].forEach(e => { mesh(box(0.5, 0.5, 0.78), white, suit, e * 0.66, 1.84, 0); mesh(box(0.36, 1.1, 0.1), white, suit, e * 0.52, 1.25, 0.36).rotation.z = e * 0.08; });
+    const lhat = new T.Group(); lhat.position.set(0, 2.5, 0.02); lhat.rotation.set(-0.08, 0, 0.1); suit.add(lhat);
+    mesh(box(0.74, 0.05, 0.74), white, lhat, 0, 0, 0); mesh(box(0.46, 0.46, 0.46), white, lhat, 0, 0.26, 0); mesh(box(0.48, 0.08, 0.48), dk, lhat, 0, 0.1, 0); mesh(box(0.1, 0.08, 0.04), mat(0x8d7bff), lhat, 0.18, 0.1, 0.25, false);
+    mesh(box(0.2, 0.03, 0.05), dk, suit, 0, 1.95, 0.31, false); mesh(box(0.05, 0.14, 0.05), dk, suit, 0, 1.82, 0.3, false); mesh(box(0.12, 0.12, 0.06), mat(0x8d7bff), suit, 0.32, 1.62, 0.36, false);
+    [-1, 1].forEach(e => { mesh(box(0.16, 0.7, 0.34), hair, suit, e * 0.33, 2.0, 0.0); mesh(box(0.14, 0.3, 0.3), hair, suit, e * 0.37, 1.65, 0.0); });
+    // chest of fur with a pale bare front, spots, ears, muzzle
+    mesh(box(1.04, 1.02, 0.66), fur, beast, 0, 1.35, 0); mesh(box(0.62, 0.9, 0.06), fair, beast, 0, 1.33, 0.34);
+    [[-0.38, 1.7], [0.4, 1.55], [-0.42, 1.2], [0.38, 1.0], [-0.3, 0.95], [0.1, 1.85]].forEach(([x, y]) => mesh(box(0.14, 0.12, 0.05), spot, beast, x, y, 0.36, false));
+    mesh(box(0.62, 0.58, 0.56), fur, beast, 0, 2.1, 0); mesh(box(0.34, 0.24, 0.22), fair, beast, 0, 1.98, 0.34); mesh(box(0.12, 0.08, 0.06), dk, beast, 0, 2.06, 0.46, false);
+    [-1, 1].forEach(e => { mesh(box(0.22, 0.22, 0.12), fur, beast, e * 0.22, 2.46, -0.04); mesh(box(0.4, 0.34, 0.5), fur, beast, e * 0.66, 1.78, 0); mesh(box(0.08, 0.1, 0.04), claw, beast, e * 0.08, 1.92, 0.45, false); });
+    [[-0.2, 2.3], [0.2, 2.3], [0, 2.4]].forEach(([x, y]) => mesh(box(0.08, 0.08, 0.04), spot, beast, x, y, 0.29, false));
+    const tail = new T.Group(); tail.position.set(0, 0.98, -0.34); beast.add(tail);
+    mesh(box(0.2, 0.2, 0.7), fur, tail, 0, 0.0, -0.35); const t2 = new T.Group(); t2.position.set(0, 0, -0.7); tail.add(t2); t2.rotation.x = 0.7;
+    mesh(box(0.2, 0.2, 0.7), fur, t2, 0, 0, -0.35); mesh(box(0.34, 0.34, 0.42), wrapB, t2, 0, 0.05, -0.85, false);
+    mesh(box(0.1, 0.1, 0.1), spot, tail, 0, 0.12, -0.4, false);
+    const wrap = new T.Group(); beast.add(wrap);
+    [0, 1, 2].forEach(i => mesh(box(2.0 - i * 0.2, 0.14, 0.18), i % 2 ? wrapB : wrapA, wrap, 0, 1.9 + i * 0.12, -0.05, false).rotation.z = (i - 1) * 0.12);
+    [-1, 1].forEach(e => { mesh(box(0.3, 1.7, 0.06), wrapA, wrap, e * 0.8, 1.2, -0.42, false).rotation.z = e * 0.12; mesh(box(0.2, 1.2, 0.05), wrapB, wrap, e * 1.0, 1.0, -0.2, false); });
+    [-1, 1].forEach(e => { mesh(box(0.14, 0.08, 0.07), dk, suit, e * 0.14, 2.1, 0.31, false); mesh(box(0.19, 0.04, 0.06), dk, suit, e * 0.14, 2.2, 0.31, false).rotation.z = e * 0.15; mesh(box(0.12, 0.2, 0.2), white, suit, e * 0.3, 1.88, 0.2, false); mesh(box(0.15, 0.04, 0.06), glow(0xffd23f, 1), beast, e * 0.14, 2.13, 0.33, false).rotation.z = e * 0.25; });
+    arm2 = new T.Group(); arm2.position.set(0.68 * wide, 1.35, 0.05); body.add(arm2);
+    const armG = [], armB = [];
+    [arm, arm2].forEach(h => {
+      const gs = new T.Group(), gb = new T.Group(); h.add(gs); h.add(gb); gb.visible = false; armG.push(gs); armB.push(gb);
+      mesh(box(0.3, 0.3, 0.5), shirt, gs, 0, 0, 0.28, false); mesh(box(0.28, 0.28, 0.28), flesh, gs, 0, 0, 0.6, false);
+      mesh(box(0.3, 0.3, 0.52), fur, gb, 0, 0, 0.28, false); mesh(box(0.34, 0.3, 0.3), fair, gb, 0, 0, 0.62, false); mesh(box(0.1, 0.1, 0.04), spot, gb, 0.1, 0.16, 0.3, false);
+      [-1, 0, 1].forEach(x => mesh(box(0.05, 0.05, 0.5), claw, gb, x * 0.1, 0, 0.98, false));
+    });
+    leo = { suit, beast, tail, wrap, armG, armB };
   } else if (role === 'guard') {
     mesh(box(0.75, 0.75, 0.8), light, arm, 0, -0.1, 0.65);
     mesh(box(0.8, 0.2, 0.85), armor, arm, 0, -0.1, 0.65, false);
@@ -1586,8 +1643,8 @@ function buildModel(f) {
     crown.rotation.x = -Math.PI / 2;
   }
   scene.add(root);
-  const skins = [armor, light, dark, hair, flesh, trim].concat(jade || [], accent || [], ivory || [], lacquer || [], silver || []);
-  return { root, model, body, legs, arm, arm2, cape, crown, skins, allMats: skins.concat(blade), own, accent, ki, wisps, hilt, fang, spirit, gum, draw: 0, ghost: false, aura, legFire, skirt, tail, lower, sway: 0, gale, wind, stars, kat };
+  const skins = [armor, light, dark, hair, flesh, trim].concat(jade || [], accent || [], ivory || [], lacquer || [], silver || [], leoSk || []);
+  return { root, model, body, legs, arm, arm2, cape, crown, skins, allMats: skins.concat(blade), own, accent, ki, wisps, hilt, fang, spirit, gum, leo, draw: 0, ghost: false, aura, legFire, skirt, tail, lower, sway: 0, gale, wind, stars, kat };
 }
 function makeFighter(seat, i) {
   const team = i < 4 ? 0 : 1, slot = i % 4;
@@ -1604,6 +1661,8 @@ function makeFighter(seat, i) {
 }
 // gives a seat its character: model, portrait and name plate
 function dress(f, role, attr = ROLES[role].attr) {
+  if (f.markFx) { scene.remove(f.markFx); f.markFx = null; }
+  if (role !== 'leo') delete f.faceEl.dataset.form;
   if (f.root) { scene.remove(f.root); dropFlames(f.root); f.allMats.concat(f.own).forEach(m => m.dispose()); }
   const d = ROLES[role];
   Object.assign(f, { role, attr, d, r: d.r || 0.7 });
@@ -1625,7 +1684,7 @@ function paint(f, attr) {
 const F = LINEUP.map(makeFighter);
 let P = F[0];
 // every match the seven computer seats are drawn afresh, and the same character may turn up any number of times
-const ROSTER = ['flame', 'storm', 'oni', 'gum', 'quake', 'haki', 'snake', 'sword', 'guard', 'runner'];
+const ROSTER = ['flame', 'storm', 'oni', 'gum', 'quake', 'haki', 'snake', 'leo', 'sword', 'guard', 'runner'];
 const PLAIN_ATTRS = { sword: ['red', 'black'], guard: ['blue', 'red'], runner: ['white', 'blue'] };
 const pickOne = list => list[Math.floor(R() * list.length)];
 function deal() {
@@ -1635,9 +1694,10 @@ function resetFighter(f) {
   if (f.attr !== f.d.attr && f.d.shifts) paint(f, f.d.attr);   // back to the first colour after a K.O.
   Object.assign(f, { shiftT: 0, wrathT: 0, wardT: 0, shiftUsed: false, kept: false, long: false, atkHeld: false, plan: null, arrived: false, tally: new Map(), said: {}, x: f.sx, z: f.sz, face: TEAM[f.team].face, hp: f.d.hp, max: f.d.hp, state: 'free', t: 0, el: 0, inv: 0, kx: 0, kz: 0, walk: 0, step: 0, lastAtk: -9,
     s1: 0, s2: 0, dg: 0, wait: 0, hit: false, hits: null, cap: null, bx: 0, bz: 0, flash: 0, mx: 0, mz: 0, moving: false,
-    flame: 0, storm: 0, stormShort: false, atkUp: 0, guardT: 0, braceT: 0, faint: 0, spentT: 0, slip: 0, form: 'normal', gc: { sIn: 0, bIn: 0, sOut: 0, bOut: 0, sGat: 0, bGat: 0 }, gumUp: 0, weak: 0, surge: 0, vib: 0, steadyT: 0, wardG: 0, hitLog: [], hakiShout: 0, reviveUsed: false, defDown: 0, roarList: [], roarCap: null, saved: 0, crk: 0, ward: 0, stone: 0, skHeal: false, s1Hit: false, healLeft: 0, s1Max: 0, s2Max: 0, from: null, level: 0, mark: null, reachOut: 0, slashAt: 0, blinked: false, sweepAt: 0, halted: false, rush: 0, rushMax: 0, burn: null, holding: false, holdUntil: 0, healLeft: 0, shot: 0, heavy: false, wave: false,
+    flame: 0, storm: 0, stormShort: false, atkUp: 0, guardT: 0, braceT: 0, faint: 0, spentT: 0, slip: 0, form: 'normal', lc: { g1: 0, g2: 0, b1: 0, b2: 0 }, claw: 0, slowT: 0, haste: 0, hasteT: 0, powT: 0, defT: 0, koOff: 0, mk: null, holdS1: false, gc: { sIn: 0, bIn: 0, sOut: 0, bOut: 0, sGat: 0, bGat: 0 }, gumUp: 0, weak: 0, surge: 0, vib: 0, steadyT: 0, wardG: 0, hitLog: [], hakiShout: 0, reviveUsed: false, defDown: 0, roarList: [], roarCap: null, saved: 0, crk: 0, ward: 0, stone: 0, skHeal: false, s1Hit: false, healLeft: 0, s1Max: 0, s2Max: 0, from: null, level: 0, mark: null, reachOut: 0, slashAt: 0, blinked: false, sweepAt: 0, halted: false, rush: 0, rushMax: 0, burn: null, holding: false, holdUntil: 0, healLeft: 0, shot: 0, heavy: false, wave: false,
     ai: { think: srand(0, 0.4), target: null, foe: null, meat: null, mode: 'move', stuck: 0, px: f.sx, pz: f.sz, side: 0, sideT: 0 } });
   if (f.role === 'gum') setForm(f, 'normal');
+  if (f.role === 'leo') leoSetForm(f, 'getter');
 }
 
 /* ---------- audio ---------- */
@@ -1756,7 +1816,7 @@ const who = f => mine(f) ? 'あなた' : f.human ? f.name : `${f.n}番`;
 const near = f => mine(f) || dist(f, P) < 18;
 
 /* ---------- actions ---------- */
-const BUSY = ['dead', 'down', 'blown', 'stun', 'faint', 'attack', 'skill1', 'skill2', 'charge', 'counter', 'gather', 'thrust', 'focus', 'ranbu', 'dodge', 'plant', 'spent', 'morph', 'barrage', 'quake', 'aura', 'sdash'];
+const BUSY = ['dead', 'down', 'blown', 'stun', 'faint', 'attack', 'skill1', 'skill2', 'charge', 'counter', 'gather', 'thrust', 'focus', 'ranbu', 'dodge', 'plant', 'spent', 'morph', 'barrage', 'quake', 'aura', 'sdash', 'lmark', 'lkick', 'lzig', 'bstab', 'bblast'];
 const busy = f => BUSY.includes(f.state);
 const alive = f => f.state !== 'dead';
 const capturingState = f => f.state === 'toCap' || f.state === 'cap';
@@ -1781,8 +1841,9 @@ function inflictVib(o, seconds) {
   if (o.role === 'haki' && (inEnemyArea(o) || hakiSolid(o))) { say(o, '状態異常無効'); return false; }
   if (o.role === 'oni' || gumShielded(o)) { say(o, '状態異常無効'); return false; }
   if (gumNormal(o)) seconds *= 0.2;
+  if (o.role === 'leo') seconds *= 0.2;
   leaveCapture(o);
-  o.vib = Math.max(o.vib, seconds); o.faint = Math.max(o.faint, seconds); o.holding = false;
+  o.vib = Math.max(o.vib, seconds); o.faint = Math.max(o.faint, seconds); o.holding = false; leoAfflicted(o);
   if (!['down', 'blown', 'stun'].includes(o.state)) o.state = 'faint';
   if (near(o)) floatText(o.x, 3.4, o.z, '振動！', 'big');
   return true;
@@ -1797,7 +1858,8 @@ const snakeSafe = o => o.role === 'snake' && (o.ward > 0 || inTre(o));
 function inflictStone(o, seconds) {
   if (!alive(o) || o.state === 'down' || o.state === 'blown') return false;
   if (o.role === 'quake' || o.role === 'oni' || gumNormal(o) || gumShielded(o) || unshaken(o) || snakeSafe(o) || (o.role === 'haki' && (inEnemyArea(o) || hakiSolid(o)))) { say(o, '状態異常無効'); return false; }
-  leaveCapture(o);
+  if (o.role === 'leo') seconds *= 0.2;
+  leaveCapture(o); leoAfflicted(o);
   o.stone = Math.max(o.stone || 0, seconds); o.faint = Math.max(o.faint, seconds); o.holding = false;
   if (o.state !== 'stun') o.state = 'faint';
   if (near(o)) floatText(o.x, 3.4, o.z, '魅了石化！', 'big');
@@ -1990,6 +2052,313 @@ function snakeStrike(by, o, kind) {
     if (mine(by)) banner('攻撃無効×3', '#ff9a3f'); else say(by, '攻撃無効×3');
   }
 }
+/* ---------- the blue getter that turns into a leopard attacker ---------- */
+const LEO_CD = { g1: 14, g2: 20, b1: 12, b2: 24 };
+const LEO_RANGE = 16, LEO_R1 = 6.5, LEO_STAB = 22, LEO_B2_RANGE = 22, LEO_B2_R = [6.5, 8.5];
+const spdOf = f => f.d.speed * (f.slowT > 0 ? 0.7 : 1) * (1 + (f.hasteT > 0 ? f.haste : 0));
+const defRaised = o => o.guardT > 0 || o.braceT > 0 || o.wardT > 0 || o.wardG > 0 || o.defT > 0;
+// raised attack, defence or speed (the flame and storm powers do not count)
+const leoBuffed = b => boost(b) > 0 || (b.gumUp || 0) > 0 || b.wardT > 0 || b.guardT > 0 || b.braceT > 0 || b.wardG > 0 || b.surge > 0 || b.hasteT > 0 || b.powT > 0 || b.defT > 0;
+function leoStrip(b) {
+  b.atkUp = 0; b.shiftT = b.wrathT = b.wardT = b.guardT = b.braceT = 0; b.gumUp = 0; b.surge = 0; b.wardG = 0; b.hasteT = 0; b.powT = 0; b.defT = 0;
+  say(b, '強化解除！', 'big');
+}
+function leoAfflicted(o) { if (o.role !== 'leo' || o.defT > 0) return; o.defT = 10; mend(o, o.max * 0.1); say(o, '防御+50%・回復'); }
+const leoKeys = f => f.form === 'beast' ? ['b1', 'b2'] : ['g1', 'g2'];
+function leoStore(f) { const [a, b] = leoKeys(f); f.lc[a] = f.s1; f.lc[b] = f.s2; }
+function leoTick(f, dt) {
+  leoStore(f);
+  const shown = leoKeys(f);
+  for (const k in f.lc) if (!shown.includes(k)) f.lc[k] = Math.max(0, f.lc[k] - dt);
+}
+function leoSetForm(f, form) {
+  if (f.lc) leoStore(f);
+  f.form = form; paint(f, f.attr);
+  if (f.lc) { const [a, b] = leoKeys(f); f.s1 = f.lc[a]; f.s2 = f.lc[b]; f.s1Max = LEO_CD[a]; f.s2Max = LEO_CD[b]; }
+  f.faceEl.dataset.form = form;
+  if (mine(f)) { const set = SKILLS['leo:' + form]; setSkillButton('pS1', 'K', set.s1); setSkillButton('pS2', 'L', set.s2); }
+}
+// the claw-mark ailment: a slice of maximum health on arrival, long-press buttons sealed while it lasts
+function inflictClaw(o, seconds, by) {
+  if (!alive(o) || !(o.hp > 0)) return false;
+  if (unshaken(o) || o.role === 'oni' || gumShielded(o) || snakeSafe(o) || (o.role === 'haki' && (inEnemyArea(o) || hakiSolid(o)))) { say(o, '状態異常無効'); return false; }
+  if (o.role === 'quake' || gumNormal(o) || o.role === 'leo') seconds *= 0.2;
+  const fresh = !(o.claw > 0);
+  o.claw = Math.max(o.claw || 0, seconds);
+  if (fresh) {
+    const d = Math.min(Math.round(o.max * 0.05), Math.max(0, Math.round(o.hp) - 1));
+    o.hp -= d; o.flash = 0.12;
+    if (near(o)) { floatText(o.x, 3.4, o.z, '爪痕！', 'big'); if (d > 0) floatText(o.x, 2.8, o.z, '-' + d, mine(o) ? 'hurt' : 'big'); }
+    leoAfflicted(o);
+  }
+  if (near(o)) for (let j = -1; j <= 1; j++) flare(o.x + j * 0.25, 1.5 + j * 0.2, o.z, 0.45, [0xffffff, 0xff3a3a, 0xff8080]);
+  return true;
+}
+function leoReact(o, by, leoB) {
+  if (leoB) leoStrip(by);
+  if (o.form === 'getter' && favoured(o, by)) o.s2 = Math.max(0, o.s2 - LEO_CD.g2 * 0.05);
+}
+function leoStrike(by, o, kind, opt, dealt) {
+  if (opt.claw) {
+    if (!(o.slowT > 0) && !(o.role === 'leo' && inEnemyArea(o))) { o.slowT = 10; say(o, '移動速度-30%'); }
+    if (R() < 0.5) inflictClaw(o, 15, by);
+  }
+  if (inTre(o)) { mend(by, by.max * 0.05); o.koOff = 5; }
+  if (defRaised(o) && !(by.defT > 0)) { by.defT = 10; say(by, '防御+50%'); }
+  if (by.form === 'beast' && favoured(by, o)) o.koOff = 5;
+  if (by.form === 'beast' && skillKind(kind)) {
+    mend(by, Math.min(dealt * 0.5, 10000));
+    o.s1 = Math.max(o.s1, 0) + o.d.cd1 * 0.1; o.s2 = Math.max(o.s2, 0) + o.d.cd2 * 0.1;
+  }
+}
+function leoChange(f) {
+  const to = f.form === 'beast' ? 'getter' : 'beast';
+  leoSetForm(f, to);
+  flare(f.x, 2, f.z, 1.6, [0xffffff, 0x8f7bff, 0x4a3fd8]); shockwave(f.x, f.z, 5, 0x8f7bff, 0.5);
+  for (let i = 0; i < 12; i++) { const a = rand(0, TAU); puff(f.x + Math.cos(a) * 1.2, f.z + Math.sin(a) * 1.2, rand(1.2, 2.2)); }
+  if (to === 'beast') { if (!(f.powT > 0)) { f.powT = 20; say(f, '攻撃+30%'); } if (mine(f)) banner('覚醒！', '#9a8cff'); }
+  else { if (!(f.hasteT > 0)) { f.hasteT = 20; f.haste = 0.1; say(f, '移動速度+10%'); } if (mine(f)) banner('ゲッターへ', '#9fe6ff'); }
+  if (near(f)) sfx.grab();
+}
+function leoAttack(f) {
+  f.step = clock - f.lastAtk < 0.85 ? (f.step + 1) % 3 : 0;
+  f.heavy = f.step === 2;
+  if (f.step === 0) f.kept = f.human ? f.atkHeld : R() < (f.form === 'beast' ? 0.08 : 0.22);
+  f.change = f.step === 1 && f.kept;
+  f.multi = f.form === 'beast' && f.step === 1 ? 4 : 1;
+  const target = aim(f, f.d.reach + 4);
+  f.hitAt = f.human ? 0.08 : 0.24;
+  const dur = f.multi > 1 ? f.hitAt + 0.66 + 0.26 : (f.heavy ? 0.5 : 0.32) + (f.human ? 0 : 0.14);
+  f.lunge = target && dist(f, target) > f.d.reach * 0.7 ? Math.min(14, (dist(f, target) - f.d.reach * 0.6) * 7) : 2;
+  f.state = 'attack'; f.t = dur; f.el = 0; f.hit = false; f.shot = 0; f.lastAtk = clock + dur - 0.3;
+  return true;
+}
+function leoHit(f, i, n) {
+  const beast = f.form === 'beast', step = f.step, heavy = f.heavy;
+  const reach = f.d.reach * (heavy ? 1.15 : 1) * (beast ? 1.1 : 1);
+  let amount = f.d.dmg[step];
+  if (n > 1) amount *= 0.42;
+  if (heavy) { leoSlash(f, beast ? 0xb7e0ff : 0x7fd8ff); }
+  else leoPulse(f, reach, i, n, beast);
+  if (near(f)) sfx.swing();
+  const claw = step < 2 && i === n - 1 ? 1 : 0;
+  hitArc(f, reach, f.d.arc, amount, heavy ? 14 : 4, heavy && n === 1 ? 'down' : 'stun', { kind: 'normal', claw });
+}
+// a ring of pressure thrown out from a thrust
+function leoPulse(f, reach, i, n, beast) {
+  const yawOff = n > 1 ? (i % 2 ? 0.14 : -0.14) : 0, up = n > 1 && i >= 2 ? 0.5 : 0;
+  const face = f.face + yawOff, fx = Math.sin(face), fz = Math.cos(face), side = n > 1 ? (i % 2 ? 0.45 : -0.45) : (f.step === 0 ? -0.45 : 0.45);
+  const col = beast ? 0xd6ccff : 0xdff6ff;
+  for (let j = 0; j < 2; j++) {
+    const m = new T.Mesh(new T.RingGeometry(0.5, 0.72, 28), glow(j ? col : 0xffffff, 0.85));
+    m.rotation.y = face; m.rotation.x = -up * 0.6;
+    const bx = f.x + fx * 1.4 + Math.cos(face) * side, bz = f.z + fz * 1.4 - Math.sin(face) * side, by = 1.45 + up;
+    m.position.set(bx, by, bz);
+    const dl = j * 0.06;
+    addFx(m, 0.3 + dl, k => { const sc = 1 + k * 3.2; m.scale.set(sc, sc, sc); m.position.set(bx + fx * k * reach * 1.1, by, bz + fz * k * reach * 1.1); m.material.opacity = 0.85 * (1 - k); });
+  }
+  burst(f.x + fx * 2.2, 1.45 + up, f.z + fz * 2.2, col, 4, 3);
+}
+// the third blow: a sideways blue-cyan crescent flung forward from a right-to-left kick
+function leoSlash(f, color) {
+  const fx = Math.sin(f.face), fz = Math.cos(f.face);
+  for (let j = 0; j < 2; j++) {
+    const m = new T.Mesh(new T.RingGeometry(1.6 - j * 0.5, 2.2 - j * 0.5, 32, 1, f.face - Math.PI / 2 - 1.2, 2.4), glow(j ? 0xffffff : color, 0.85));
+    m.rotation.x = -Math.PI / 2; m.position.set(f.x + fx, 1.1, f.z + fz);
+    addFx(m, 0.4, k => { const d = 1 + k * 7; m.position.set(f.x + fx * d, 1.1, f.z + fz * d); m.scale.set(1 + k * 0.6, 1 + k * 0.6, 1); m.material.opacity = 0.85 * (1 - k * k); });
+  }
+}
+function leoClaws(f, reach, i) {
+  const fx = Math.sin(f.face), fz = Math.cos(f.face), m = glow(0xc9bcff, 0.9), tilt = (i % 2 ? 1 : -1) * 0.7;
+  const g = new T.Group(); g.position.set(f.x + fx * reach * 0.6, 1.5, f.z + fz * reach * 0.6); g.rotation.y = f.face;
+  for (let j = -1; j <= 1; j++) { const b = mesh(box(0.09, reach * 0.9, 0.05), m, g, j * 0.36, 0, 0, false); b.rotation.z = tilt; }
+  addFx(g, 0.22, k => { m.opacity = 0.9 * (1 - k); g.scale.setScalar(1 + k * 0.2); });
+}
+function leoWave(x, z, face, R, color, life = 0.35) {
+  const m = new T.Mesh(new T.RingGeometry(R * 0.55, R, 32, 1, face - Math.PI / 2 - 1.1, 2.2), glow(color, 0.8));
+  m.rotation.x = -Math.PI / 2; m.position.set(x, 1.0, z);
+  addFx(m, life, k => { const sc = 0.5 + k * 0.7; m.scale.set(sc, sc, sc); m.material.opacity = 0.8 * (1 - k); });
+}
+function leoCracks(x, z, R) {
+  const g = new T.Group(); g.position.set(x, 0.07, z); const m = glow(0x10141f, 0.8);
+  for (let i = 0; i < 10; i++) { const a = i / 10 * TAU + rand(-0.2, 0.2), L = R * rand(0.55, 1); const b = mesh(box(0.2, 0.05, L), m, g, Math.sin(a) * L / 2, 0, Math.cos(a) * L / 2, false); b.rotation.y = a; }
+  addFx(g, 2.2, k => { m.opacity = 0.8 * (1 - k * k); });
+}
+function leoAfter(f) {
+  const g = new T.Group(), m = glow(0x9fe6ff, 0.55); g.position.set(f.x, f.lift || 0, f.z); g.rotation.y = f.face;
+  mesh(box(0.9, 1.5, 0.5), m, g, 0, 1.4, 0, false); mesh(box(0.55, 0.55, 0.5), m, g, 0, 2.3, 0, false); mesh(box(0.6, 0.9, 0.4), m, g, 0, 0.45, 0, false);
+  addFx(g, 0.28, k => { m.opacity = 0.55 * (1 - k); });
+}
+function leoBolt(a, b, life, c0 = 0xb7a6ff) {
+  const root = new T.Group(), own = [glow(c0, 0.9), glow(0xffffff, 1)];
+  const m0 = mesh(bit(), own[0], root, 0, 0, 0, false), m1 = mesh(bit(), own[1], root, 0, 0, 0, false);
+  const at = t => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+  blaze(root, life, k => { const head = clamp(k * 1.2, 0, 1), tail = Math.max(0, head - 0.35); strut(m0, at(tail), at(head), 0.9); strut(m1, at(tail), at(head), 0.35); root.visible = k < 0.98; }, own);
+}
+// first skill of the getter: a marker only its owner sees; holding moves it, letting go sends the fighter there for a sky-high kick
+function leoMarkFx(f) {
+  if (!f.markFx) {
+    const g = new T.Group(), ringM = glow(0x9fe6ff, 0.85), coneM = glow(0xffffff, 0.9);
+    const r = mesh(geo('mkRing', () => new T.RingGeometry(1.3, 1.6, 36)), ringM, g, 0, 0.14, 0, false); r.rotation.x = -Math.PI / 2;
+    const r2 = mesh(geo('mkRing2', () => new T.RingGeometry(0.4, 0.55, 24)), ringM, g, 0, 0.15, 0, false); r2.rotation.x = -Math.PI / 2;
+    const c = mesh(geo('mkCone', () => new T.ConeGeometry(0.45, 1.1, 4)), coneM, g, 0, 1.5, 0, false); c.rotation.x = Math.PI;
+    g.userData.cone = c; g.scale.setScalar(1.6); scene.add(g); f.markFx = g;
+  }
+  f.markFx.visible = mine(f); f.markFx.position.set(f.mk.x, 0, f.mk.z);
+  f.markFx.userData.cone.position.y = 1.5 + Math.sin(clock * 6) * 0.15; f.markFx.userData.cone.rotation.y = clock * 3;
+}
+function leoMarkStart(f) {
+  f.s1 = LEO_CD.g1;
+  const o = aim(f, LEO_RANGE, true);
+  f.mk = o ? { x: o.x, z: o.z } : { x: f.x + Math.sin(f.face) * 9, z: f.z + Math.cos(f.face) * 9 };
+  f.state = 'lmark'; f.el = 0; f.holdUntil = clock + srand(0.35, 1.1);
+  leoMarkFx(f);
+  if (mine(f)) banner('嵐脚', '#9fe6ff'); else say(f, '蒼脚', 'big');
+  if (near(f)) sfx.dash();
+  return true;
+}
+function leoKick(f) {
+  f.state = 'lkick'; f.el = 0; f.hit = false; f.gone = false; f.lift = 0; f.dest = { x: f.mk.x, z: f.mk.z };
+  f.inv = Math.max(f.inv, 1.1);
+  if (f.markFx) f.markFx.visible = false;
+  flare(f.x, 1.4, f.z, 1.2, [0xffffff, 0x9fe6ff, 0xbfeaff]); leoAfter(f);
+}
+function leoKickLand(f) {
+  const R = LEO_R1;
+  leoWave(f.x, f.z, f.face, R * 1.9, 0x8fe1ff, 0.55); leoWave(f.x, f.z, f.face, R * 1.5, 0xbfeaff, 0.5); leoWave(f.x, f.z, f.face + 0.4, R * 1.2, 0xffffff, 0.4);
+  shockwave(f.x, f.z, R * 1.15, 0x8fe1ff, 0.5); shockwave(f.x, f.z, R * 0.7, 0xffffff, 0.35);
+  leoCracks(f.x, f.z, R); dust(f.x, f.z, R * 0.9, 16); flare(f.x, 1.2, f.z, 2.2, [0xffffff, 0x9fe6ff, 0xbfeaff]);
+  if (near(f)) { sfx.slam(); shake = Math.max(shake, 0.55); }
+  const covers = q => dist(f, q) <= R + q.r && !covered(f, q);
+  for (const o of F) {
+    if (o.team === f.team) continue;
+    evaded(f, o, covers, f);
+    if (!targetable(o) || !covers(o)) continue;
+    const a = angTo(f, o);
+    damage(o, Math.round(o.hp * 0.7), f, Math.sin(a), Math.cos(a), 'blown', { kind: 'skill1', pierce: true, ignoreDef: true, exact: true, launch: 20, from: f });
+  }
+}
+// second skill of the getter: a zigzag in every direction, then a charge at the far enemy; untouchable throughout
+function leoZig(f) {
+  f.s2 = LEO_CD.g2;
+  const o = aim(f, 24, true);
+  const Tg = o ? { x: o.x, z: o.z } : { x: f.x + Math.sin(f.face) * 12, z: f.z + Math.cos(f.face) * 12 };
+  const dx = Tg.x - f.x, dz = Tg.z - f.z, L = Math.hypot(dx, dz) || 1, ux = dx / L, uz = dz / L, px = uz, pz = -ux, run = Math.max(0, L - 1.8);
+  const q = (t, sd) => ({ x: f.x + ux * run * t + px * sd, z: f.z + uz * run * t + pz * sd });
+  f.zp = [{ ...q(0, 4.5), h: 0 }, { ...q(0.3, -4.5), h: 3.5 }, { ...q(0.3, -4.5), h: 6.5 }, { ...q(0.75, 4), h: 2.5 }, { ...q(1, 0), h: 0 }];
+  f.lift = 0; f.zi = 0; f.hits = new Set(); f.state = 'lzig'; f.el = 0; f.zEnd = -1; f.inv = Math.max(f.inv, 3); f.trail = 0;
+  if (!(f.hasteT > 0)) { f.hasteT = 10; f.haste = 0.2; say(f, '移動速度+20%'); }
+  mend(f, f.max * 0.2);
+  if (mine(f)) banner('剃刀', '#9fe6ff'); else say(f, '疾歩', 'big');
+  flare(f.x, 1.4, f.z, 1.2, [0xffffff, 0x9fe6ff, 0xbfeaff]);
+  if (near(f)) sfx.dash();
+  return true;
+}
+function leoZigHit(f, last) {
+  const R = last ? 4.2 : 2.6;
+  shockwave(f.x, f.z, R + 1, 0x9fe6ff, 0.3); flare(f.x, 1.4, f.z, last ? 1.8 : 0.9, [0xffffff, 0x9fe6ff, 0xbfeaff]);
+  if (near(f)) { sfx.swing(); if (last) { sfx.slam(); shake = Math.max(shake, 0.4); } }
+  const covers = q => dist(f, q) <= R + q.r;
+  for (const o of F) {
+    if (o.team === f.team) continue;
+    if (!last && f.hits.has(o)) continue;
+    evaded(f, o, covers, f);
+    if (!targetable(o) || !covers(o)) continue;
+    f.hits.add(o);
+    const a = angTo(f, o);
+    damage(o, last ? 2600 : 1100, f, Math.sin(a) * (last ? 10 : 3), Math.cos(a) * (last ? 10 : 3), last ? 'down' : 'stun', { kind: 'skill2', from: f });
+  }
+}
+// first skill of the attacker: closes in on the far enemy, then one thrust that marks it with claws
+function leoB1(f) {
+  f.s1 = LEO_CD.b1;
+  f.mark = aim(f, LEO_STAB, true);
+  f.state = 'bstab'; f.el = 0; f.hit = false; f.hitT = 0; f.trail = 0;
+  if (mine(f)) banner('手銃', '#b7a6ff'); else say(f, '牙突の指', 'big');
+  flare(f.x, 1.4, f.z, 1.1, [0xffffff, 0xb7a6ff, 0x6a5cff]);
+  return true;
+}
+function leoStab(f) {
+  const R = 4.8, fx = Math.sin(f.face), fz = Math.cos(f.face);
+  const tip = hakiHand(f, -0.45, 3.2, 1.4)();
+  leoBolt(hakiHand(f, -0.45, 0.8, 1.4)(), [f.x + fx * R, 1.4, f.z + fz * R], 0.2);
+  shockwave(f.x + fx * 3, f.z + fz * 3, 3.2, 0xb7a6ff, 0.3); flare(f.x + fx * R, 1.4, f.z + fz * R, 1.4, [0xffffff, 0xb7a6ff, 0x6a5cff]);
+  if (near(f)) { sfx.swing(); shake = Math.max(shake, 0.3); }
+  const covers = q => { const d = dist(f, q); return d <= R + q.r && (d <= 1.5 || (Math.abs(angDiff(angTo(f, q), f.face)) <= 0.8 && !covered(f, q))); };
+  for (const o of F) {
+    if (o.team === f.team) continue;
+    evaded(f, o, covers, f);
+    if (!targetable(o) || !covers(o)) continue;
+    const a = angTo(f, o), strong = o.hp >= o.max * 0.7;
+    const dealt = damage(o, 2400, f, Math.sin(a) * 6, Math.cos(a) * 6, 'stun', { kind: 'skill1', ignoreDef: true, from: f });
+    if (dealt > 0 && o.state !== 'dead') {
+      if (strong && targetable(o)) damage(o, 3000, f, 0, 0, 'stun', { kind: 'skill1', exact: true, pierce: true, still: true, from: f });
+      if (o.hp > 0) inflictClaw(o, 25, f);
+    }
+  }
+}
+// second skill of the attacker: two bursts at the far target, the second twice as strong; untouchable throughout
+function leoB2(f) {
+  f.s2 = LEO_CD.b2;
+  const m = aim(f, LEO_B2_RANGE, true);
+  f.cx = m ? m.x : f.x + Math.sin(f.face) * 12; f.cz = m ? m.z : f.z + Math.cos(f.face) * 12;
+  f.state = 'bblast'; f.el = 0; f.stage = 0; f.hit = false; f.hitAt = f.human ? 0.55 : 0.85; f.t = f.hitAt + 1.35;
+  f.inv = Math.max(f.inv, f.t);
+  telegraph(f.cx, f.cz, LEO_B2_R[1], f.hitAt, f.team !== myTeam() ? 0xff3355 : 0x8f7bff);
+  if (mine(f)) banner('六王銃', '#b7a6ff'); else say(f, '六連の咆', 'big');
+  flare(f.x, 1.6, f.z, 1.4, [0xffffff, 0xb7a6ff, 0x6a5cff]);
+  if (near(f)) sfx.grab();
+  return true;
+}
+function leoRoar(f, i) {
+  const R = LEO_B2_R[i], cx = f.cx, cz = f.cz, fx = Math.sin(f.face), fz = Math.cos(f.face);
+  // pressure rings thrown from the stacked hands toward the target
+  for (let j = 0; j < 4; j++) {
+    const hy = 1.35 + (j % 2 ? -0.3 : 0.3), m = new T.Mesh(new T.RingGeometry(0.6, 0.9, 32), glow(j % 2 ? 0xdfe8ff : 0xffffff, 0.8));
+    m.rotation.y = f.face; const d0 = 1.4, dl = j * 0.05, D = Math.hypot(cx - f.x, cz - f.z);
+    addFx(m, 0.45 + dl, k => { const d = d0 + k * D; const sc = 1 + k * (R * 0.5); m.scale.set(sc, sc, sc); m.position.set(f.x + fx * d, hy + 0.5 * k, f.z + fz * d); m.material.opacity = 0.8 * (1 - k * k); });
+  }
+  for (let j = 0; j < 6; j++) { const a = j / 6 * TAU + i * 0.5; leoBolt(hakiHand(f, j % 2 ? -0.3 : 0.3, 1.2, 1.4)(), [cx + Math.sin(a) * R * 0.6, 0.8, cz + Math.cos(a) * R * 0.6], 0.25, 0xdfe8ff); }
+  domeShell(cx, cz, R * 0.9, 0xffffff, 0.55, 0.45); domeShell(cx, cz, R * 1.05, 0xb9c8ff, 0.4, 0.6);
+  shockwave(cx, cz, R * 1.2, 0xffffff, 0.5); shockwave(cx, cz, R * 0.8, 0xdfe8ff, 0.4); flare(cx, 2.2, cz, 2.6 + i, [0xffffff, 0xdfe8ff, 0x9fb4ff]); dust(cx, cz, R * 0.8, 14);
+  if (i) telegraph(cx, cz, R, 0.01, 0x8f7bff);
+  if (near(f)) { sfx.slam(); shake = Math.max(shake, 0.4 + i * 0.3); }
+  const covers = q => Math.hypot(q.x - cx, q.z - cz) <= R + q.r && !covered(f, q);
+  for (const o of F) {
+    if (o.team === f.team) continue;
+    evaded(f, o, covers, f);
+    if (!targetable(o) || !covers(o)) continue;
+    const dx = o.x - cx, dz = o.z - cz, clawed = o.claw > 0;
+    if (clawed) damage(o, 3000, f, 0, 0, 'stun', { kind: 'skill2', exact: true, pierce: true, still: true, from: f });
+    if (!targetable(o)) continue;
+    if (i) damage(o, 5600, f, dx, dz, 'blown', { kind: 'skill2', ignoreDef: true, launch: 20, from: f });
+    else damage(o, 2800, f, dx * 0.1, dz * 0.1, 'stun', { kind: 'skill2', ignoreDef: true, still: true, from: f });
+  }
+}
+function leoPose(f) {
+  const st = f.state, e = f.el, b = f.form === 'beast';
+  let a = [0.3, -0.5, 0], c = [0.3, 0.5, 0], az = 0.05, cz = 0.05;
+  if (st === 'attack') {
+    const k = clamp(e / (f.hitAt + 0.18), 0, 1), sn = Math.sin(k * Math.PI);
+    if (b && f.multi > 1) {
+      // four quick thrusts, right-left-right-left, the second of each pair a little higher; the fists fly out apart from the body
+      const t = e - f.hitAt, i = clamp(Math.round(t / 0.22), 0, 3), sx = clamp(1 - Math.abs(t - i * 0.22) / 0.13, 0, 1), right = i % 2 === 0, up = i >= 2 ? -0.35 : 0;
+      a = [0.3, -0.2, 0]; c = [0.3, 0.2, 0]; az = 0.3; cz = 0.3;
+      if (right) { a = [-0.05 + up, -0.1, 0]; az = 0.4 + sx * 1.5; } else { c = [-0.05 + up, 0.1, 0]; cz = 0.4 + sx * 1.5; }
+    } else if (f.heavy) { a = [0.3, -1.0, 0]; c = [0.3, 1.0, 0]; }
+    else { const R = f.step === 0; const x = -0.05; a = R ? [x, -0.08, 0] : [0.4, -0.3, 0]; c = R ? [0.4, 0.3, 0] : [x, 0.08, 0]; az = R ? 0.1 + sn * 1.2 : 0.05; cz = R ? 0.05 : 0.1 + sn * 1.2; }
+  } else if (st === 'lmark') { a = [0.2, -0.4, 0]; c = [-2.75, 0.15, 0]; }
+  else if (st === 'lkick') { a = [0.5, -1.0, 0]; c = [0.5, 1.0, 0]; }
+  else if (st === 'lzig') { a = [0.9, -0.2, 0]; c = [0.9, 0.2, 0]; }
+  else if (st === 'bstab') { if (f.hit) { a = [-0.1, 0, 0]; az = 1.0; c = [0.6, 0.6, 0]; } else { a = [-0.5, -0.9, 0]; c = [0.2, 0.6, 0]; } }
+  else if (st === 'bblast') { if (f.stage > 0) { a = [-0.1, -0.1, 0]; c = [-0.1, 0.1, 0]; az = cz = 0.6; } else { a = [-0.3, -1.4, 0]; c = [-0.3, 1.4, 0]; } }
+  else if (f.moving) { a = [0.6, -0.4, 0]; c = [0.6, 0.4, 0]; }
+  if (!f.ah) f.ah = [f.arm.position.x, f.arm.position.y, f.arm2.position.x, f.arm2.position.y];
+  let ay = 0, cy = 0, ax = 0, cx = 0;
+  if (st === 'bblast' && f.stage > 0) { ay = 0.3; cy = -0.3; ax = -f.ah[0] * 0.85; cx = -f.ah[2] * 0.85; a = [-0.02, 0, 0]; c = [-0.02, 0, 0]; az = cz = 0.9; }
+  f.arm.position.set(f.ah[0] + ax, f.ah[1] + ay, az); f.arm2.position.set(f.ah[2] + cx, f.ah[3] + cy, cz);
+  f.arm.rotation.set(a[0], a[1], a[2]); f.arm2.rotation.set(c[0], c[1], c[2]);
+}
 const favoured = (a, b) => ADV[a.attr][b.attr] > 0;
 // the flame fan fighter toughens up inside a treasure area the other team owns
 const raiding = f => f.role === 'flame' && treasures.some(t => t.owner === 1 - f.team && dist(f, t) < AREA);
@@ -2020,6 +2389,7 @@ function attack(f) {
   if (busy(f) || capturingState(f)) return false;
   if (f.role === 'oni') return twinAttack(f);
   if (f.role === 'quake') return quakeAttack(f);
+  if (f.role === 'leo') return leoAttack(f);
   if (f.role === 'snake') {
     const st = clock - f.lastAtk < 0.85 ? (f.step + 1) % 3 : 0;
     if (st === 0) f.kept = f.human ? f.atkHeld : (f.hp < f.max * 0.4 && R() < 0.5);
@@ -2628,6 +2998,7 @@ function inflictFaint(o, seconds) {
   if (o.role === 'oni') { say(o, '状態異常無効'); return false; }
   if (gumShielded(o)) { say(o, '状態異常無効'); return false; }
   if (gumNormal(o)) seconds *= 0.2;
+  if (o.role === 'leo') seconds *= 0.2;
   if (o.role === 'quake') { if (o.state === 'quake') return false; seconds *= 0.2; }
   if (o.role === 'storm') {
     if (near(o)) floatText(o.x, 3.4, o.z, '気絶無効', 'just');
@@ -2636,7 +3007,7 @@ function inflictFaint(o, seconds) {
   }
   if (unshaken(o)) return false;
   leaveCapture(o);
-  o.faint = Math.max(o.faint, seconds); o.holding = false;
+  o.faint = Math.max(o.faint, seconds); o.holding = false; leoAfflicted(o);
   if (!['down', 'blown', 'stun'].includes(o.state)) o.state = 'faint';
   if (near(o)) floatText(o.x, 3.4, o.z, '気絶！', 'big');
   return true;
@@ -2659,6 +3030,7 @@ function skill1(f) {
   if (f.role === 'quake') return quakeSkill(f, 1);
   if (f.role === 'haki') return hakiRoar(f);
   if (f.role === 'snake') return snakeSkill1(f);
+  if (f.role === 'leo') return f.form === 'beast' ? leoB1(f) : leoMarkStart(f);
   if (f.role === 'gum') return f.form === 'normal' ? morph(f, 'snake') : release(f);
   if (f.role === 'oni') {
     // a green glint, then straight through the target
@@ -2802,6 +3174,7 @@ function skill2(f) {
   if (f.role === 'quake') return quakeSkill(f, 2);
   if (f.role === 'haki') return hakiRun(f);
   if (f.role === 'snake') return snakeSkill2(f);
+  if (f.role === 'leo') return f.form === 'beast' ? leoB2(f) : leoZig(f);
   if (f.role === 'gum') return f.form === 'normal' ? morph(f, 'bound') : barrage(f);
   if (f.role === 'oni') {
     f.s2 = f.d.cd2; f.state = 'focus'; f.el = 0; f.level = 0; f.holding = true; f.shiftUsed = false; f.hit = false;
@@ -3014,7 +3387,7 @@ function blast(f, radius, amount, burnTime, launch) {
   }
 }
 function dodge(f) {
-  if (['dead', 'down', 'blown', 'faint', 'dodge', 'skill1', 'skill2', 'charge', 'counter', 'gather', 'thrust', 'focus', 'ranbu', 'plant', 'spent', 'morph', 'barrage', 'quake', 'aura', 'sdash'].includes(f.state) || f.faint > 0 || f.spentT > 0) return false;
+  if (['dead', 'down', 'blown', 'faint', 'dodge', 'skill1', 'skill2', 'charge', 'counter', 'gather', 'thrust', 'focus', 'ranbu', 'plant', 'spent', 'morph', 'barrage', 'quake', 'aura', 'sdash', 'lmark', 'lkick', 'lzig', 'bstab', 'bblast'].includes(f.state) || f.faint > 0 || f.spentT > 0) return false;
   // the dodge button always ends a capture, even while the dodge itself is recharging
   if (f.dg > 0) { if (!capturingState(f)) return false; leaveCapture(f); return true; }
   leaveCapture(f);
@@ -3032,10 +3405,12 @@ const guarded = (t, team) => inArea(t, 1 - team);
 const holderOf = t => F.find(f => capturingState(f) && f.cap === t);
 const peopleIn = (t, team) => crewOf(t, team).length;
 // helpers stop counting while an opponent is inside, unless the holder is flame-clad
-const ignoresFoes = f => flameOn(f) || ghostCap(f) || f.role === 'haki';
+const leoHidden = f => f.role === 'leo' && f.form === 'getter' && f.hp >= f.max * 0.5 && alive(f);
+const ignoresFoes = f => flameOn(f) || ghostCap(f) || f.role === 'haki' || leoHidden(f);
+const leoAlone = (t, h) => h.role === 'leo' && inEnemyArea(h) && !F.some(q => q !== h && q.team === h.team && alive(q) && dist(q, t) < AREA);
 const soloPull = (t, h) => !ignoresFoes(h) && guarded(t, h.team);
 const pullWeight = f => styleOf(f) === 'getter' ? 1.5 : 1;
-const pullPower = (t, h) => pullWeight(h) * (flameOn(h) ? 1.5 : 1) * (ghostCap(h) ? 1.5 : 1) * (hakiAlone(h) ? 1.5 : 1)
+const pullPower = (t, h) => pullWeight(h) * (flameOn(h) ? 1.5 : 1) * (ghostCap(h) ? 1.5 : 1) * (leoAlone(t, h) ? 1.5 : 1) * (hakiAlone(h) ? 1.5 : 1)
   + (soloPull(t, h) ? 0 : crewOf(t, h.team).filter(f => f !== h).reduce((sum, f) => sum + HELP * pullWeight(f), 0));
 // an owned gauge refills only while its owners are inside and no opponent is
 function refillPower(t) {
@@ -3068,6 +3443,7 @@ function ignite(o, by, seconds) {
   if (snakeSafe(o)) { say(o, '状態異常無効'); return; }
   if (gumShielded(o)) { say(o, '状態異常無効'); return; }
   if (gumNormal(o)) seconds *= 0.2;
+  if (o.role === 'leo') { seconds *= 0.2; leoAfflicted(o); }
   if (o.role === 'quake') seconds *= 0.2;
   if (o.role === 'oni') { seconds *= 0.2; say(o, '状態異常短縮'); }
   o.burn = { t: Math.max(o.burn ? o.burn.t : 0, seconds), tick: o.burn ? o.burn.tick : 1, by };
@@ -3095,7 +3471,8 @@ function damage(o, amount, by, kx, kz, react, opt = {}) {
   if (skillKind(opt.kind) && covered(opt.from || by, o)) return 0;
   if (o.state === 'counter') { if (cleaves(by, o)) strip(o); counterSuccess(o); return 0; }
   if (wardBlocks(o, by)) return 0;
-  const sBuff = o.role === 'snake' && by !== o && by.team !== o.team && buffedBy(by);
+  const leoB = o.role === 'leo' && by !== o && by.team !== o.team && leoBuffed(by);
+  const sBuff = (o.role === 'snake' && by !== o && by.team !== o.team && buffedBy(by)) || leoB;
   answer(o, by);   // before anything is worked out, so the new colour already counts
   const cleave = cleaves(by, o), guarding = o.role === 'oni' && favoured(o, by);
   if (cleave) strip(o);
@@ -3116,12 +3493,19 @@ function damage(o, amount, by, kx, kz, react, opt = {}) {
   if (by.weak > 0) m *= 0.7;
   if (by.role === 'gum' && by.form === 'bound' && by.hp >= by.max * 0.5) m *= 1.3;
   if (by.role === 'snake' && kind === 'normal' && inTre(by)) m *= 1.5;
+  if (by.powT > 0) m *= 1.3;
+  if (by.role === 'leo') {
+    if (defRaised(o)) m *= 1.3;
+    if (by.form === 'beast' && favoured(by, o)) m *= 1.3;
+    if (by.form === 'beast' && kind === 'normal' && by.hp >= by.max * 0.5) opt = { ...opt, ignoreDef: true };
+  }
   const raider = raiding(o);
   if (!opt.pierce) {
     if (o.role === 'flame' && favoured(o, by)) m *= 0.8;
     if (flameOn(o)) m *= 0.7;
     if (raider) m *= 0.7;
     if (o.role === 'snake' && inTre(o)) m *= 0.7;
+    if (o.role === 'leo') { if (leoB) m *= 0.7; if (o.form === 'beast' && o.hp >= o.max * 0.5) m *= 0.5; if (o.form === 'getter' && favoured(o, by)) m *= 0.5; }
     if (o.state === 'charge' || (o.role === 'flame' && o.state === 'skill2')) m *= 0.5;
     if (sturdy) m *= 0.7;
     if (o.state === 'focus') m *= 0.3;
@@ -3140,10 +3524,11 @@ function damage(o, amount, by, kx, kz, react, opt = {}) {
     }
     if (o.defDown > 0) m *= 1.2;
     if (guarding) m *= 0.5;
-    m /= 1 + (o.guardT > 0 ? GUARD : 0) + (o.braceT > 0 ? BRACE : 0) + (o.wardT > 0 ? SURGE : 0) + (o.wardG > 0 ? 0.3 : 0);
+    m /= 1 + (o.guardT > 0 ? GUARD : 0) + (o.braceT > 0 ? BRACE : 0) + (o.wardT > 0 ? SURGE : 0) + (o.wardG > 0 ? 0.3 : 0) + (o.defT > 0 ? 0.5 : 0);
     if (!opt.ignoreDef) m *= 1 - o.d.def;
   }
   let d = Math.max(1, Math.round(amount * m * srand(0.92, 1.08)));
+  if (opt.exact) d = Math.max(1, Math.round(amount));
   if (o.role === 'quake' && d >= o.max * 0.5) { d = Math.max(1, Math.round(d / 2)); say(o, '大ダメージ半減'); }
   if (o.role === 'haki' && o.state === 'aura' && !opt.pierce) o.saved += d * 7 / 3;   // what the skill took off, paid back at the end
   const before = o.hp;
@@ -3158,6 +3543,8 @@ function damage(o, amount, by, kx, kz, react, opt = {}) {
   if (by.role === 'quake' && dealt > 0 && by !== o) quakeHit(by, o);
   if (o.role === 'snake' && by !== o && by.team !== o.team && dealt > 0) snakeReact(o, by, kind, sBuff);
   if (by.role === 'snake' && by !== o && dealt > 0) snakeStrike(by, o, kind);
+  if (o.role === 'leo' && by !== o && by.team !== o.team && dealt > 0) leoReact(o, by, leoB);
+  if (by.role === 'leo' && by !== o && dealt > 0 && o.hp > 0) leoStrike(by, o, kind, opt, dealt);
   if (opt.weaken && !sBuff && dealt > 0 && !(o.weak > 0) && o.hp > 0) { o.weak = 20; say(o, '攻撃-30%'); }
   // placeholder for the pirate-crew trait: no such fighter is in the roster yet
   if (o.role === 'quake' && by.d.crew === 'dark' && by !== o) { by.atkUp = by.shiftT = by.wrathT = 0; if (!(by.weak > 0)) by.weak = 10; }
@@ -3173,12 +3560,12 @@ function damage(o, amount, by, kx, kz, react, opt = {}) {
   }
   // the storm swordsman only shrugs off staggers during the first skill
   const rushing = o.role === 'storm' && o.state === 'skill1';
-  const armored = ['skill1', 'skill2', 'charge', 'gather', 'thrust', 'focus', 'ranbu', 'morph', 'barrage', 'quake', 'aura'].includes(o.state) && !rushing;
+  const armored = ['skill1', 'skill2', 'charge', 'gather', 'thrust', 'focus', 'ranbu', 'morph', 'barrage', 'quake', 'aura', 'lmark', 'lkick', 'lzig', 'bstab', 'bblast'].includes(o.state) && !rushing;
   const bigSolid = o.role === 'quake' && buffedBy(by);   // not staggered or blown away by a powered-up attacker
   const holdsFlag = o.role === 'gum' && o.form === 'snake' && capturingState(o);
   // nothing moves him during the second skill, and an opponent he has the edge on cannot stagger or launch him
-  const rooted = (o.role === 'oni' && (o.state === 'focus' || o.state === 'ranbu')) || hakiSolid(o) || (o.role === 'snake' && inTre(o));
-  const planted = guarding && (react === 'stun' || react === 'blown');
+  const rooted = (o.role === 'oni' && (o.state === 'focus' || o.state === 'ranbu')) || hakiSolid(o) || (o.role === 'snake' && inTre(o)) || (o.role === 'leo' && capturingState(o));
+  const planted = (guarding && (react === 'stun' || react === 'blown')) || (o.role === 'leo' && (react === 'stun' || react === 'blown') && inEnemyArea(o));
   const mark = edge > 0 ? ' ▲' : edge < 0 ? ' ▼' : '';
   burst(o.x, 1.4, o.z, TEAM[by.team].color, big ? 10 : 5, 7);
   if (mine(by)) { floatText(o.x, 2.8, o.z, d + mark, big ? 'big' : ''); shake = Math.max(shake, big ? 0.35 : 0.12); sfx.hit(); }
@@ -3199,7 +3586,7 @@ function damage(o, amount, by, kx, kz, react, opt = {}) {
   if (o.role === 'haki' && o.state === 'cap' && by !== o && dealt > 0 && o.hakiShout < 3) hakiShout(o);
   if (by.role === 'oni' && !revived) { tallyHit(by, o); if (!alive(o)) return dealt; }
   if (guarding) say(o, planted ? 'ダメージ半減・よろけ無効' : 'ダメージ半減');   // one note, so two never overlap
-  const ignored = (react === 'stun' && (unshaken(o) || raider || rushing || steady(o) || holdsFlag)) || (react === 'down' && (raider || holdsFlag));
+  const ignored = (react === 'stun' && (unshaken(o) || raider || rushing || steady(o) || holdsFlag || (o.role === 'leo' && d <= o.max * 0.2))) || (react === 'down' && (raider || holdsFlag));
   // the storm swordsman's blows sometimes stun: then the target stands there stunned, neither knocked down nor blown away
   const stunned = !sBuff && ((by.role === 'storm' && dealt > 0 && !opt.launch && R() < FAINT_CHANCE && inflictFaint(o, FAINT_TIME)) || (opt.vib && dealt > 0 && R() < 0.5 && inflictVib(o, 3)));
   if (!rooted && !planted && !stunned && !bigSolid && !opt.still && (opt.launch || (!armored && !ignored))) {
@@ -3225,13 +3612,14 @@ function gumHit(by, o, dealt, kind) {
 }
 function knockOut(o, by) {
   o.hp = 0; o.state = 'dead'; o.t = RESPAWN; o.cap = null; o.burn = null; o.flame = 0; o.stats.down++;
-  Object.assign(o, { stone: 0, ward: 0, storm: 0, atkUp: 0, guardT: 0, braceT: 0, shiftT: 0, wrathT: 0, wardT: 0, faint: 0, spentT: 0, slip: 0, vib: 0, steadyT: 0, wardG: 0, gumUp: 0, weak: 0, surge: 0, hitLog: [], defDown: 0, saved: 0 });
+  Object.assign(o, { claw: 0, slowT: 0, haste: 0, hasteT: 0, powT: 0, defT: 0, koOff: 0, stone: 0, ward: 0, storm: 0, atkUp: 0, guardT: 0, braceT: 0, shiftT: 0, wrathT: 0, wardT: 0, faint: 0, spentT: 0, slip: 0, vib: 0, steadyT: 0, wardG: 0, gumUp: 0, weak: 0, surge: 0, hitLog: [], defDown: 0, saved: 0 });
   (o.roarList || []).forEach(e => e.defDown = 0); o.roarList = [];
   walls.filter(w => w.shield && w.by === o).forEach(dropWall);
   if (o.role === 'gum' && o.form !== 'normal') setForm(o, 'normal');
+  if (o.role === 'leo' && o.form !== 'getter') leoSetForm(o, 'getter');
   // in the round form every knock-out also winds the second skill back and restores health
-  if (by.role === 'gum' && by.form === 'bound' && by !== o && alive(by)) { by.s2 = Math.max(0, by.s2 - by.d.cd2 * 0.3); mend(by, by.max * (by.lastKind === 'skill2' ? 0.35 : 0.15)); }
-  if (by.role === 'storm' && by !== o && alive(by)) { by.s2 = Math.max(0, by.s2 - by.d.cd2 * 0.3); mend(by, by.max * 0.15); }
+  if (by.role === 'gum' && by.form === 'bound' && by !== o && alive(by) && !(by.koOff > 0)) { by.s2 = Math.max(0, by.s2 - by.d.cd2 * 0.3); mend(by, by.max * (by.lastKind === 'skill2' ? 0.35 : 0.15)); }
+  if (by.role === 'storm' && by !== o && alive(by) && !(by.koOff > 0)) { by.s2 = Math.max(0, by.s2 - by.d.cd2 * 0.3); mend(by, by.max * 0.15); }
   by.stats.ko++; by.stats.score += 1000; points[by.team] += 8000;
   burst(o.x, 1.5, o.z, TEAM[o.team].color, 30, 12); shockwave(o.x, o.z, 4, 0xffffff, 0.4);
   feed(`${who(by)}が${who(o)}をKO`, by.team);
@@ -3457,6 +3845,7 @@ function updateFighter(f, dt) {
   // behind on treasures, the storm swordsman's first skill and dodge come back faster
   const rush = behind(f) ? 1.5 : 1;
   if (f.role === 'gum') gumTick(f, dt);
+  if (f.role === 'leo') leoTick(f, dt);
   f.s1 -= dt * rush; f.s2 -= dt * (f.role === 'gum' && f.form === 'bound' && f.hp >= f.max * 0.5 ? 1.5 : 1); f.dg -= dt * rush; f.inv -= dt; f.wait -= dt;
   f.flame = Math.max(0, f.flame - dt); f.storm = Math.max(0, f.storm - dt); f.faint = Math.max(0, f.faint - dt); f.spentT = Math.max(0, f.spentT - dt);
   if (f.vib > 0 && near(f)) {
@@ -3466,8 +3855,13 @@ function updateFighter(f, dt) {
   f.guardT -= dt; f.braceT -= dt; f.shiftT -= dt; f.wrathT -= dt; f.wardT -= dt; f.slip -= dt; f.vib = Math.max(0, f.vib - dt); f.steadyT -= dt; f.wardG -= dt;
   f.surge = Math.max(0, (f.surge || 0) - dt); f.weak = Math.max(0, (f.weak || 0) - dt); f.defDown = Math.max(0, (f.defDown || 0) - dt);
   f.stone = f.faint > 0 ? Math.max(0, (f.stone || 0) - dt) : 0;
+  f.claw = Math.max(0, (f.claw || 0) - dt); f.slowT = Math.max(0, (f.slowT || 0) - dt); f.hasteT = Math.max(0, (f.hasteT || 0) - dt); f.powT = Math.max(0, (f.powT || 0) - dt); f.defT = Math.max(0, (f.defT || 0) - dt); f.koOff = Math.max(0, (f.koOff || 0) - dt);
+  if (f.claw > 0) { f.kept = false; if (!f.human) f.holding = false; }
+  if (f.role === 'leo' && alive(f) && inEnemyArea(f)) { f.weak = 0; f.defDown = 0; f.slowT = 0; }
+  if (f.markFx && !(f.state === 'lmark' && mine(f))) f.markFx.visible = false;
   if (f.role === 'haki' && f.state !== 'dead') hakiTick(f, dt);
   if (f.role === 'snake' && f.state !== 'skill2' && f.state !== 'sdash') f.lift = 0;
+  if (f.role === 'leo' && f.state !== 'lkick' && f.state !== 'lzig') f.lift = 0;
   if (f.state === 'dead') {
     f.t -= dt;
     if (f.t <= 0) {
@@ -3486,19 +3880,88 @@ function updateFighter(f, dt) {
   else if (f.spentT <= 0 && f.state === 'spent') f.state = 'free';
   let vx = 0, vz = 0;
   if (f.state === 'free') {
-    vx = f.mx * f.d.speed; vz = f.mz * f.d.speed;
+    { const sp = spdOf(f); vx = f.mx * sp; vz = f.mz * sp; }
     if (Math.hypot(f.mx, f.mz) > 0.1) f.face = Math.atan2(f.mx, f.mz);
   } else if (f.state === 'toCap') {
     const dx = f.spotX - f.x, dz = f.spotZ - f.z, d = Math.hypot(dx, dz);
     f.t += dt; f.face = Math.atan2(dx, dz);
     if (d < 0.35 || f.t > 2) { f.state = 'cap'; f.face = angTo(f, f.cap); }
-    else { const sp = Math.min(f.d.speed * 1.25, d / dt); vx = dx / d * sp; vz = dz / d * sp; }
+    else { const sp = Math.min(spdOf(f) * 1.25, d / dt); vx = dx / d * sp; vz = dz / d * sp; }
   } else if (f.state === 'cap') {
     if (f.cap.owner === f.team) leaveCapture(f);
   } else if (f.state === 'quake') {
     f.el += dt; f.t -= dt;
     while (f.state === 'quake' && f.tick < f.ticks && f.el >= f.hitAt + f.tick * QUAKE_GAP) { quakePulse(f, f.tick); f.tick++; f.hit = true; }
     if (f.t <= 0 && f.state === 'quake') f.state = 'free';
+  } else if (f.state === 'attack' && f.role === 'leo') {
+    f.el += dt; f.t -= dt;
+    if (f.step === 0 && f.human && !f.atkHeld) f.kept = false;
+    if (f.multi > 1) { const o = nearestFoe(f, 2.2, undefined, true); if (!o) { vx = Math.sin(f.face) * 4.5; vz = Math.cos(f.face) * 4.5; } }
+    else if (f.el < f.hitAt + 0.06) { vx = Math.sin(f.face) * f.lunge; vz = Math.cos(f.face) * f.lunge; }
+    while (f.state === 'attack' && f.shot < f.multi && f.el >= f.hitAt + f.shot * 0.22) { leoHit(f, f.shot, f.multi); f.shot++; f.hit = true; }
+    if (f.t <= 0 && f.state === 'attack') {
+      f.state = 'free';
+      if (f.change) { f.change = false; f.lastAtk = -9; f.step = 0; f.kept = false; if (f.human) f.relock = true; leoChange(f); }
+      else if (!f.human && f.heavy) f.wait = srand(0.7, 1.4) * levelOf(f.team).wait;
+    }
+  } else if (f.state === 'lmark') {
+    f.el += dt;
+    const held = f.human ? f.holdS1 : clock < f.holdUntil, M = f.mk;
+    if (f.human) { M.x += f.mx * 13 * dt; M.z += f.mz * 13 * dt; }
+    else { const o = nearestFoe(f, LEO_RANGE + 4, undefined, true); if (o) { const d = Math.hypot(o.x - M.x, o.z - M.z) || 1, k = Math.min(1, 14 * dt / d); M.x += (o.x - M.x) * k; M.z += (o.z - M.z) * k; } }
+    const dx = M.x - f.x, dz = M.z - f.z, d = Math.hypot(dx, dz);
+    M.x = clamp(M.x, -HALF_X + 1.5, HALF_X - 1.5); M.z = clamp(M.z, -HALF_Z + 1.5, HALF_Z - 1.5);
+    if (d > 0.5) f.face = angTo(f, M);
+    leoMarkFx(f);
+    for (let i = 0; i < 2; i++) { const a = rand(0, TAU); burst(f.x + Math.sin(a) * rand(0.6, 1.4), rand(0.2, 2.8), f.z + Math.cos(a) * rand(0.6, 1.4), 0xffffff, 1, 1.2); }
+    if ((!held && f.el >= 0.15) || f.el >= 3) leoKick(f);
+  } else if (f.state === 'lkick') {
+    f.el += dt; f.inv = Math.max(f.inv, 0.12);
+    if (f.el < 0.22) f.lift = 0;
+    else {
+      if (!f.gone) {
+        f.gone = true; f.x = f.dest.x; f.z = f.dest.z; constrain(f);
+        const o = nearestFoe(f, 14, undefined, true); if (o) f.face = angTo(f, o);
+        flare(f.x, 1.4, f.z, 1.2, [0xffffff, 0x9fe6ff, 0xbfeaff]); leoAfter(f);
+      }
+      if (f.el < 0.55) { const k = (f.el - 0.22) / 0.33; f.lift = 7 * (1 - (1 - k) * (1 - k)); }
+      else if (f.el < 0.7) { const k = (f.el - 0.55) / 0.15; f.lift = 7 * (1 - k * k); }
+      else { f.lift = 0; if (!f.hit) { f.hit = true; leoKickLand(f); } }
+    }
+    if (f.el >= 1.05) { f.state = 'free'; f.lift = 0; }
+  } else if (f.state === 'lzig') {
+    f.el += dt; f.inv = Math.max(f.inv, 0.2);
+    const w = f.zp[f.zi];
+    if (w) {
+      const dx = w.x - f.x, dz = w.z - f.z, d = Math.hypot(dx, dz), step = 48 * dt;
+      if (d > 0.01) f.face = Math.atan2(dx, dz);
+      if (d <= step && Math.abs(w.h - f.lift) > 0.5 && d < 0.01) { f.lift += (w.h - f.lift) * Math.min(1, 14 * dt); }
+      else if (d <= step) { f.x = w.x; f.z = w.z; leoZigHit(f, f.zi === f.zp.length - 1); f.zi++; if (f.zi >= f.zp.length) f.zEnd = f.el; }
+      else { f.x += dx / d * step; f.z += dz / d * step; }
+      constrain(f); f.lift += (w.h - f.lift) * Math.min(1, 14 * dt);
+      if ((f.trail -= dt) <= 0) { f.trail = 0.03; leoAfter(f); }
+    }
+    if (f.zEnd >= 0 && f.el >= f.zEnd + 0.12) f.lift = 0;
+    if (f.zEnd >= 0 && f.el >= f.zEnd + 0.3) f.state = 'free';
+    if (f.el > 2.5) f.state = 'free';
+  } else if (f.state === 'bstab') {
+    f.el += dt;
+    const m = f.mark && alive(f.mark) ? f.mark : null;
+    if (!f.hit) {
+      if (m) f.face = angTo(f, m);
+      if (f.el < 0.12) { /* gather */ }
+      else if (f.el < 0.75 && (m ? dist(f, m) > 2.6 : f.el < 0.4)) {
+        vx = Math.sin(f.face) * 42; vz = Math.cos(f.face) * 42;
+        if ((f.trail -= dt) <= 0) { f.trail = 0.03; leoAfter(f); }
+      } else { f.hit = true; f.hitT = f.el; leoStab(f); }
+    } else if (f.el >= f.hitT + 0.38) f.state = 'free';
+  } else if (f.state === 'bblast') {
+    f.el += dt; f.inv = Math.max(f.inv, 0.15);
+    f.face = Math.atan2(f.cx - f.x, f.cz - f.z);
+    if (f.stage > 0 && (f.pulseT = (f.pulseT || 0) - dt) <= 0) { f.pulseT = 0.1; const fx = Math.sin(f.face), fz = Math.cos(f.face); burst(f.x + fx * 1.5, 1.35 + rand(-0.4, 0.4), f.z + fz * 1.5, 0xffffff, 3, 6); }
+    if (f.stage === 0 && f.el >= f.hitAt) { f.stage = 1; f.hit = true; leoRoar(f, 0); }
+    if (f.stage === 1 && f.el >= f.hitAt + 0.75) { f.stage = 2; leoRoar(f, 1); }
+    if (f.el >= f.hitAt + 1.35) f.state = 'free';
   } else if (f.state === 'attack' && f.role === 'quake') {
     f.el += dt; f.t -= dt;
     if (f.step === 0 && f.human && !f.atkHeld) f.kept = false;
@@ -3790,6 +4253,7 @@ function updateFighter(f, dt) {
     f.t -= dt;
     // white wind circling the feet shows the counter is ready
     for (let i = 0; i < 2; i++) { const a = clock * 10 + i * Math.PI; burst(f.x + Math.sin(a) * 1.6, 0.25, f.z + Math.cos(a) * 1.6, 0xffffff, 1, 1.6); }
+    for (let i = 0; i < 3; i++) { const a = clock * 6 + i * 2.1; burst(f.x + Math.sin(a) * 1.3, 0.6 + ((clock * 1.6 + i / 3) % 1) * 3.4, f.z + Math.cos(a) * 1.3, i % 2 ? 0xffffff : 0xffd9a0, 1, 1.4); }
     if (f.t <= 0) { spend(f); say(f, '反撃失敗', 'hurt'); }
   } else if (f.state === 'skill2') {
     f.el += dt; f.t -= dt;
@@ -3897,11 +4361,11 @@ function think(f) {
     if (meat) { ai.meat = meat; ai.mode = 'meat'; return; }
   }
   if (here && here.owner !== f.team) {
-    if (guarded(here, f.team) && !fire && !ghostCap(f) && f.role !== 'haki') {
+    if (guarded(here, f.team) && !fire && !ghostCap(f) && !leoHidden(f) && f.role !== 'haki') {
       // clear out whoever is blocking the treasure
       const blocker = F.find(o => o.team !== f.team && targetable(o) && dist(o, here) < AREA);
       if (blocker) foe = blocker;
-    } else if (fire || ghostCap(f) || f.role === 'haki' || (!close && !thief)) {
+    } else if (fire || ghostCap(f) || leoHidden(f) || f.role === 'haki' || (!close && !thief)) {
       if (startCapture(f)) { ai.mode = 'cap'; return; }
       // a teammate has the flag: stay inside the area and stand guard
       if (holderOf(here)) { ai.target = here; ai.foe = null; ai.mode = 'move'; return; }
@@ -3914,6 +4378,14 @@ function think(f) {
     if (f.role === 'oni') {
       if (open && gap > 4 && gap < 16 && R() < 0.2 * eager) skill1(f);
       else if (open && gap < 13 && R() < 0.17 * eager) skill2(f);
+    } else if (f.role === 'leo') {
+      if (f.form === 'getter') {
+        if (open && gap > 5 && gap < 15 && R() < 0.2 * eager) skill1(f);
+        else if (open && gap > 5 && gap < 22 && R() < 0.17 * eager) skill2(f);
+      } else {
+        if (open && gap > 4 && gap < 20 && R() < 0.2 * eager) skill1(f);
+        else if (open && gap < 21 && R() < 0.16 * eager) skill2(f);
+      }
     } else if (f.role === 'snake') {
       if (open && gap > 3 && gap < 12 && R() < 0.22 * eager) skill1(f);
       else if (open && gap > 9 && gap < SNAKE_S2_RANGE - 2 && R() < 0.18 * eager) skill2(f);
@@ -4068,6 +4540,7 @@ function captured(t, h, helpers = []) {
   points[k] += 15000;
   h.stats.cap++; h.stats.score += 2000;
   if (h.role === 'gum' && h.form === 'snake') { mend(h, h.max * 0.3); h.s2 = Math.max(0, h.s2 - h.d.cd2 * 0.3); }
+  if (h.role === 'leo') { mend(h, h.max * 0.3); const k2 = h.form === 'beast' ? 'b2' : 'g2', o2 = k2 === 'b2' ? 'g2' : 'b2'; h.s2 = Math.max(0, h.s2 - LEO_CD[k2] * 0.3); h.lc[o2] = Math.max(0, h.lc[o2] - LEO_CD[o2] * 0.3); }
   if (h.role === 'haki') { mend(h, h.max * 0.3); h.s2 = Math.max(0, h.s2 - h.d.cd2 * 0.2); }
   if (h.role === 'flame') {
     const heal = Math.min(h.max - h.hp, h.max * 0.3);
@@ -4135,8 +4608,9 @@ function plantFx(t) {
 /* ---------- online: my own controls ---------- */
 const keys = {}, stick = { id: null, ox: 0, oy: 0, x: 0, y: 0 }, drag = { id: null, x: 0, y: 0, moved: 0, mouse: false };
 const cam = { yaw: Math.PI, x: 0, z: 59, manual: 0, wide: 0 };
-let holdAtk = false, holdS2 = false, s2Pointer = null, press = 0, uiScale = 1;
+let holdAtk = false, holdS1 = false, holdS2 = false, s2Pointer = null, press = 0, uiScale = 1;
 const BIT = { atk: 1, s1: 2, s2: 4, dodge: 8, cap: 16 };
+const isSealed = a => { const el = $({ atk: 'pAtk', s1: 'pS1', s2: 'pS2' }[a] || 'pDodge'); return !!el && el.classList.contains('sealed'); };
 function setTouch() { $('game').classList.add('touch'); $('keysTouch').hidden = false; $('keysPc').hidden = true; }
 if (coarse) setTouch();
 const KEYMAP = { KeyJ: 'atk', KeyK: 's1', KeyL: 's2', Space: 'dodge', ShiftLeft: 'dodge', KeyF: 'cap' };
@@ -4149,9 +4623,9 @@ addEventListener('keydown', e => {
   if (/^(Arrow|Space)/.test(e.code)) e.preventDefault();
   keys[e.code] = true;
   const a = KEYMAP[e.code];
-  if (a && !e.repeat) { press |= BIT[a]; if (a === 'atk') holdAtk = true; if (a === 's2') holdS2 = true; sendInput(); }
+  if (a && !e.repeat && !isSealed(a)) { press |= BIT[a]; if (a === 'atk') holdAtk = true; if (a === 's1') holdS1 = true; if (a === 's2') holdS2 = true; sendInput(); }
 });
-addEventListener('keyup', e => { keys[e.code] = false; if (e.code === 'KeyJ') holdAtk = false; if (e.code === 'KeyL') holdS2 = false; });
+addEventListener('keyup', e => { keys[e.code] = false; if (e.code === 'KeyJ') holdAtk = false; if (e.code === 'KeyK') holdS1 = false; if (e.code === 'KeyL') holdS2 = false; });
 canvas.addEventListener('pointerdown', e => {
   if (!inMatch()) return;
   e.preventDefault();
@@ -4189,13 +4663,13 @@ addEventListener('pointercancel', endPointer);
 $('game').addEventListener('contextmenu', e => { if (!typing()) e.preventDefault(); });
 [['pAtk', 'atk'], ['pS1', 's1'], ['pS2', 's2'], ['pDodge', 'dodge'], ['pCap', 'cap']].forEach(([id, a]) => {
   const b = $(id);
-  b.addEventListener('pointerdown', e => { e.preventDefault(); if (e.pointerType !== 'mouse') setTouch(); if (b.classList.contains('off') && a === 'cap') return; b.classList.add('on'); press |= BIT[a]; if (a === 'atk') holdAtk = true; if (a === 's2') { holdS2 = true; s2Pointer = e.pointerId; } sendInput(); });
-  const up = () => { b.classList.remove('on'); if (a === 'atk') holdAtk = false; };
+  b.addEventListener('pointerdown', e => { e.preventDefault(); if (e.pointerType !== 'mouse') setTouch(); if (b.classList.contains('off') && a === 'cap') return; if (isSealed(a)) return; b.classList.add('on'); press |= BIT[a]; if (a === 'atk') holdAtk = true; if (a === 's1') holdS1 = true; if (a === 's2') { holdS2 = true; s2Pointer = e.pointerId; } sendInput(); });
+  const up = () => { b.classList.remove('on'); if (a === 'atk') holdAtk = false; if (a === 's1') holdS1 = false; };
   // the held skill stays down until the finger lifts, even if it slides off the button
-  (a === 's2' ? [] : ['pointerup', 'pointercancel', 'pointerleave']).forEach(n => b.addEventListener(n, up));
+  (a === 's2' ? [] : a === 's1' ? ['pointerup', 'pointercancel'] : ['pointerup', 'pointercancel', 'pointerleave']).forEach(n => b.addEventListener(n, up));
 });
 ['pointerup', 'pointercancel'].forEach(n => addEventListener(n, e => { if (e.pointerId === s2Pointer) { s2Pointer = null; holdS2 = false; $('pS2').classList.remove('on'); } }));
-function clearInput() { for (const k in keys) keys[k] = false; holdAtk = false; holdS2 = false; s2Pointer = null; $('pS2').classList.remove('on'); press = 0; drag.id = null; releaseStick(); }
+function clearInput() { for (const k in keys) keys[k] = false; holdAtk = false; holdS1 = false; holdS2 = false; s2Pointer = null; $('pS2').classList.remove('on'); press = 0; drag.id = null; releaseStick(); }
 addEventListener('blur', clearInput);
 // the game buttons work from pointer events, so the browser's own touch gestures (magnifier, zoom) can be refused
 const refuse = e => { if (e.cancelable) e.preventDefault(); };
@@ -4214,7 +4688,7 @@ function sendInput() {
   const l = Math.max(1, Math.hypot(ix, iy)); ix /= l; iy /= l;
   input.x = ix; input.y = iy;
   const mx = -Math.sin(cam.yaw) * iy - Math.cos(cam.yaw) * ix, mz = -Math.cos(cam.yaw) * iy + Math.sin(cam.yaw) * ix;
-  link.send({ t: 'in', m: matchNo, x: Math.round(mx * 100), z: Math.round(mz * 100), h: (holdAtk ? 1 : 0) | (holdS2 ? 2 : 0), p: press, v: simN });
+  link.send({ t: 'in', m: matchNo, x: Math.round(mx * 100), z: Math.round(mz * 100), h: (holdAtk ? 1 : 0) | (holdS2 ? 2 : 0) | (holdS1 ? 4 : 0), p: press, v: simN });
   press = 0;
 }
 setInterval(sendInput, 33);
@@ -4223,7 +4697,7 @@ setInterval(sendInput, 33);
 function useInput([seat, x, z, h, p, v]) {
   const f = F[seat];
   if (!f || !f.human) return;
-  f.pad.x = x / 100; f.pad.z = z / 100; f.pad.atk = !!(h & 1); f.pad.s2 = !!(h & 2);
+  f.pad.x = x / 100; f.pad.z = z / 100; f.pad.atk = !!(h & 1); f.pad.s2 = !!(h & 2); f.pad.s1 = !!(h & 4);
   if (state !== 'play' || f.koHold > 0) return;
   for (const a in BIT) if (p & BIT[a]) {
     if (a === 'dodge' && rewind(f, v)) continue;
@@ -4253,13 +4727,14 @@ function control(f, dt) {
   const w = f.want;
   f.mx = f.pad.x; f.mz = f.pad.z;
   // while capturing, only dodge, the counter skill (or an opponent) can stop it
-  f.holding = f.pad.s2 || w.s2 > 0; f.atkHeld = f.pad.atk; f.atkHeldT = f.pad.atk ? (f.atkHeldT || 0) + dt : 0;
+  const sealed = f.claw > 0;   // the claw mark seals the long-press buttons
+  f.holding = (f.pad.s2 || w.s2 > 0) && !sealed; f.holdS1 = (f.pad.s1 || w.s1 > 0) && !sealed; f.atkHeld = f.pad.atk && !sealed; f.atkHeldT = f.atkHeld ? (f.atkHeldT || 0) + dt : 0;
   if (w.cap > 0 && startCapture(f)) w.cap = 0;
   if (w.dodge > 0 && dodge(f)) w.dodge = 0;
   if (w.s2 > 0 && skill2(f)) w.s2 = 0;
   if (w.s1 > 0 && skill1(f)) w.s1 = 0;
   if (!f.pad.atk) f.relock = false;
-  if ((w.atk > 0 || (f.pad.atk && !f.relock)) && attack(f)) w.atk = 0;
+  if ((w.atk > 0 || (f.pad.atk && !f.relock && !sealed)) && attack(f)) w.atk = 0;
   if (capturingState(f)) f.want = {};
   for (const k in f.want) f.want[k] -= dt;
 }
@@ -4285,7 +4760,7 @@ function seatEveryone(list) {
     const s = list[i];
     F[i] = makeFighter([s.role, s.attr], i);
     const f = F[i];
-    Object.assign(f, { human: !!s.human, name: s.name || '', lag: s.lag || 0, pad: { x: 0, z: 0, atk: false, s2: false }, want: {}, hurtLog: [], dying: null, koHold: 0 });
+    Object.assign(f, { human: !!s.human, name: s.name || '', lag: s.lag || 0, pad: { x: 0, z: 0, atk: false, s1: false, s2: false }, want: {}, hurtLog: [], dying: null, koHold: 0 });
     f.stats = { ko: 0, down: 0, cap: 0, score: 0 };
     label(f);
   }
@@ -4341,7 +4816,7 @@ function toNpc(seat) {
   const f = F[seat];
   if (!f || !f.human) return;
   feed(`${f.name}が抜けたのでNPCが引き継いだ`, f.team);
-  f.human = false; f.want = {}; f.pad = { x: 0, z: 0, atk: false, s2: false }; f.koHold = 0; f.holdUntil = clock + 0.5; label(f);
+  f.human = false; f.want = {}; f.pad = { x: 0, z: 0, atk: false, s1: false, s2: false }; f.koHold = 0; f.holdUntil = clock + 0.5; label(f);
   if (f.dying) f.dying.left = Math.min(f.dying.left, 0.01);
 }
 // a small summary of the game, compared with the room maker's now and then in case two devices drift apart
@@ -4479,6 +4954,10 @@ const ICON = {
   thrust: 'M46 24 29 12v7H13v10h16v7zM3 10h18v4H3zM2 22h8v4H2zM3 34h18v4H3z',
   cross: 'M4 4l14 5 26 28-6 6L12 17zM44 4l-5 13-26 27-7-6 25-28zM4 34l10 10-6 3-6-6zM44 34 34 44l6 3 6-6z',
   flurry: 'M3 15 45 3 20 17zM5 28l40-15-24 17zM8 40l36-17-21 19zM30 46l14-12-7 13z',
+  kick: 'M30 3l8 5-6 14 10 4-3 7-14-4-5 14-8-3 5-18zM4 40h26v5H4z',
+  zig: 'M6 6l12 0-8 10 14 0-12 12 18 0-14 14 4 2 18-16-14 0 12-12-14 0 8-10z',
+  claw: 'M8 4c4 10 4 22 0 40l6-2c4-14 4-26 0-38zM20 4c4 10 4 22 0 40l6-2c4-14 4-26 0-38zM32 4c4 10 4 22 0 40l6-2c4-14 4-26 0-38z',
+  roar: 'M24 4 30 18 44 12 36 25 46 34 32 33 28 46 24 34 20 46 16 33 2 34 12 25 4 12 18 18z',
   counter: 'M24 2l17 7v13c0 12-8 20-17 24C15 42 7 34 7 22V9zm-8 20 10-9v5c7 0 10 5 9 13-2-4-5-5-9-5v5z',
 };
 const SKILLS = {
@@ -4488,6 +4967,9 @@ const SKILLS = {
   quake: { s1: ['鬨の轟', 'cross'], s2: ['潮壁の陣（盾）', 'counter'] },
   snake: { s1: ['ひれ伏しなさい', 'cross'], s2: ['恋煩いの吐息', 'star'] },
   haki: { s1: ['覇王の咆哮', 'cross'], s2: ['天裂き（長押し）', 'flurry'] },
+  leo: { s1: ['嵐脚（長押し）', 'kick'], s2: ['剃刀', 'zig'] },
+  'leo:getter': { s1: ['嵐脚（長押し）', 'kick'], s2: ['剃刀', 'zig'] },
+  'leo:beast': { s1: ['手銃', 'claw'], s2: ['六王銃', 'roar'] },
   gum: { s1: ['蛇腹変化', 'dash'], s2: ['鞠玉変化', 'star'] },
   'gum:normal': { s1: ['蛇腹変化', 'dash'], s2: ['鞠玉変化', 'star'] },
   'gum:snake': { s1: ['蛇腹解除', 'counter'], s2: ['大蛇連弾（長押し）', 'flurry'] },
@@ -4557,7 +5039,7 @@ function updateEffects(dt) {
   }
 }
 function animate(f, dt) {
-  f.root.visible = f.state !== 'dead';
+  f.root.visible = f.state !== 'dead' && !(f.state === 'lkick' && f.el >= 0.1 && f.el < 0.22);
   if (!f.root.visible) return;
   f.root.position.set(f.x, 0, f.z);
   if (f.role === 'oni' && f.state === 'ranbu') f.model.rotation.y = f.face + f.el * RANBU_SPIN;
@@ -4608,6 +5090,25 @@ function animate(f, dt) {
     ud.wings.forEach(([w, e]) => { w.rotation.z = e * (0.12 + Math.sin(clock * (f.moving || f.state === 'sdash' || f.lift > 0.3 ? 9 : 3)) * 0.14 + (f.state === 'sdash' ? 0.45 : 0)); });
     ud.back.visible = f.ward > 0;
   }
+  if (f.role === 'leo') {
+    const L = f.leo, b = f.form === 'beast', st = f.state, e = f.el;
+    f.legs.forEach(l => { if (st !== 'attack') l.rotation.z = 0; });
+    L.suit.visible = !b; L.beast.visible = b; L.armG.forEach(g => g.visible = !b); L.armB.forEach(g => g.visible = b);
+    L.tail.rotation.y = Math.sin(clock * 3) * 0.35; L.tail.rotation.x = -0.4; L.wrap.rotation.z = Math.sin(clock * 2) * 0.04; L.wrap.position.y = Math.sin(clock * 3) * 0.05;
+    if (st === 'attack') {
+      const k = clamp(e / (f.hitAt + 0.18), 0, 1);
+      const sn = Math.sin(k * Math.PI);
+      f.legs.forEach(l => { l.rotation.z = 0; });
+      if (f.heavy) { y += 0.9 * sn; f.legs[0].rotation.x = -1.4; f.legs[0].rotation.z = (0.9 - 1.8 * k) * 1; f.legs[1].rotation.x = 0.4; tilt = -0.1; }
+      else if (b && f.multi > 1) { tilt = 0.6; f.legs[0].rotation.x = -0.5; f.legs[1].rotation.x = 0.5; }
+      else { const leg = f.step === 1 ? 1 : 0; f.legs[leg].rotation.x = -0.8 * sn; f.legs[1 - leg].rotation.x = 0.3; tilt = 0.15; }
+    } else if (st === 'lmark') { f.legs[0].rotation.x = -0.3; f.legs[1].rotation.x = 0.3; tilt = 0.32; }
+    else if (st === 'lkick') { f.legs[0].rotation.x = f.lift > 0.5 ? -0.9 : 0.2; f.legs[1].rotation.x = e < 0.55 ? -1.3 : e < 0.7 ? -0.2 : 0.3; tilt = e >= 0.55 && e < 0.7 ? 0.7 : e < 0.55 ? 0.35 : 0.1; if (e >= 0.7) y -= 0.3 * Math.sin(clamp((e - 0.7) / 0.3, 0, 1) * Math.PI); }
+    else if (st === 'lzig') { tilt = 0.55; f.legs[0].rotation.x = Math.sin(clock * 40) * 0.9; f.legs[1].rotation.x = -Math.sin(clock * 40) * 0.9; }
+    else if (st === 'bstab') { tilt = f.hit ? 0.4 : 0.6; f.legs[0].rotation.x = -0.8; f.legs[1].rotation.x = 0.6; }
+    else if (st === 'bblast') { tilt = -0.15; y = -0.15; f.legs[0].rotation.x = -0.5; f.legs[1].rotation.x = 0.5; }
+    y += f.lift || 0;
+  }
   if (f.role === 'haki' && f.state === 'aura') { y = -0.12; tilt = 0.75; f.legs[0].rotation.x = -0.9 + s * 0.5; f.legs[1].rotation.x = 0.8 - s * 0.5; }
   if (f.role === 'haki' && f.state === 'skill1') { y = f.hit ? -0.25 : -0.12; tilt = f.hit ? 0.5 : -0.18; f.legs[0].rotation.x = f.hit ? -0.95 : 0.75; f.legs[1].rotation.x = f.hit ? 0.5 : -0.25; }
   if (f.role === 'haki' && f.state === 'attack' && f.el < f.hitAt + 0.1) { tilt = 0.25; f.legs[f.step === 1 ? 1 : 0].rotation.x = -0.7; f.legs[f.step === 1 ? 0 : 1].rotation.x = 0.4; }
@@ -4648,6 +5149,7 @@ function animate(f, dt) {
     if (!right) { f.arm2.rotation.set(-1.5, 0, 0); f.arm2.position.z = 0.05 + Math.sin(k * Math.PI) * 1.3; }
   } else if (f.role === 'oni') animateBlades(f, dt);
   else if (f.role === 'snake' && !swap && f.state !== 'faint' && f.state !== 'spent') snakePose(f);
+  else if (f.role === 'leo' && !swap && f.state !== 'faint' && f.state !== 'spent') leoPose(f);
   else if (f.role === 'haki' && !swap && f.state !== 'faint' && f.state !== 'spent') hakiPose(f, dt, s);
   else if (f.role === 'quake' && (f.state === 'quake' || f.state === 'attack')) quakePose(f);
   else if (f.role === 'storm' && f.state === 'skill1') f.arm.rotation.set(0, f.hit ? 1.9 - clamp((f.el - f.slashAt) / 0.18, 0, 1) * 3.8 : 1.9, 0);   // left to right
@@ -4682,7 +5184,7 @@ function animate(f, dt) {
     f.ghost = ghost;
     f.allMats.forEach(m => { m.transparent = ghost; m.opacity = ghost ? 0.38 : 1; m.needsUpdate = true; });
   }
-  const hex = f.flash > 0 ? 0xaaaaaa : ghost ? 0x35566e : 0x000000;
+  const hex = f.flash > 0 ? 0xaaaaaa : ghost ? 0x35566e : f.claw > 0 ? 0x4a0e0e : 0x000000;
   f.skins.forEach(m => m.emissive.setHex(hex));
 }
 // the white giant's postures. First skill: legs wide, chest up, fists crossed above the head, then front on and one great hook to his side.
@@ -4967,7 +5469,7 @@ function drawMap() {
     g.beginPath(); g.arc(X(m.x), Z(m.z), 7, 0, TAU); g.fillStyle = '#b4502a'; g.fill(); g.strokeStyle = '#63e68a'; g.lineWidth = 3; g.stroke();
   }
   for (const f of F) {
-    if (!alive(f) || mine(f)) continue;
+    if (!alive(f) || mine(f) || (f.team !== P.team && leoHidden(f))) continue;
     g.beginPath(); g.arc(X(f.x), Z(f.z), 6.5, 0, TAU); g.fillStyle = TEAM[f.team].css; g.fill(); g.strokeStyle = '#111'; g.lineWidth = 2; g.stroke();
   }
   if (alive(P)) {
@@ -5060,6 +5562,17 @@ function drawHud() {
     if (P.ward > 0) chips.push(`<span style="--c:#d9640f">攻撃無効 残り${P.ward}・状態異常無効</span>`);
     if (inTre(P)) chips.push('<span style="--c:#4a5578">お宝エリア 被ダメ-30%・通常+50%・よろけなし</span>');
   }
+  if (P.role === 'leo' && alive(P)) {
+    chips.push(`<span style="--c:${P.form === 'beast' ? '#5a3fd0' : '#2a7fb8'}">${P.form === 'beast' ? '覚醒（アタッカー）' : '通常（ゲッター）'}</span>`);
+    if (P.powT > 0) chips.push(`<span style="--c:#b8431c">攻撃+30% ${Math.ceil(P.powT)}</span>`);
+    if (P.hasteT > 0) chips.push(`<span style="--c:#0f9c8a">移動速度+${Math.round(P.haste * 100)}% ${Math.ceil(P.hasteT)}</span>`);
+    if (P.defT > 0) chips.push(`<span style="--c:#2456a8">防御+50% ${Math.ceil(P.defT)}</span>`);
+    if (leoHidden(P)) chips.push('<span style="--c:#4a5578">敵マップに映らない・敵無視で奪取</span>');
+    if (P.form === 'beast' && P.hp >= P.max * 0.5) chips.push('<span style="--c:#4a5578">通常攻撃 防御無視・被ダメ-50%</span>');
+    if (inEnemyArea(P)) chips.push('<span style="--c:#4a5578">敵陣：よろけ・吹っ飛びなし</span>');
+  }
+  if (P.claw > 0) chips.push(`<span style="--c:#a02020">爪痕 ${Math.ceil(P.claw)}</span>`);
+  if (P.slowT > 0) chips.push(`<span style="--c:#5a5f6e">移動速度-30% ${Math.ceil(P.slowT)}</span>`);
   if (P.stone > 0) chips.push(`<span style="--c:#5a5f6e">魅了石化 ${Math.ceil(P.stone)}</span>`);
   if (P.role === 'quake' && alive(P)) chips.push('<span style="--c:#4a5578">振動無効・状態異常-80%</span>');
   if (P.role === 'gum' && alive(P)) {
@@ -5090,10 +5603,14 @@ function drawHud() {
   put($('pCap'), 'd', blocked, (e, v) => e.setAttribute('aria-disabled', v));
   put($('capLabel'), 'l', capturing ? '奪取中' : !blocked ? '奪取' : enemyStops ? '敵がいる' : mateHolds ? '味方が奪取中' : '火柱', (e, v) => e.innerHTML = v + '<span class="key"> F</span>');
   const counter = capturing && P.role === 'flame';
-  const set = SKILLS[P.role === 'gum' ? 'gum:' + P.form : P.role] || SKILLS.basic;
+  const set = SKILLS[P.role === 'gum' || P.role === 'leo' ? P.role + ':' + P.form : P.role] || SKILLS.basic;
   setSkillButton('pS2', 'L', counter ? set.counter : set.s2);
   $('pS2').classList.toggle('counter', counter);
   ['pAtk', 'pS1'].forEach(id => $(id).classList.toggle('off', capturing || stuck));
+  const clawed = P.claw > 0 && alive(P);
+  $('pAtk').classList.toggle('sealed', clawed && ['snake', 'oni', 'quake', 'leo'].includes(P.role));
+  $('pS1').classList.toggle('sealed', clawed && P.role === 'leo' && P.form === 'getter');
+  $('pS2').classList.toggle('sealed', clawed && (['storm', 'oni', 'flame', 'haki'].includes(P.role) || (P.role === 'gum' && P.form !== 'normal')));
   $('pS2').classList.toggle('off', (capturing && !counter) || stuck);
   $('pDodge').classList.toggle('off', stuck || P.state === 'counter');
   hide($('capBox'), !(here && state === 'play') || P.state === 'plant');
@@ -5479,7 +5996,10 @@ function updateCamera(dt) {
     cam.yaw += d * Math.max(0, Math.cos(d)) * 1.3 * dt;
   }
   const k = Math.min(1, dt * 10);
-  cam.x += (P.x - cam.x) * k; cam.z += (P.z - cam.z) * k;
+  let ctx = P.x, ctz = P.z, ck = k;
+  if (P.role === 'leo' && P.state === 'lmark' && P.mk && P.el > 0.15) { ctx = P.mk.x; ctz = P.mk.z; ck = Math.min(1, dt * 6); }
+  else if (P.role === 'leo' && P.state === 'lkick') ck = Math.min(1, dt * 4.5);
+  cam.x += (ctx - cam.x) * ck; cam.z += (ctz - cam.z) * ck;
   const s = calm ? 0 : shake * shake * 0.6, dirX = Math.sin(cam.yaw), dirZ = Math.cos(cam.yaw);
   // drawn back a little while the flags are changed, so the throw and the stab are in view
   cam.wide += ((P.state === 'plant' ? 1 : 0) - cam.wide) * Math.min(1, dt * 7);
