@@ -5756,7 +5756,7 @@ function hostGet(p, d) {
     if (!host.match || d.m !== host.m) return;
     const num = (v, a) => Math.max(-a, Math.min(a, Math.round(+v || 0)));
     const old = p.inp || { p: 0, v: 0 };
-    p.inp = { x: num(d.x, 100), z: num(d.z, 100), h: d.h & 3, p: old.p | (d.p & 31), v: d.p & 31 ? +d.v || 0 : old.v };
+    p.inp = { x: num(d.x, 100), z: num(d.z, 100), h: d.h & 7, p: old.p | (d.p & 31), v: d.p & 31 ? +d.v || 0 : old.v };
   } else if (d.t === 'pong') {
     p.rtt = p.rtt * 0.6 + Math.min(1000, performance.now() - d.ts) * 0.4;
   } else if (d.t === 'stamp') {
