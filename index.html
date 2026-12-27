@@ -104,10 +104,20 @@ canvas#stage{display:block;position:absolute;inset:0;width:100%;height:100%;touc
 .total small{font-size:19px;color:var(--ink)}
 .total b{font-size:42px;line-height:1}
 .total span{font-size:18px;font-variant-numeric:tabular-nums}
-#feed{position:absolute;top:calc(76px * var(--ui));left:max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:3px;font-size:12px}
+#feed{position:absolute;top:calc(96px * var(--ui));left:max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:3px;font-size:12px}
 #feed div{padding:2px 22px 2px 10px;background:linear-gradient(90deg,var(--c),transparent);text-shadow:0 1px 2px #000;white-space:nowrap;animation:fade 3.2s forwards}
 @keyframes fade{80%{opacity:1}to{opacity:0}}
-#mapWrap{top:calc(62px * var(--ui));right:max(16px,env(safe-area-inset-right,0px));transform-origin:top right}
+.gauge.boost{border-color:#fff;box-shadow:0 0 10px 2px var(--c);animation:tbPulse .5s infinite alternate}
+.gauge.boost i{background:linear-gradient(90deg,var(--c),#fff)}
+@keyframes tbPulse{to{box-shadow:0 0 18px 5px var(--c)}}
+.tbTab{position:absolute;left:-4px;right:-4px;top:calc(100% + 4px);height:15px;display:flex;align-items:center;justify-content:center;gap:2px;background:#0b1226e6;border:1px solid var(--c);border-radius:3px;font:700 7px/1 var(--body);letter-spacing:-.02em;white-space:nowrap;text-shadow:none;font-style:normal;pointer-events:none}
+.tbTab .dm{flex:none;width:12px;height:12px;transform:rotate(45deg);background:linear-gradient(135deg,#ff5a5a,#ffe14a,#5aff8a,#4ac8ff,#b06aff);padding:1.5px;box-sizing:border-box;display:grid;place-items:center}
+.tbTab .dm b{position:static;display:grid;place-items:center;width:100%;height:100%;background:#1c2236;font:inherit}
+.tbTab svg{width:7px;height:7px;transform:rotate(-45deg);fill:#fff}
+#sweepCd{position:absolute;left:0;right:0;top:30%;text-align:center;pointer-events:none;opacity:.55;color:#fff;font-style:italic;text-shadow:0 0 22px var(--c),0 5px 0 #0008}
+#sweepCd small{display:block;font:700 clamp(14px,3.2vh,26px) var(--body);font-style:normal;letter-spacing:.1em}
+#sweepCd b{display:block;font:italic 900 clamp(90px,24vh,200px)/1 var(--num);font-variant-numeric:tabular-nums}
+#mapWrap{top:calc(84px * var(--ui));right:max(16px,env(safe-area-inset-right,0px));transform-origin:top right}
 #map{display:block;width:100px;height:140px}
 #bottom{bottom:6px;left:46%;width:360px;margin-left:-180px;transform-origin:bottom center;display:flex;align-items:flex-end;gap:6px}
 #myScore{width:90px;padding:2px 6px 4px;text-align:center;background:var(--panel);border:2px solid var(--line);clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
@@ -249,8 +259,8 @@ canvas#stage,#pads,#pads *{touch-action:none}
   <div id="white"></div>
 
   <div id="hud" hidden>
-    <div class="cl team" id="teamL" style="--c:var(--ours)"><div class="gauge"><i></i></div><div class="faces"></div></div>
-    <div class="cl team" id="teamR" style="--c:var(--theirs)"><div class="gauge"><i></i></div><div class="faces"></div></div>
+    <div class="cl team" id="teamL" style="--c:var(--ours)"><div class="gauge" title="チームブーストゲージ"><i></i></div><div class="faces"></div></div>
+    <div class="cl team" id="teamR" style="--c:var(--theirs)"><div class="gauge" title="チームブーストゲージ"><i></i></div><div class="faces"></div></div>
     <div class="cl" id="scoreboard">
       <div id="clock">3:00</div>
       <div class="totals">
@@ -262,6 +272,7 @@ canvas#stage,#pads,#pads *{touch-action:none}
     <div id="feed"></div>
     <div class="cl" id="mapWrap"><canvas id="map" width="200" height="280" aria-label="マップ"></canvas><div id="stamps" hidden></div></div>
     <div id="capBox" hidden><span id="capText"></span><s><i></i><em><i></i></em></s><div class="crewRow"><div class="crew" id="capCrew"><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u></div><span id="capSpeed"></span></div></div>
+    <div id="sweepCd" hidden style="--c:#fff"><small id="sweepLbl"></small><b id="sweepNum">15</b></div>
     <div id="notice" hidden></div>
     <div class="cl" id="bottom">
       <div id="myScore"><span>スコア</span><b id="score">0</b></div>
@@ -1668,7 +1679,7 @@ function dress(f, role, attr = ROLES[role].attr) {
   Object.assign(f, { role, attr, d, r: d.r || 0.7 });
   Object.assign(f, buildModel(f)); f.stoneG = null;
   f.faceEl.title = `${f.n}番 ${d.name}（${ATTR[attr]}・${STYLE[d.style].name}）`;
-  f.faceEl.innerHTML = `<b>${f.n}</b>${mine(f) ? '自' : d.icon}${badge(attr, d.style, d.shifts)}<s><i></i></s><em hidden></em>`;
+  f.faceEl.innerHTML = `<b>${f.n}</b>${mine(f) ? '自' : d.icon}${badge(attr, d.style, d.shifts)}<s><i></i></s><em hidden></em><i class="tbTab" hidden></i>`;
   f.plate.innerHTML = `${badge(attr, d.style, d.shifts)}<b>${f.n}</b><s><i></i></s>`;
 }
 // changes a fighter's attribute, along with everything that shows it
@@ -1752,6 +1763,10 @@ const sfx = {
 };
 
 /* ---------- state & effects ---------- */
+// the sweep countdown and the team boost (one gauge per side)
+const SWEEP_TIME = 15, TB_TIME = 16, TB_KO = 0.1, TB_CAP = 0.1, TB_REFILL = 0.15, TB_PULL = 0.1, TB_FLAG = 0.002, TB_ATK = 0.3, TB_HEAL = 0.02, TB_GUARD = 0.1;
+const TB_KIND = { leo: 'atk', flame: 'atk', haki: 'atk', quake: 'heal', oni: 'atk', storm: 'atk', gum: 'atk', snake: 'heal' };
+let tb = [{ g: 0, t: 0 }, { g: 0, t: 0 }], sweepT = null, sweepTeam = -1;
 let state = 'title', diff = 'normal', clock = 0, left = MATCH, ready = 0, shake = 0, hitstop = 0, slow = 0;
 let points = [0, 0], parts = [], fx = [], best = 0, matchId = 0, warned = false;
 try { best = +localStorage.getItem('hoshikudaki-bounty-best') || 0; } catch (e) {}
@@ -2037,7 +2052,7 @@ function snakeDash(f, t) {
 }
 // what she does to whoever hits her, and what her own blows do
 function snakeReact(o, by, kind, buffed) {
-  if (buffed) { strip(by); by.atkUp = by.gumUp = by.surge = by.wardG = 0; }   // an opponent with raised parameters loses them
+  if (buffed) stripStates(by);   // an opponent with raised parameters loses his power states
   if (skillKind(kind)) {   // an enemy skill: its attack-up is removed and its attack drops by 30% for 10 seconds
     by.atkUp = by.shiftT = by.wrathT = 0; by.gumUp = 0; by.surge = 0;
     if (!(by.weak > 0)) { by.weak = 10; say(by, '攻撃-30%'); }
@@ -2059,10 +2074,13 @@ const spdOf = f => f.d.speed * (f.slowT > 0 ? 0.7 : 1) * (1 + (f.hasteT > 0 ? f.
 const defRaised = o => o.guardT > 0 || o.braceT > 0 || o.wardT > 0 || o.wardG > 0 || o.defT > 0;
 // raised attack, defence or speed (the flame and storm powers do not count)
 const leoBuffed = b => boost(b) > 0 || (b.gumUp || 0) > 0 || b.wardT > 0 || b.guardT > 0 || b.braceT > 0 || b.wardG > 0 || b.surge > 0 || b.hasteT > 0 || b.powT > 0 || b.defT > 0;
-function leoStrip(b) {
-  b.atkUp = 0; b.shiftT = b.wrathT = b.wardT = b.guardT = b.braceT = 0; b.gumUp = 0; b.surge = 0; b.wardG = 0; b.hasteT = 0; b.powT = 0; b.defT = 0;
+// the power states (flame emperor, storm) are a thing apart from the parameters (attack, defence, speed)
+function stripStates(b) {
+  if (!(b.flame > 0 || b.storm > 0)) return;
+  b.flame = 0; b.storm = 0; b.stormShort = false;
   say(b, '強化解除！', 'big');
 }
+const leoStrip = stripStates;
 function leoAfflicted(o) { if (o.role !== 'leo' || o.defT > 0) return; o.defT = 10; mend(o, o.max * 0.1); say(o, '防御+50%・回復'); }
 const leoKeys = f => f.form === 'beast' ? ['b1', 'b2'] : ['g1', 'g2'];
 function leoStore(f) { const [a, b] = leoKeys(f); f.lc[a] = f.s1; f.lc[b] = f.s2; }
@@ -2421,7 +2439,7 @@ function gumPunch(f, reach, heavy) {
   if (f.form === 'normal') fistPulse(f.x + Math.sin(f.face) * 2.6, 1.5, f.z + Math.cos(f.face) * 2.6, f.face, heavy ? 1.6 : 1, 0.25);
 }
 /* ---------- the black getter ---------- */
-const HAKI_RANGE = 17, HAKI_S2_RANGE = 27, HAKI_HOLD = 3.2;
+const HAKI_RANGE = 17, HAKI_S2_RANGE = 27, HAKI_S2_W = 6, HAKI_HOLD = 3.2;
 const inEnemyArea = f => treasures.some(t => t.owner === 1 - f.team && dist(f, t) < AREA);
 // alone inside a treasure area the other team owns
 const hakiAlone = f => f.role === 'haki' && alive(f) && treasures.some(t => t.owner === 1 - f.team && dist(f, t) < AREA && crewOf(t, f.team).every(q => q === f));
@@ -2553,10 +2571,13 @@ function hakiRelease(f) {
   const saved = f.saved; f.saved = 0;
   hakiSlashWave(f);
   if (near(f)) { sfx.slam(); shake = Math.max(shake, 0.9); }
+  // only the cut itself hurts: a band ahead of him, not the whole circle around
+  const cx = Math.sin(f.face), cz = Math.cos(f.face);
+  const inCut = q => { const dx = q.x - f.x, dz = q.z - f.z, fw = dx * cx + dz * cz, lat = Math.abs(dx * cz - dz * cx); return fw >= -0.5 && fw <= HAKI_S2_RANGE + q.r && lat <= HAKI_S2_W + q.r; };
   for (const o of F) {
     if (o.team === f.team) continue;
-    evaded(f, o, q => dist(f, q) <= HAKI_S2_RANGE + o.r, f);
-    if (!targetable(o) || dist(f, o) > HAKI_S2_RANGE + o.r) continue;
+    evaded(f, o, inCut, f);
+    if (!targetable(o) || !inCut(o)) continue;
     hakiSever(o, f, 0.5, saved);
     flare(o.x, 1.5, o.z, 1.4, [0xffffff, 0xff3a4a, 0xff9aa2]);
   }
@@ -3472,7 +3493,7 @@ function damage(o, amount, by, kx, kz, react, opt = {}) {
   if (o.state === 'counter') { if (cleaves(by, o)) strip(o); counterSuccess(o); return 0; }
   if (wardBlocks(o, by)) return 0;
   const leoB = o.role === 'leo' && by !== o && by.team !== o.team && leoBuffed(by);
-  const sBuff = (o.role === 'snake' && by !== o && by.team !== o.team && buffedBy(by)) || leoB;
+  const sBuff = (o.role === 'snake' && by !== o && by.team !== o.team && leoBuffed(by)) || leoB;
   answer(o, by);   // before anything is worked out, so the new colour already counts
   const cleave = cleaves(by, o), guarding = o.role === 'oni' && favoured(o, by);
   if (cleave) strip(o);
@@ -3494,6 +3515,7 @@ function damage(o, amount, by, kx, kz, react, opt = {}) {
   if (by.role === 'gum' && by.form === 'bound' && by.hp >= by.max * 0.5) m *= 1.3;
   if (by.role === 'snake' && kind === 'normal' && inTre(by)) m *= 1.5;
   if (by.powT > 0) m *= 1.3;
+  if (tbOn(by) && tbKind(by) === 'atk') m *= 1 + TB_ATK;   // team boost: a raised base attack
   if (by.role === 'leo') {
     if (defRaised(o)) m *= 1.3;
     if (by.form === 'beast' && favoured(by, o)) m *= 1.3;
@@ -3506,6 +3528,7 @@ function damage(o, amount, by, kx, kz, react, opt = {}) {
     if (raider) m *= 0.7;
     if (o.role === 'snake' && inTre(o)) m *= 0.7;
     if (o.role === 'leo') { if (leoB) m *= 0.7; if (o.form === 'beast' && o.hp >= o.max * 0.5) m *= 0.5; if (o.form === 'getter' && favoured(o, by)) m *= 0.5; }
+    if (tbOn(o) && tbKind(o) === 'heal') m *= 1 - TB_GUARD;
     if (o.state === 'charge' || (o.role === 'flame' && o.state === 'skill2')) m *= 0.5;
     if (sturdy) m *= 0.7;
     if (o.state === 'focus') m *= 0.3;
@@ -3621,6 +3644,7 @@ function knockOut(o, by) {
   if (by.role === 'gum' && by.form === 'bound' && by !== o && alive(by) && !(by.koOff > 0)) { by.s2 = Math.max(0, by.s2 - by.d.cd2 * 0.3); mend(by, by.max * (by.lastKind === 'skill2' ? 0.35 : 0.15)); }
   if (by.role === 'storm' && by !== o && alive(by) && !(by.koOff > 0)) { by.s2 = Math.max(0, by.s2 - by.d.cd2 * 0.3); mend(by, by.max * 0.15); }
   by.stats.ko++; by.stats.score += 1000; points[by.team] += 8000;
+  if (by.team !== o.team) tbAdd(by.team, TB_KO);
   burst(o.x, 1.5, o.z, TEAM[o.team].color, 30, 12); shockwave(o.x, o.z, 4, 0xffffff, 0.4);
   feed(`${who(by)}が${who(o)}をKO`, by.team);
   o.dying = null; o.koHold = 0; o.hurtLog = [];
@@ -4506,12 +4530,15 @@ function updateTreasures(dt) {
     if (t.swap) stepSwap(t, dt);
     else if (h && h.state === 'cap' && t.owner !== h.team) {
       t.team = h.team;
-      t.gauge -= PULL * pullPower(t, h) * dt;
+      const pulled = PULL * pullPower(t, h) * dt;
+      t.gauge -= pulled; tbAdd(h.team, pulled * TB_PULL);
       if (t.gauge <= 1) t.over = false;   // pulled back under the full mark: the extra gauge goes
       h.stats.score += Math.round(120 * dt);
       if (t.gauge <= 0) beginSwap(t, h);
     } else if (t.owner >= 0 && t.gauge < room) {
+      const g0 = t.gauge;
       t.gauge = Math.min(room, t.gauge + RECOVER * refillPower(t) * dt);
+      tbAdd(t.owner, (t.gauge - g0) * TB_REFILL);
       if (t.gauge >= 1) { t.team = -1; if (room > 1) t.over = true; }   // filled by the white giant: a new half-gauge opens beyond it
     }
     if (state !== 'play') return;
@@ -4532,12 +4559,12 @@ function stepSwap(t, dt) {
   if (s.el < SWAP_TIME - 1e-6) return;
   t.swap = null;
   if (h.state === 'plant') { h.cap = null; spend(h); }
-  if (flagCount(team) === treasures.length) finish(team, true);
+  sweepCheck(team);
 }
 function captured(t, h, helpers = []) {
   const k = h.team, before = t.owner;
   t.owner = k; t.gauge = TAKEN_GAUGE; t.team = -1; t.over = false;
-  points[k] += 15000;
+  points[k] += 15000; tbAdd(k, TB_CAP);
   h.stats.cap++; h.stats.score += 2000;
   if (h.role === 'gum' && h.form === 'snake') { mend(h, h.max * 0.3); h.s2 = Math.max(0, h.s2 - h.d.cd2 * 0.3); }
   if (h.role === 'leo') { mend(h, h.max * 0.3); const k2 = h.form === 'beast' ? 'b2' : 'g2', o2 = k2 === 'b2' ? 'g2' : 'b2'; h.s2 = Math.max(0, h.s2 - LEO_CD[k2] * 0.3); h.lc[o2] = Math.max(0, h.lc[o2] - LEO_CD[o2] * 0.3); }
@@ -4747,7 +4774,7 @@ function resetMatch() {
   meats.forEach(m => scene.remove(m.root)); meats = []; meatTimer = MEAT_EVERY;
   [...walls].forEach(dropWall); shots.forEach(p => { scene.remove(p.root); dropFlames(p.root); }); shots = []; clearFire(); clearRubble();
   treasures.forEach(t => { t.owner = -1; t.gauge = NEUTRAL_GAUGE; t.team = -1; t.swap = null; t.over = false; });
-  points = [0, 0]; left = MATCH; ready = 3.2; warned = false; shake = 0; clock = 0; input.x = input.y = 0;
+  points = [0, 0]; tb = [{ g: 0, t: 0 }, { g: 0, t: 0 }]; sweepT = null; left = MATCH; ready = 3.2; warned = false; shake = 0; clock = 0; input.x = input.y = 0;
   $('floats').textContent = ''; $('feed').textContent = ''; $('flash').classList.remove('on');
 }
 // every seat is built from nothing, so that all devices start from exactly the same state
@@ -4846,7 +4873,7 @@ function applySync(msg) {
   myHist = new Map();
 }
 function finish(winner, sweep) {
-  state = 'ending'; clearInput();
+  state = 'ending'; clearInput(); sweepT = null;
   const mineT = P.team, flags = [flagCount(0), flagCount(1)], pts = points.map(Math.floor);
   banner(sweep ? '全制覇！' : '試合終了', winner < 0 ? '#fff' : TEAM[winner].css);
   if (winner === mineT) sfx.win(); else sfx.lose();
@@ -4944,6 +4971,65 @@ function showStamp(seat, i) {
   feed(`${f === P ? 'あなた' : f.name}「${stampText(i)}」`, f.team);
 }
 
+/* ---------- sweep countdown and team boost ---------- */
+// all five flags: a 15 second countdown (none if the clock has 15 seconds or less left); a flag pulled back ends it
+function sweepCheck(team) {
+  if (flagCount(team) !== treasures.length || sweepT !== null || left <= SWEEP_TIME) return;
+  sweepT = SWEEP_TIME; sweepTeam = team;
+  banner(team === myTeam() ? `全制覇！${SWEEP_TIME}秒守り切れ` : `敵が全制覇！${SWEEP_TIME}秒以内に取り返せ`, TEAM[team === myTeam() ? 0 : 1].css);
+  sfx.tick();
+}
+function sweepTick(dt) {
+  if (sweepT === null) return;
+  if (flagCount(sweepTeam) !== treasures.length) { sweepT = null; banner('カウントダウン中止', '#fff'); return; }
+  const before = Math.ceil(sweepT);
+  sweepT -= dt;
+  if (Math.ceil(sweepT) !== before && sweepT > 0 && sweepT < 6) sfx.tick();
+  if (sweepT <= 0) { const w = sweepTeam; sweepT = null; finish(w, true); }
+}
+const tbOn = f => tb[f.team].t > 0;
+const tbKind = f => TB_KIND[f.role] || 'atk';
+function tbAdd(team, v) {
+  const b = tb[team];
+  if (b.t > 0 || v <= 0) return;
+  b.g = Math.min(1, b.g + v);
+  if (b.g >= 1) tbStart(team);
+}
+// at the moment it starts, every member sends out a sphere of aura from his own centre
+function tbStart(team) {
+  const b = tb[team]; b.g = 1; b.t = TB_TIME;
+  banner(team === myTeam() ? 'チームブースト発動！' : '敵のチームブースト！', TEAM[team === myTeam() ? 0 : 1].css);
+  sfx.just();
+  for (const f of F) if (f.team === team && alive(f)) tbAura(f, tbKind(f));
+}
+function tbAura(f, kind) {
+  const col = kind === 'heal' ? 0x7dffc8 : 0x62c8ff, x = f.x, z = f.z;
+  const sg = geo('tbSphere', () => new T.SphereGeometry(1, 24, 16)), tg = geo('tbRing', () => new T.TorusGeometry(1, 0.035, 6, 48));
+  [[col, 0.5, 0.55, 6.2], [0xffffff, 0.35, 0.4, 5.2]].forEach(([c, op, life, R]) => {
+    const m = new T.Mesh(sg, glow(c, op)); m.position.set(x, 1.3, z);
+    addFx(m, life, k => { const r = 0.6 + R * (1 - Math.pow(1 - k, 3)); m.scale.set(r, r, r); m.material.opacity = op * (1 - k * k); });
+  });
+  for (let i = 0; i < 3; i++) {
+    const m = new T.Mesh(tg, glow(i % 2 ? 0xffffff : col, 0.85)); m.position.set(x, 1.3, z);
+    const tx = rand(0.3, 1.3), tz = rand(-1, 1);
+    addFx(m, 0.7, k => { const r = 0.8 + 5.4 * (1 - Math.pow(1 - k, 2)); m.scale.set(r, r, r); m.rotation.set(tx + k * 3 * (i + 1), tz, k * 5); m.material.opacity = 0.85 * (1 - k); });
+  }
+  shockwave(x, z, 6.5, col, 0.6); flare(x, 1.4, z, 2.6, [0xffffff, col, 0xffffff]);
+}
+function tbTick(dt) {
+  for (let k = 0; k < 2; k++) {
+    const b = tb[k];
+    if (b.t > 0) { b.t -= dt; b.g = Math.max(0, b.t / TB_TIME); if (b.t <= 0) { b.t = 0; b.g = 0; } continue; }
+    tbAdd(k, flagCount(k) * TB_FLAG * dt);
+  }
+  for (const f of F) {
+    if (!alive(f) || !tbOn(f) || tbKind(f) !== 'heal' || f.hp >= f.max) continue;
+    f.hp = Math.min(f.max, f.hp + f.max * TB_HEAL * dt);
+    f.tbHeal = (f.tbHeal || 0) + dt;
+    if (mine(f) && f.tbHeal >= 1) { f.tbHeal = 0; floatText(f.x, 2.8, f.z, '+' + Math.round(f.max * TB_HEAL), 'heal'); }
+  }
+}
+
 // character picker, skill buttons and attribute chart
 const ICON = {
   dash: $('pS1').querySelector('path').getAttribute('d'),
@@ -5013,6 +5099,8 @@ function update(dt) {
   if (state !== 'play') return;
   updateMeats(dt);
   updateTreasures(dt);
+  if (state !== 'play') return;
+  tbTick(dt); sweepTick(dt);
   if (state !== 'play') return;
   for (let k = 0; k < 2; k++) points[k] += flagCount(k) * 500 * dt;
   left -= dt;
@@ -5482,16 +5570,34 @@ function drawHud() {
   const s = Math.ceil(left);
   text($('clock'), `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`);
   $('clock').classList.toggle('last', left <= 30);
+  const sw = sweepT !== null && state === 'play';
+  hide($('sweepCd'), !sw);
+  if (sw) { text($('sweepNum'), Math.ceil(sweepT)); text($('sweepLbl'), sweepTeam === myTeam() ? '全制覇まで' : '敵が全制覇まで'); css($('sweepCd'), '--c', TEAM[sweepTeam === myTeam() ? 0 : 1].css); }
   for (let k = 0; k < 2; k++) {
     const team = k ^ myTeam(), n = flagCount(team);
     text($('flags' + k), n);
     const p = String(Math.min(999999, Math.floor(points[team]))).padStart(6, '0');
     text($('pts' + k), `,${p.slice(0, 3)},${p.slice(3)}`);
-    scaleX($(k ? 'teamR' : 'teamL').firstElementChild.firstElementChild, n / 5);
+    const gb = $(k ? 'teamR' : 'teamL').firstElementChild;
+    scaleX(gb.firstElementChild, tb[team].g);
+    if (gb.classList.contains('boost') !== (tb[team].t > 0)) gb.classList.toggle('boost', tb[team].t > 0);
   }
   for (const f of F) {
     const face = f.faceEl, dead = f.state === 'dead', ratio = clamp(f.hp / f.max, 0, 1);
     face.classList.toggle('dead', dead);
+    const tab = face.querySelector('.tbTab'), on = tb[f.team].t > 0;
+    if (tab) {
+      hide(tab, !on);
+      if (on) {
+        const kind = tbKind(f);
+        if (tab.dataset.k !== kind) {
+          tab.dataset.k = kind;
+          tab.innerHTML = kind === 'heal'
+            ? '<span class="dm"><b><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.5-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 5.5-8 11-8 11z"/></svg></b></span>超回復'
+            : '<span class="dm"><b><svg viewBox="0 0 24 24"><path d="M12 1l3.5 4v9h-7V5zM5 14h14v3H5zM10.5 17h3v6h-3z"/></svg></b></span>超攻撃力';
+        }
+      }
+    }
     scaleX(face.querySelector('s i'), ratio);
     const em = face.querySelector('em'); hide(em, !dead); if (dead) text(em, Math.ceil(f.t));
     const sp = !dead ? toScreen(f.x, 3.35, f.z) : null;
@@ -6051,7 +6157,7 @@ function frame(now) {
 resetMatch(); seatEveryone(F.map(f => ({ role: f.role, attr: f.attr })));
 chooseCharacter(myRole); syncScreens(); resize();
 requestAnimationFrame(frame);
-if (LOCAL) window.__test = { get F() { return F; }, get state() { return state; }, get n() { return simN; }, get desyncs() { return desyncs; }, get hist() { return myHist; }, get host() { return host; }, get left() { return left; }, set left(v) { left = v; }, knockOut, damage, useInput, summary, get koSlow() { return koSlow; }, get queued() { return queue.length; } };
+if (LOCAL) window.__test = { sweepCheck: t => sweepCheck(t), get treasures() { return treasures; }, tb: () => tb, sweep: () => sweepT, get F() { return F; }, get state() { return state; }, get n() { return simN; }, get desyncs() { return desyncs; }, get hist() { return myHist; }, get host() { return host; }, get left() { return left; }, set left(v) { left = v; }, knockOut, damage, useInput, summary, get koSlow() { return koSlow; }, get queued() { return queue.length; } };
 })();
 </script>
 
