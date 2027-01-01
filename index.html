@@ -34,6 +34,12 @@ canvas#stage{display:block;position:absolute;inset:0;width:100%;height:100%;touc
 .float.burn{font-size:17px;color:#ff9a4a}
 .float.just{font-size:19px;color:#8ff8ff}
 .float.ko{font:italic 900 64px var(--num);color:#ff2630;-webkit-text-stroke:2px #fff;text-shadow:0 4px 0 #5a0000,0 0 14px #000;animation:koPop .9s ease-out forwards}
+.float.ko2{font:italic 900 84px var(--num);color:#ff3a14;-webkit-text-stroke:3px #1a0000;text-shadow:0 5px 0 #ffd23f,0 0 18px #000;letter-spacing:.04em;animation:koPop 1.1s ease-out forwards}
+.koMark{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;will-change:transform}
+.koMark i{position:absolute;width:0;height:0;border:8px solid transparent;border-bottom:14px solid #ff9a1f;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 2px #fff)}
+.koMark i:nth-child(1){left:-30px;top:-34px;transform:rotate(135deg)}
+.koMark i:nth-child(2){left:14px;top:-34px;transform:rotate(225deg)}
+.koMark i:nth-child(3){left:-8px;top:12px}
 .float.gura{font:italic 900 30px var(--num);color:#fff;letter-spacing:.05em;text-shadow:2px 2px 0 #000,-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000,0 0 10px #000;transform:translate(-50%,-50%) skewX(-8deg)}
 @keyframes koPop{0%{transform:translate(-50%,-50%) scale(2.2);opacity:0}15%{transform:translate(-50%,-50%) scale(1);opacity:1}80%{transform:translate(-50%,-70%) scale(1);opacity:1}100%{transform:translate(-50%,-85%) scale(.9);opacity:0}}
 @keyframes rise{to{transform:translate(-50%,-190%);opacity:0}}
@@ -156,6 +162,9 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .pad::after{content:"";position:absolute;inset:-1px;border-radius:50%;background:conic-gradient(#000c calc(var(--cd) * 360deg),transparent 0);pointer-events:none}
 .pad u{position:absolute;z-index:1;text-decoration:none;font:700 21px var(--num);text-shadow:0 0 4px #000;pointer-events:none}
 .pad small{position:absolute;z-index:2;bottom:-7px;font-size:10px;padding:0 6px;background:#111d;border-radius:8px;white-space:nowrap;pointer-events:none}
+.pad .cb{display:none;position:absolute;inset:-9px;border-radius:50%;pointer-events:none;background:conic-gradient(#ffd23f calc(var(--cb,0) * 360deg),transparent 0);-webkit-mask:radial-gradient(circle,transparent 60%,#000 62%);mask:radial-gradient(circle,transparent 60%,#000 62%);z-index:4}
+.pad.combo .cb{display:block}
+.pad.combo{border-color:#ff4a52}
 .pad.on{filter:brightness(1.6)}
 .pad.off{filter:grayscale(1) brightness(.6)}
 .pad.sealed{filter:grayscale(1) brightness(.6)}
@@ -233,7 +242,12 @@ input{display:block;width:100%;margin-top:3px;box-sizing:border-box;padding:9px 
 button:disabled{opacity:.4;cursor:default}
 .plate .nm{position:absolute;left:0;right:0;top:-15px;text-align:center;font:700 11px var(--body);font-style:normal;white-space:nowrap;text-shadow:0 0 3px #000,0 1px 2px #000}
 .plate.self>.badge,.plate.self>b,.plate.self>s{visibility:hidden}
-.plate .talk{position:absolute;left:50%;bottom:calc(100% + 16px);transform:translateX(-50%);padding:2px 10px;background:#fff;color:#111;border-radius:10px;font-size:12px;white-space:nowrap;quotes:none}
+.face .talk{position:absolute;top:calc(100% + 6px);z-index:30;padding:2px 9px;background:#fff;color:#111;border:2px solid #1a2238;border-radius:10px;font:700 12px/1.3 var(--body);text-shadow:none;white-space:nowrap;quotes:none;pointer-events:none}
+#teamL .face .talk{left:0}
+#teamR .face .talk{right:0}
+.face .talk::before{content:'';position:absolute;top:-7px;border:5px solid transparent;border-top:0;border-bottom:6px solid #1a2238}
+#teamL .face .talk::before{left:16px}
+#teamR .face .talk::before{right:16px}
 #stampBtn{pointer-events:auto;width:40px;height:36px;font-size:18px;line-height:1;padding:0}
 #stamps{pointer-events:auto;display:grid;grid-template-columns:repeat(4,56px);grid-auto-rows:50px;gap:4px;margin-top:6px;padding:6px;width:max-content;margin-left:auto;background:#0b1626ee;border:2px solid var(--line);border-radius:4px}
 #stamps button,#stampPick button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:2px;font:700 9px/1.1 var(--body);border-radius:4px;color:var(--ink);background:#2a3340;border:1px solid #6b7686}
@@ -290,7 +304,7 @@ canvas#stage,#pads,#pads *{touch-action:none}
     <div class="cl" id="pads">
       <button class="pad" id="pAtk" aria-label="通常攻撃"><svg viewBox="0 0 48 48"><path d="M42 5 30 8 13 26l9 9L39 17zM8 25l15 15-4 3-5-4-6 6-5-5 6-6-4-5z"/></svg><small class="key">J / クリック</small></button>
       <button class="pad" id="pS1" aria-label="スキル1 突進斬り"><svg viewBox="0 0 48 48"><path d="M26 8 46 24 26 40l3-11H17l4-5-4-5h12zM2 12h18l-3 4H5zM2 22h11l-3 4H4zM4 32h14l2 4H2z"/></svg><u></u><small>突進斬り<span class="key"> K</span></small></button>
-      <button class="pad" id="pS2" aria-label="スキル2 星砕き"><svg viewBox="0 0 48 48"><path d="M24 1l5 14 13-8-7 13 12 4-12 5 7 13-13-7-5 14-5-14-13 7 7-13-12-5 12-4-7-13 13 8z"/></svg><u></u><small>星砕き<span class="key"> L</span></small></button>
+      <button class="pad" id="pS2" aria-label="スキル2 星砕き"><i class="cb"></i><svg viewBox="0 0 48 48"><path d="M24 1l5 14 13-8-7 13 12 4-12 5 7 13-13-7-5 14-5-14-13 7 7-13-12-5 12-4-7-13 13 8z"/></svg><u></u><small>星砕き<span class="key"> L</span></small></button>
       <button class="pad" id="pDodge" aria-label="回避"><svg viewBox="0 0 48 48"><path d="M6 27C6 13 18 5 30 8c7 2 11 7 12 12h5l-9 12-10-12h6c-2-5-7-7-12-6-6 1-9 6-9 13zM13 34c5 6 15 7 22 2l3 4c-9 8-23 6-29-2z"/></svg><u></u><small>回避<span class="key"> Space</span></small></button>
       <button class="pad" id="pCap" aria-label="お宝を奪取" hidden><svg viewBox="0 0 48 48"><path d="M10 4h5v40h-5zM17 7c9-5 14 6 25 1v20c-11 5-16-6-25-1z"/></svg><small id="capLabel">奪取<span class="key"> F</span></small></button>
     </div>
@@ -369,6 +383,17 @@ canvas#stage,#pads,#pads *{touch-action:none}
         <li>敵を無視してお宝ゲージを回復でき、上限を150%まで超えて回復できる</li>
         <li>敵のスキルを受けた：敵の攻撃アップ解除＋攻撃-30%（10秒・重複なし）／強化中の敵から攻撃された：敵の強化を解除し、その攻撃の状態異常を無効</li>
         <li>自分のいるお宝エリアを敵に奪取され始めた：スキル1の待ち時間-50%＆体力50%回復／ゲッターに攻撃：敵の防御アップを解除／スキルで攻撃：体力5%回復</li>
+      </ul></details>
+      <details><summary>緋髪カグラ（白・ゲッター）の技と特性</summary><ul>
+        <li>通常攻撃：1段目は1秒で右から左へ斬って近距離へ白い斬撃を飛ばし、左回りに回って傾きの違う斬撃をもう一度飛ばす。2段目は左足を踏み込んで左から右へ（斬撃は飛ばさない）。3段目は刀を頭上に上げて覇王色を纏い、赤黒い縦長の斬撃を飛ばして吹き飛ばす。歩く時も刀は右肩</li>
+        <li>スキル1「緋断ち」：腰を落として左から右へ斬り、遠距離の一定範囲の敵に防御無視のダメージ＋45秒の回復不能状態（紫の＋が周りを回る）。障害物を貫通。発動中はよろけ無効</li>
+        <li>スキル2「鷲獅子の一閃」：刀を真上に掲げ、下ろした瞬間に前方へ突き出して覇王色を一点に集中させ、遠距離の一定範囲の敵にダメージ。自分に赤髪の覇気状態を付与（無敵）。使うとスキル2が10秒間コンボスキル「緋走り」に変わる</li>
+        <li>コンボスキル「緋走り」（待ち時間なし）：敵の所へ瞬間移動して刀を突き刺し、覇王色を吹き出してジグザグのヒビを走らせ、周囲の敵をダメージ＋吹き飛ばし（無敵）。使うか10秒たつと「鷲獅子の一閃」に戻り、待ち時間が始まる。ボタンのまわりの黄色い弧が減っていく</li>
+        <li>気絶無効。体力30%以下の敵に「K.O.可能」の印（橙の三角3つ）が出る</li>
+        <li>赤髪の覇気状態中にスキル2で体力30%以下の敵（無敵を除く）に当てると、ダメージの代わりに特性を無視して即K.O.</li>
+        <li>赤髪の覇気状態中：パラメーター減少を解除して無効化、K.O.の一撃を体力1で耐える（体力1では無効）、奪取速度+50%、状態異常を無効化すると体力15%回復＋スキル2待ち時間-20%</li>
+        <li>お宝奪取中：よろけ・ダウン・吹っ飛びなし、被ダメ-30%／敵のお宝エリア：与ダメ+30%・被ダメ-30%</li>
+        <li>スキル2で敵をK.O.：体力50%回復＋スキル2待ち時間-50%／お宝を奪取：体力30%回復＋赤髪の覇気状態17秒／得意属性の敵に攻撃：体力5%回復</li>
       </ul></details>
       <details><summary>豹牙ガルド（青・ゲッター／覚醒でアタッカー）の技と特性</summary><ul>
         <li>通常攻撃の1段目を長押しすると2段目が変化し、攻撃後に変身／解除。変身：アタッカーになり攻撃+30%（20秒）／解除：ゲッターに戻り移動速度+10%（20秒）（どちらも重複なし）。ゲッターの顔アイコンは⇅、アタッカーは✦</li>
@@ -542,6 +567,8 @@ const ROLES = {
   snake:  { name: '羽蛇ミレイ', icon: '羽', style: 'defender', attr: 'blue', hp: 22000, def: 0.18, speed: 9.3, reach: 3.5, arc: 2.2, dmg: [950, 950, 1500], cd1: 12, cd2: 26, aggro: 12, calm: 4, hair: 0xe8f4f0 },
   // a blue leopard-man in a white suit: a getter that turns into an attacker and back
   leo:    { name: '豹牙ガルド', icon: '豹', style: 'getter', attr: 'blue', hp: 21000, def: 0.12, speed: 9.7, reach: 3.8, arc: 2.2, dmg: [1200, 1200, 2000], cd1: 14, cd2: 20, aggro: 13, calm: 4, hair: 0x1b1722 },
+  // a white getter with a red mane, a black cloak and a katana on his shoulder: a haki thrust, a combo skill that follows it, and a finishing trait
+  crim:   { name: '緋髪カグラ', icon: '緋', style: 'getter', attr: 'white', hp: 21000, def: 0.13, speed: 9.8, reach: 3.9, arc: 2.3, dmg: [1150, 1150, 2000], cd1: 14, cd2: 22, aggro: 13, calm: 4, hair: 0xc8261c },
   haki:   { name: '覇海ジンバ', icon: '覇', style: 'getter', attr: 'black', hp: 21000, def: 0.14, speed: 9.4, reach: 3.9, arc: 2.4, dmg: [1200, 1200, 2000], cd1: 14, cd2: 24, aggro: 13, calm: 4, hair: 0x15131c },
   // a rubbery pirate who changes shape: long and coiling (a getter) or round and heavy (an attacker)
   gum:    { name: '弾丸ガムロ', icon: '弾', style: 'attacker', attr: 'blue',  hp: 20000, def: 0.12, speed: 9.6, reach: 3.7, arc: 2.3, dmg: [1500, 1500, 2500], cd1: 12, cd2: 15, aggro: 13, calm: 4.5, hair: 0x1c2a4a },
@@ -969,6 +996,7 @@ function updateRubble(dt) {
 }
 function clearRubble() { rubble.forEach(r => scene.remove(r.o)); rubble = []; }
 /* ---------- the storm swordsman's effects ---------- */
+const RSMOKE = [[0.95, 0.28, 0.3], [0.42, 0.04, 0.07], [0.1, 0.0, 0.03]];
 const SMOKE = [[0.35, 0.85, 0.66], [0.04, 0.4, 0.33], [0.0, 0.14, 0.17]];
 const orbBall = () => geo('orbBall', () => new T.SphereGeometry(1, 28, 20));
 const bit = () => box(1, 1, 1);
@@ -1296,9 +1324,9 @@ function buildModel(f) {
   const root = new T.Group(), model = new T.Group(), body = new T.Group();
   root.add(model); model.add(body);
   model.rotation.order = 'YXZ';
-  const armor = mat(team.color), light = mat(0xf1f3f8), dark = mat(role === 'flame' ? 0x1d4a3a : role === 'storm' ? 0x2b3d44 : role === 'oni' ? 0x3a3c45 : role === 'gum' ? 0x2a2f4a : role === 'quake' ? 0x33425e : role === 'haki' ? 0x1b1722 : role === 'leo' ? 0xeef0f6 : 0x232a44), hair = mat(ROLES[role].hair);
+  const armor = mat(role === 'crim' ? 0x2a2220 : team.color), light = mat(0xf1f3f8), dark = mat(role === 'crim' ? 0xc4402e : role === 'flame' ? 0x1d4a3a : role === 'storm' ? 0x2b3d44 : role === 'oni' ? 0x3a3c45 : role === 'gum' ? 0x2a2f4a : role === 'quake' ? 0x33425e : role === 'haki' ? 0x1b1722 : role === 'leo' ? 0xeef0f6 : 0x232a44), hair = mat(ROLES[role].hair);
   const flesh = mat(0xf0c49c), trim = mat(0xffd23f, 0);
-  const wide = role === 'guard' ? 1.35 : role === 'runner' ? 0.82 : role === 'flame' ? 0.88 : role === 'storm' ? 1.12 : role === 'oni' ? 1.06 : role === 'quake' ? 1.3 : role === 'haki' ? 1.12 : 1;
+  const wide = role === 'guard' ? 1.35 : role === 'runner' ? 0.82 : role === 'flame' ? 0.88 : role === 'storm' ? 1.12 : role === 'oni' ? 1.06 : role === 'quake' ? 1.3 : role === 'haki' ? 1.12 : role === 'crim' ? 1.04 : 1;
   mesh(box(0.9, 0.9, 0.55), armor, body, 0, 1.35, 0).scale.x = wide;
   mesh(box(0.5, 0.3, 0.1), light, body, 0, 1.5, 0.3);
   mesh(box(0.55, 0.52, 0.5), flesh, body, 0, 2.1, 0);
@@ -1306,7 +1334,7 @@ function buildModel(f) {
   mesh(box(0.66, 0.42, 0.14), hair, body, 0, 2.18, -0.29);
   [-1, 1].forEach(s => mesh(box(0.1, 0.07, 0.05), dark, body, s * 0.13, 2.12, 0.27, false));
   [-1, 1].forEach(s => {
-    if (role !== 'snake' && role !== 'leo') {
+    if (role !== 'snake' && role !== 'leo' && role !== 'crim') {
       mesh(box(0.4, 0.32, 0.52), role === 'guard' ? light : armor, body, s * 0.66 * wide, 1.7, 0);
       mesh(box(0.24, 0.65, 0.28), dark, body, s * 0.66 * wide, 1.25, 0.04);
     }
@@ -1472,6 +1500,22 @@ function buildModel(f) {
     orb.children.forEach(m => m.renderOrder = 2);
     wind = { halo, rings, broken, bolts, arcs, orb, shell, heart, rays, hoops, rim, crackle: 0, pulse: 0 };
   }
+  if (role === 'crim') {
+    // the same boiling smoke, beating ring and crackling bolts as the storm fighter, in red and black
+    gale = new T.Group(); body.add(gale); gale.visible = false;
+    for (let i = 0; i < 7; i++) {
+      const a = i / 7 * TAU + 0.35, x = Math.sin(a), z = Math.cos(a);
+      flame(gale, tongueGeo(), [x * 1.15, 0.1 + (i % 3) * 0.35, z * 0.7 - 0.45], [x * 0.42, 1, z * 0.2 - 0.4], 0.46 + (i % 2) * 0.14, 1.35 + (i % 3) * 0.55, { tx: 3, ty: 1.4, speed: 2.4, wave: 0.24, alpha: 0.5, tint: RSMOKE });
+    }
+    const halo = new T.Group(); halo.position.y = 1.35; root.add(halo); halo.visible = false;
+    const rings = [[0.925, 1, 0xff2a3a, 0.95], [0.76, 0.925, 0x8a0f1c, 0.28]].map(([a, b, color, o]) => mesh(geo(`rhalo${a}`, () => new T.RingGeometry(a, b, 64)), glow(color, o), halo, 0, 0, 0, false));
+    const broken = new T.Group(); halo.add(broken);
+    const dash = glow(0xff5a66, 0.75);
+    for (let i = 0; i < 3; i++) mesh(geo(`broken${i}`, () => new T.RingGeometry(1.12, 1.16, 20, 1, i * TAU / 3, 1.25)), dash, broken, 0, 0, 0, false);
+    const bolts = new T.Group(); root.add(bolts); bolts.visible = false;
+    const arcs = [0xffd6da, 0xd9142a, 0x1a0308, 0xffd6da].map(color => Array.from({ length: 5 }, () => mesh(bit(), flatMat(color), bolts, 0, 0, 0, false)));
+    wind = { halo, rings, broken, bolts, arcs, orb: null, crackle: 0, pulse: 0, red: true };
+  }
   // stars circling the head of a fainted fighter
   const stars = new T.Group(); stars.position.y = 3.05; model.add(stars); stars.visible = false;
   for (let i = 0; i < 4; i++) mesh(geo('star', () => new T.OctahedronGeometry(0.17)), flatMat(0xfff06a), stars, Math.sin(i * TAU / 4) * 0.62, 0, Math.cos(i * TAU / 4) * 0.62, false);
@@ -1556,6 +1600,34 @@ function buildModel(f) {
     mesh(box(0.34, 0.34, 0.05), gild, kat, 0, 0, 0.36, false);
     mesh(box(0.09, 0.055, 2.5), steel, kat, 0, 0, 1.65, false);
     mesh(box(0.03, 0.07, 2.4), edge, kat, 0.05, 0, 1.6, false);
+  } else if (role === 'crim') {
+    // an open white shirt, red flowered trousers rolled to the knee, sandals, a long black cloak, a red mane; a katana rests on the right shoulder
+    const shirt = mat(0xf4f5f9), cloak = mat(0x181c3a), lining = mat(0x0c0f26), pant = mat(0xc4402e), print = mat(0x6e1a3a), wrap = mat(0x1f7a5a), scar = mat(0xb23a3a), eyeD = mat(0x1a1010);
+    const gild = glow(0xd9c36a), steel = glow(0xdfe6f2), tip = glow(0xffffff);
+    own.push(shirt, cloak, lining, pant, print, wrap, scar, eyeD, gild, steel, tip);
+    mesh(box(0.98, 1.0, 0.6), shirt, body, 0, 1.33, 0);
+    mesh(box(0.34, 0.6, 0.07), flesh, body, 0, 1.58, 0.31);
+    [-1, 1].forEach(e => { mesh(box(0.24, 0.34, 0.12), shirt, body, e * 0.27, 1.84, 0.28).rotation.z = e * 0.4; });
+    mesh(box(1.02, 0.14, 0.64), mat(team.color), body, 0, 0.88, 0);
+    [-1, 1].forEach(e => mesh(box(0.11, 0.08, 0.05), eyeD, body, e * 0.13, 2.12, 0.285, false));
+    [0.07, 0.15, 0.23].forEach(x => mesh(box(0.025, 0.3, 0.03), scar, body, x, 2.12, 0.285, false).rotation.z = 0.25);
+    mesh(box(0.72, 0.16, 0.72), hair, body, 0, 2.56, 0.0);
+    [-1, 1].forEach(e => { mesh(box(0.16, 0.5, 0.42), hair, body, e * 0.34, 2.2, -0.02); mesh(box(0.2, 0.22, 0.2), hair, body, e * 0.22, 2.68, 0.06).rotation.z = e * -0.4; });
+    mesh(box(0.2, 0.26, 0.2), hair, body, 0, 2.7, 0.02);
+    mesh(box(1.16, 0.24, 0.8), cloak, body, 0, 1.98, -0.04);
+    [-1, 1].forEach(e => mesh(box(0.14, 1.5, 0.64), cloak, body, e * 0.84, 1.28, -0.1));
+    cape = new T.Group(); cape.position.set(0, 1.95, -0.36); body.add(cape);
+    mesh(box(1.6, 1.95, 0.07), cloak, cape, 0, -0.98, -0.04);
+    mesh(box(1.4, 1.8, 0.03), lining, cape, 0, -1.0, 0.0);
+    legs.forEach(h => { mesh(box(0.38, 0.46, 0.42), pant, h, 0, -0.2, 0); mesh(box(0.35, 0.42, 0.32), flesh, h, 0, -0.58, 0); mesh(box(0.14, 0.14, 0.05), print, h, 0.04, -0.18, 0.22, false); });
+    arm2 = new T.Group(); arm2.position.set(0.68 * wide, 1.35, 0.05); body.add(arm2);
+    mesh(box(0.3, 0.3, 0.34), shirt, arm2, 0, 0, 0.2); mesh(box(0.26, 0.26, 0.4), flesh, arm2, 0, 0, 0.52);
+    mesh(box(0.3, 0.3, 0.34), shirt, arm, 0, 0, 0.2, false); mesh(box(0.26, 0.26, 0.4), flesh, arm, 0, 0, 0.52, false);
+    kat = new T.Group(); kat.position.set(0, 0, 0.5); arm.add(kat);
+    mesh(box(0.12, 0.12, 0.62), wrap, kat, 0, 0, 0.0, false);
+    mesh(box(0.36, 0.36, 0.05), gild, kat, 0, 0, 0.36, false);
+    mesh(box(0.09, 0.055, 2.5), steel, kat, 0, 0, 1.65, false);
+    mesh(box(0.03, 0.06, 2.4), tip, kat, 0.05, 0, 1.6, false);
   } else if (role === 'snake') {
     // a white one-piece dress, long white hair, a green armband, big black boots and black wings; a flame on the back while attack-nullifying charges remain
     const white = mat(0xf7f9fc), black = mat(0x17161d), green = glow(0x3ddc84), plume = mat(0x1d1b27);
@@ -1677,7 +1749,7 @@ function dress(f, role, attr = ROLES[role].attr) {
   if (f.root) { scene.remove(f.root); dropFlames(f.root); f.allMats.concat(f.own).forEach(m => m.dispose()); }
   const d = ROLES[role];
   Object.assign(f, { role, attr, d, r: d.r || 0.7 });
-  Object.assign(f, buildModel(f)); f.stoneG = null;
+  Object.assign(f, buildModel(f)); f.stoneG = null; f.nhFx = null; f.rAura = null;
   f.faceEl.title = `${f.n}番 ${d.name}（${ATTR[attr]}・${STYLE[d.style].name}）`;
   f.faceEl.innerHTML = `<b>${f.n}</b>${mine(f) ? '自' : d.icon}${badge(attr, d.style, d.shifts)}<s><i></i></s><em hidden></em><i class="tbTab" hidden></i>`;
   f.plate.innerHTML = `${badge(attr, d.style, d.shifts)}<b>${f.n}</b><s><i></i></s>`;
@@ -1695,7 +1767,7 @@ function paint(f, attr) {
 const F = LINEUP.map(makeFighter);
 let P = F[0];
 // every match the seven computer seats are drawn afresh, and the same character may turn up any number of times
-const ROSTER = ['flame', 'storm', 'oni', 'gum', 'quake', 'haki', 'snake', 'leo', 'sword', 'guard', 'runner'];
+const ROSTER = ['flame', 'storm', 'oni', 'gum', 'quake', 'haki', 'snake', 'leo', 'crim', 'sword', 'guard', 'runner'];
 const PLAIN_ATTRS = { sword: ['red', 'black'], guard: ['blue', 'red'], runner: ['white', 'blue'] };
 const pickOne = list => list[Math.floor(R() * list.length)];
 function deal() {
@@ -1705,7 +1777,7 @@ function resetFighter(f) {
   if (f.attr !== f.d.attr && f.d.shifts) paint(f, f.d.attr);   // back to the first colour after a K.O.
   Object.assign(f, { shiftT: 0, wrathT: 0, wardT: 0, shiftUsed: false, kept: false, long: false, atkHeld: false, plan: null, arrived: false, tally: new Map(), said: {}, x: f.sx, z: f.sz, face: TEAM[f.team].face, hp: f.d.hp, max: f.d.hp, state: 'free', t: 0, el: 0, inv: 0, kx: 0, kz: 0, walk: 0, step: 0, lastAtk: -9,
     s1: 0, s2: 0, dg: 0, wait: 0, hit: false, hits: null, cap: null, bx: 0, bz: 0, flash: 0, mx: 0, mz: 0, moving: false,
-    flame: 0, storm: 0, stormShort: false, atkUp: 0, guardT: 0, braceT: 0, faint: 0, spentT: 0, slip: 0, form: 'normal', lc: { g1: 0, g2: 0, b1: 0, b2: 0 }, claw: 0, slowT: 0, haste: 0, hasteT: 0, powT: 0, defT: 0, koOff: 0, mk: null, holdS1: false, gc: { sIn: 0, bIn: 0, sOut: 0, bOut: 0, sGat: 0, bGat: 0 }, gumUp: 0, weak: 0, surge: 0, vib: 0, steadyT: 0, wardG: 0, hitLog: [], hakiShout: 0, reviveUsed: false, defDown: 0, roarList: [], roarCap: null, saved: 0, crk: 0, ward: 0, stone: 0, skHeal: false, s1Hit: false, healLeft: 0, s1Max: 0, s2Max: 0, from: null, level: 0, mark: null, reachOut: 0, slashAt: 0, blinked: false, sweepAt: 0, halted: false, rush: 0, rushMax: 0, burn: null, holding: false, holdUntil: 0, healLeft: 0, shot: 0, heavy: false, wave: false,
+    flame: 0, storm: 0, stormShort: false, atkUp: 0, guardT: 0, braceT: 0, faint: 0, spentT: 0, slip: 0, form: 'normal', lc: { g1: 0, g2: 0, b1: 0, b2: 0 }, claw: 0, combo: 0, noHeal: 0, cdCut: 0, moved: false, slowT: 0, haste: 0, hasteT: 0, powT: 0, defT: 0, koOff: 0, mk: null, holdS1: false, gc: { sIn: 0, bIn: 0, sOut: 0, bOut: 0, sGat: 0, bGat: 0 }, gumUp: 0, weak: 0, surge: 0, vib: 0, steadyT: 0, wardG: 0, hitLog: [], hakiShout: 0, reviveUsed: false, defDown: 0, roarList: [], roarCap: null, saved: 0, crk: 0, ward: 0, stone: 0, skHeal: false, s1Hit: false, healLeft: 0, s1Max: 0, s2Max: 0, from: null, level: 0, mark: null, reachOut: 0, slashAt: 0, blinked: false, sweepAt: 0, halted: false, rush: 0, rushMax: 0, burn: null, holding: false, holdUntil: 0, healLeft: 0, shot: 0, heavy: false, wave: false,
     ai: { think: srand(0, 0.4), target: null, foe: null, meat: null, mode: 'move', stuck: 0, px: f.sx, pz: f.sz, side: 0, sideT: 0 } });
   if (f.role === 'gum') setForm(f, 'normal');
   if (f.role === 'leo') leoSetForm(f, 'getter');
@@ -1765,7 +1837,7 @@ const sfx = {
 /* ---------- state & effects ---------- */
 // the sweep countdown and the team boost (one gauge per side)
 const SWEEP_TIME = 15, TB_TIME = 16, TB_KO = 0.1, TB_CAP = 0.1, TB_REFILL = 0.15, TB_PULL = 0.1, TB_FLAG = 0.002, TB_ATK = 0.3, TB_HEAL = 0.02, TB_GUARD = 0.1;
-const TB_KIND = { leo: 'atk', flame: 'atk', haki: 'atk', quake: 'heal', oni: 'atk', storm: 'atk', gum: 'atk', snake: 'heal' };
+const TB_KIND = { crim: 'atk', leo: 'atk', flame: 'atk', haki: 'atk', quake: 'heal', oni: 'atk', storm: 'atk', gum: 'atk', snake: 'heal' };
 let tb = [{ g: 0, t: 0 }, { g: 0, t: 0 }], sweepT = null, sweepTeam = -1;
 let state = 'title', diff = 'normal', clock = 0, left = MATCH, ready = 0, shake = 0, hitstop = 0, slow = 0;
 let points = [0, 0], parts = [], fx = [], best = 0, matchId = 0, warned = false;
@@ -1831,7 +1903,7 @@ const who = f => mine(f) ? 'あなた' : f.human ? f.name : `${f.n}番`;
 const near = f => mine(f) || dist(f, P) < 18;
 
 /* ---------- actions ---------- */
-const BUSY = ['dead', 'down', 'blown', 'stun', 'faint', 'attack', 'skill1', 'skill2', 'charge', 'counter', 'gather', 'thrust', 'focus', 'ranbu', 'dodge', 'plant', 'spent', 'morph', 'barrage', 'quake', 'aura', 'sdash', 'lmark', 'lkick', 'lzig', 'bstab', 'bblast'];
+const BUSY = ['dead', 'down', 'blown', 'stun', 'faint', 'attack', 'skill1', 'skill2', 'charge', 'counter', 'gather', 'thrust', 'focus', 'ranbu', 'dodge', 'plant', 'spent', 'morph', 'barrage', 'quake', 'aura', 'sdash', 'lmark', 'lkick', 'lzig', 'bstab', 'bblast', 'cs1', 'cs2', 'cs3'];
 const busy = f => BUSY.includes(f.state);
 const alive = f => f.state !== 'dead';
 const capturingState = f => f.state === 'toCap' || f.state === 'cap';
@@ -1850,6 +1922,7 @@ const ghostCap = f => f.role === 'gum' && f.form === 'snake' && f.hp >= f.max * 
 function clearAilments(f) { f.burn = null; f.faint = 0; f.vib = 0; f.stone = 0; if (f.state === 'faint') f.state = 'free'; }
 // the shaking ailment: the target cannot act and wobbles on the spot
 function inflictVib(o, seconds) {
+  if (crimNull(o)) return false;
   if (!alive(o) || unshaken(o) || o.state === 'down' || o.state === 'blown') return false;
   if (o.role === 'quake') { say(o, '振動無効'); return false; }
   if (snakeSafe(o)) { say(o, '状態異常無効'); return false; }
@@ -1871,6 +1944,7 @@ const inTre = f => treasures.some(t => dist(f, t) < AREA);
 const snakeSafe = o => o.role === 'snake' && (o.ward > 0 || inTre(o));
 // the charm-petrify ailment: turned to gray stone, unable to act (as long as the faint timer it rides on)
 function inflictStone(o, seconds) {
+  if (crimNull(o)) return false;
   if (!alive(o) || o.state === 'down' || o.state === 'blown') return false;
   if (o.role === 'quake' || o.role === 'oni' || gumNormal(o) || gumShielded(o) || unshaken(o) || snakeSafe(o) || (o.role === 'haki' && (inEnemyArea(o) || hakiSolid(o)))) { say(o, '状態異常無効'); return false; }
   if (o.role === 'leo') seconds *= 0.2;
@@ -2067,6 +2141,264 @@ function snakeStrike(by, o, kind) {
     if (mine(by)) banner('攻撃無効×3', '#ff9a3f'); else say(by, '攻撃無効×3');
   }
 }
+/* ---------- the white getter with a red mane and a katana on his shoulder ---------- */
+const CRIM_R1 = 21, CRIM_R2 = 23, CRIM_CHASE = 26, CRIM_CRACK = 8.5, CRIM_COMBO = 10, NOHEAL = 45;
+const crimWeak = o => o.hp > 0 && o.hp <= o.max * 0.3;
+// the second skill's cooldown cut, kept aside while the combo skill is showing
+function crimShave(f, share) { if (f.combo > 0) f.cdCut = Math.min(0.9, (f.cdCut || 0) + share); else f.s2 = Math.max(0, f.s2 - f.d.cd2 * share); }
+function crimComboEnd(f) { f.combo = 0; f.s2 = f.s2Max = f.d.cd2 * (1 - (f.cdCut || 0)); f.cdCut = 0; }
+function crimTick(f, dt) {
+  if (f.combo > 0) { f.combo -= dt; f.s2 = 0; if (f.combo <= 0) crimComboEnd(f); }
+  if (alive(f) && stormOn(f)) { f.weak = 0; f.defDown = 0; f.slowT = 0; }   // reductions to his parameters are lifted while the power is on
+}
+// an ailment that cannot land on him while the power is on
+function crimNull(o) {
+  if (o.role !== 'crim' || !alive(o) || !stormOn(o)) return false;
+  say(o, '状態異常無効');
+  if (clock - (o.nullAt === undefined ? -9 : o.nullAt) > 0.5) { o.nullAt = clock; mend(o, o.max * 0.15); crimShave(o, 0.2); }
+  return true;
+}
+// a foe at 30% or less falls outright (instead of taking damage) to the second skill while the power is on
+function crimHit(f, o, amount, kx, kz, react, opt) {
+  if (stormOn(f) && crimWeak(o) && targetable(o) && (opt.through || !covered(opt.from || f, o))) { crimFinish(o, f); return 1; }
+  return damage(o, amount, f, kx, kz, react, opt);
+}
+function crimFinish(o, by) {
+  by.lastKind = 'skill2'; o.finKO = true;
+  flare(o.x, 1.6, o.z, 2.4, [0xffffff, 0xff3a2a, 0xff9a3a]); shockwave(o.x, o.z, 5, 0xff3a2a, 0.5);
+  knockOut(o, by); o.finKO = false;
+}
+function crimAttack(f) {
+  f.step = clock - f.lastAtk < 0.85 ? (f.step + 1) % 3 : 0;
+  f.heavy = f.step === 2;
+  const target = aim(f, f.d.reach + 4);
+  f.hitAt = [0.16, 0.2, 0.38][f.step] + (f.human ? 0 : 0.06);
+  const dur = [1.0, 0.46, 0.62][f.step] + (f.human ? 0 : (f.step === 0 ? 0.04 : 0.1));
+  f.lunge = target && dist(f, target) > f.d.reach * 0.7 ? Math.min(12, (dist(f, target) - f.d.reach * 0.6) * 7) : 2;
+  f.state = 'attack'; f.t = dur; f.el = 0; f.hit = false; f.shot = 0; f.lastAtk = clock + dur - 0.3;
+  return true;
+}
+// a white crescent flung straight ahead, tilted about its line of flight
+function crimFly(f, tilt, color, len) {
+  const outer = new T.Group(), inner = new T.Group();
+  outer.add(inner); inner.rotation.z = tilt; outer.position.set(f.x, 1.3, f.z); outer.rotation.y = f.face;
+  [[color, 0.85, 1.7, 2.3], [0xffffff, 0.9, 1.9, 2.1]].forEach(([c, op, r0, r1]) => {
+    const m = new T.Mesh(new T.RingGeometry(r0, r1, 32, 1, -Math.PI / 2 - 1.05, 2.1), glow(c, op));
+    m.rotation.x = -Math.PI / 2; inner.add(m);
+  });
+  const fx = Math.sin(f.face), fz = Math.cos(f.face);
+  addFx(outer, 0.34, k => { const d = 0.8 + k * len; outer.position.set(f.x + fx * d, 1.3, f.z + fz * d); outer.scale.set(1 + k * 0.4, 1, 1 + k * 0.4); inner.children.forEach((m, i) => m.material.opacity = (i ? 0.9 : 0.85) * (1 - k * k)); });
+}
+function crimCut(f, k) {
+  const reach = f.d.reach * 1.1, amount = f.d.dmg[k === 2 ? 1 : 0] * (k === 2 ? 1 : 0.6);
+  if (k === 0) crimFly(f, 0, 0xdff2ff, 6.5); else if (k === 1) crimFly(f, 0.95, 0xfff0d0, 6.5); else slashArc(f, reach, 1, false, 0xffffff, 0);
+  if (near(f)) sfx.swing();
+  hitArc(f, reach + (k < 2 ? 2.2 : 0), f.d.arc, amount, 4, 'stun', { kind: 'normal' });
+}
+// the third blow: haki wrapped round the blade, then a tall red-black crescent flung ahead on a curving path
+function crimVertical(f) {
+  const fx = Math.sin(f.face), fz = Math.cos(f.face), rx = Math.cos(f.face), rz = -Math.sin(f.face);
+  const bend = Math.random() < 0.5 ? -1 : 1;
+  const g = new T.Group(), lean = new T.Group(), own = [];
+  [[0x12020a, 0.95, 2.7, 3.45, 2.3], [0xff2030, 0.92, 2.9, 3.3, 2.1], [0xffb0b8, 0.95, 3.02, 3.14, 1.9]].forEach(([c, op, r0, r1, len]) => {
+    const m = glow(c, op); own.push(m);
+    const r = new T.Mesh(new T.RingGeometry(r0, r1, 40, 1, Math.PI - len / 2, len), m); lean.add(r);
+  });
+  lean.rotation.x = -0.35; lean.position.x = 3; g.add(lean);
+  const root = new T.Group(); root.add(g);
+  addFx(root, 0.5, k => {
+    const d = 1.6 + k * 15, side = Math.sin(k * Math.PI) * 3.2 * bend;
+    root.position.set(f.x + fx * d + rx * side, 2.0, f.z + fz * d + rz * side);
+    const head = Math.atan2(fx * 15 + rx * Math.cos(k * Math.PI) * Math.PI * 3.2 * bend, fz * 15 + rz * Math.cos(k * Math.PI) * Math.PI * 3.2 * bend);
+    root.rotation.y = head;
+    const fade = 1 - k * k; own.forEach((m, i) => m.opacity = [0.95, 0.92, 0.95][i] * fade);
+    root.scale.set(1 + k * 0.3, 1 + k * 0.25, 1 + k * 0.3);
+  });
+  hakiBolts(f.x, f.z, fx, fz, 10, 4);
+  for (let i = 0; i < 6; i++) hakiCrackle(f, 2, { at: hakiHand(f, rand(-0.5, 0.5), 1 + rand(0, 4), 1.4), R: [0.3, 1.0], H: [-0.6, 1.2] });
+  if (near(f)) { sfx.slam(); shake = Math.max(shake, 0.4); }
+  hitArc(f, 2.4, f.d.arc, f.d.dmg[2], 14, 'down', { kind: 'normal', line: { from: 1, len: 14, wid: 1.5 } });
+}
+function crimS1(f) {
+  f.s1 = f.d.cd1; aim(f, CRIM_R1, true);
+  f.state = 'cs1'; f.el = 0; f.hit = false; f.hitAt = f.human ? 0.3 : 0.5; f.t = f.hitAt + 0.5;
+  if (mine(f)) banner('緋断ち', '#ff4a52'); else say(f, '緋断ち', 'big');
+  flare(f.x, 1.2, f.z, 1.0, [0xffffff, 0xff3a4a, 0x8a1020]);
+  return true;
+}
+function crimBlast(f) {
+  const dx = Math.sin(f.face), dz = Math.cos(f.face);
+  const within = q => dist(f, q) <= CRIM_R1 + q.r && Math.abs(angDiff(angTo(f, q), f.face)) <= 0.95;
+  hitWalls(f, CRIM_R1, 1.9, 3600, 'skill1');
+  for (const o of F) {
+    if (o.team === f.team) continue;
+    evaded(f, o, within, f);
+    if (!targetable(o) || !within(o)) continue;
+    const a = angTo(f, o);
+    const dealt = damage(o, 3600, f, Math.sin(a) * 5, Math.cos(a) * 5, 'stun', { kind: 'skill1', ignoreDef: true, through: true, from: f });
+    if (dealt > 0 && o.hp > 0 && alive(o)) { o.noHeal = NOHEAL; say(o, '回復不能', 'big'); }
+  }
+  hakiSlashWave(f); slashArc(f, 6, 1, true, 0xff2f40, 0, 0x2a0710); hakiBolts(f.x, f.z, dx, dz, 14, 8);
+  shockwave(f.x + dx * 3, f.z + dz * 3, 7, 0xff3a4a, 0.5); shockwave(f.x + dx * 7, f.z + dz * 7, 10, 0x2a0710, 0.6);
+  for (let i = 0; i < 8; i++) hakiCrackle(f, 3, { at: hakiHand(f, rand(-0.6, 0.6), 1 + rand(0, 8), 1.4), R: [0.3, 1.4], H: [-0.6, 1.2] });
+  if (near(f)) { sfx.slam(); shake = Math.max(shake, 0.7); }
+}
+function crimGryph(f) {
+  f.s2 = 0; f.s2Max = f.d.cd2; aim(f, CRIM_R2, true);
+  f.state = 'cs2'; f.el = 0; f.hit = false; f.hitAt = f.human ? 0.55 : 0.75; f.t = f.hitAt + 0.5; f.inv = Math.max(f.inv, f.t);
+  empower(f, STORM_FULL, false); f.combo = CRIM_COMBO; f.cdCut = 0;
+  crimGather(f, crimPoint(f), 34, 11, f.hitAt);
+  if (mine(f)) banner('鷲獅子の一閃', '#ff4a52'); else say(f, '鷲獅子の一閃', 'big');
+  flare(f.x, 1.8, f.z, 1.6, [0xffffff, 0xff3a4a, 0x8a1020]);
+  return true;
+}
+// the point the thrust lands on
+const crimPoint = f => [f.x + Math.sin(f.face) * (CRIM_R2 - 3), 1.5, f.z + Math.cos(f.face) * (CRIM_R2 - 3)];
+// haki streaming in from every side to one point, arriving after `dur` seconds
+function crimGather(f, P, n, R, dur) {
+  const root = new T.Group(), items = [], dark = glow(0x12020a, 0.95), red = glow(0xff2a3a, 0.95);
+  for (let i = 0; i < n; i++) {
+    const a = rand(0, TAU), e = rand(-0.5, 1.1), r = R * rand(0.7, 1.15), d = rand(0, 0.35);
+    const st = [Math.sin(a) * Math.cos(e) * r, Math.sin(e) * r * 0.7, Math.cos(a) * Math.cos(e) * r];
+    const o = new T.Group(); mesh(box(0.2, 0.2, 1), dark, o, 0, 0, 0, false); mesh(box(0.08, 0.08, 1.05), red, o, 0, 0, 0, false);
+    root.add(o); items.push({ o, st, d, len: rand(2.2, 4.5) });
+  }
+  root.position.set(P[0], P[1], P[2]);
+  addFx(root, dur, k => {
+    for (const it of items) {
+      const u = clamp((k - it.d) / (1 - it.d), 0, 1), e = u * u, cx = it.st[0] * (1 - e), cy = it.st[1] * (1 - e), cz = it.st[2] * (1 - e);
+      const L = Math.min(it.len, Math.hypot(cx, cy, cz)) + 0.05;
+      it.o.position.set(cx, cy, cz); it.o.lookAt(root.position.x, root.position.y, root.position.z); it.o.scale.set(1, 1, L);
+      it.o.visible = u < 0.98;
+    }
+  });
+}
+function crimThrust(f) {
+  const dx = Math.sin(f.face), dz = Math.cos(f.face);
+  const within = q => { const rx = q.x - f.x, rz = q.z - f.z, fw = rx * dx + rz * dz, lat = Math.abs(rx * dz - rz * dx); return fw >= -0.5 && fw <= CRIM_R2 + q.r && lat <= 3.4 + q.r; };
+  hitWalls(f, CRIM_R2, 0.5, 3200, 'skill2');
+  for (const o of F) {
+    if (o.team === f.team) continue;
+    evaded(f, o, q => within(q) && !covered(f, q), f);
+    if (!targetable(o) || !within(o) || covered(f, o)) continue;
+    const a = angTo(f, o);
+    crimHit(f, o, 3200, Math.sin(a) * 5, Math.cos(a) * 5, 'stun', { kind: 'skill2', from: f });
+  }
+  // the haki that gathered from all round has met at one point: it bursts there
+  const P = crimPoint(f);
+  flare(P[0], 1.5, P[2], 3.2, [0xffffff, 0xff3a4a, 0xff9aa2]);
+  shockwave(P[0], P[2], 7, 0xff3a4a, 0.5); shockwave(P[0], P[2], 10, 0x2a0710, 0.65);
+  burst(P[0], 1.6, P[2], 0xff2a3a, 26, 12); burst(P[0], 1.6, P[2], 0x2a0710, 16, 9);
+  for (let i = 0; i < 12; i++) hakiCrackle(f, 2, { at: () => [P[0], 1.4, P[2]], R: [0.4, 3.2], H: [-0.8, 2.2] });
+  if (near(f)) { sfx.slam(); shake = Math.max(shake, 0.7); }
+}
+function crimChase(f) {
+  const m = aim(f, CRIM_CHASE, true);
+  if (!m && !f.human) return false;
+  f.mark = m; crimComboEnd(f); f.moved = false;
+  f.state = 'cs3'; f.el = 0; f.hit = false; f.inv = Math.max(f.inv, 1.1);
+  if (mine(f)) banner('緋走り', '#ff4a52'); else say(f, '緋走り', 'big');
+  flare(f.x, 1.4, f.z, 1.4, [0xffffff, 0xff3a4a, 0x8a1020]);
+  return true;
+}
+// zigzag cracks that run out from the blade driven into the ground
+function crimCrack(f) {
+  const R = CRIM_CRACK;
+  for (let i = 0; i < 14; i++) {
+    const a = i / 14 * TAU + rand(-0.15, 0.15), len = rand(R * 0.7, R + 3), steps = 7, root = new T.Group(), own = [glow(0x18030a, 0.95), glow(0xff2a3a, 0.9)];
+    root.position.set(f.x, 0.14, f.z);
+    let px = 0, pz = 0;
+    for (let j = 1; j <= steps; j++) {
+      const r = len * j / steps, off = (j % 2 ? 1 : -1) * rand(0.4, 1.0), nx = Math.sin(a) * r + Math.cos(a) * off, nz = Math.cos(a) * r - Math.sin(a) * off;
+      const L = Math.hypot(nx - px, nz - pz), rot = Math.atan2(nx - px, nz - pz), w = 0.34 * (1 - j / (steps + 2));
+      const dk = mesh(box(w, 0.05, L + 0.1), own[0], root, (px + nx) / 2, 0, (pz + nz) / 2, false); dk.rotation.y = rot;
+      const rd = mesh(box(w * 0.4, 0.06, L + 0.05), own[1], root, (px + nx) / 2, 0.02, (pz + nz) / 2, false); rd.rotation.y = rot;
+      px = nx; pz = nz;
+    }
+    addFx(root, 1.8, k => { const o = k < 0.6 ? 1 : 1 - (k - 0.6) / 0.4; own[0].opacity = 0.95 * o; own[1].opacity = 0.9 * o; });
+  }
+  shockwave(f.x, f.z, R + 2, 0xff3a4a, 0.55); shockwave(f.x, f.z, R, 0x2a0710, 0.7);
+  hakiBolts(f.x, f.z, 0, 1, 6, 4); hakiBolts(f.x, f.z, 0, -1, 6, 4); hakiBolts(f.x, f.z, 1, 0, 6, 4); hakiBolts(f.x, f.z, -1, 0, 6, 4);
+  burst(f.x, 0.8, f.z, 0x8a6a40, 24, 10);
+  for (let i = 0; i < 10; i++) hakiCrackle(f, 3, { at: hakiHand(f, rand(-3, 3), rand(-3, 3), 0.6), R: [0.3, 1.4], H: [-0.3, 2.2] });
+  if (near(f)) { sfx.slam(); shake = Math.max(shake, 0.9); }
+  hitWalls(f, R, TAU, 3000, 'skill2');
+  for (const o of F) {
+    if (o.team === f.team) continue;
+    evaded(f, o, q => dist(f, q) <= R + q.r, f);
+    if (!targetable(o) || dist(f, o) > R + o.r) continue;
+    const a = angTo(f, o);
+    crimHit(f, o, 3000, Math.sin(a) * 16, Math.cos(a) * 16, 'blown', { kind: 'skill2', from: f, launch: 16 });
+  }
+}
+function crimPose(f, dt, s) {
+  const e = f.el, st = f.state;
+  let kat = -1.9, ax = -0.75 + s * 0.06, ay = 0.15, bx = -0.35 - s * 0.5, by = 0, yaw = 0;
+  if (st === 'attack') {
+    kat = 0;
+    if (f.step === 0) {
+      // right to left, a left-hand turn, then another cut from higher up and at another slant
+      if (e < 0.04) { ax = -0.25; ay = -0.9; }
+      else if (e < 0.24) { const p = (e - 0.04) / 0.2; ax = -0.25; ay = -0.9 + 2.6 * p; }
+      else if (e < 0.3) { ax = -0.3; ay = 1.7; }
+      else if (e < 0.72) { const p = (e - 0.3) / 0.42; yaw = (1 - Math.pow(1 - p, 2)) * TAU; ax = -0.4; ay = 1.3; }
+      else if (e < 0.92) { const p = (e - 0.72) / 0.2; ax = -1.6 + 1.5 * p; ay = -0.5 + 1.9 * p; }
+      else { ax = -0.1; ay = 1.4; }
+      bx = ax; by = ay * 0.3;
+    } else if (f.step === 1) {
+      const p = clamp(e / (f.hitAt + 0.1), 0, 1);
+      ax = -0.25; ay = 1.7 - 2.6 * p; yaw = 0.2 * (1 - p); bx = ax; by = 0;
+    } else {
+      const up = clamp(e / (f.hitAt - 0.04), 0, 1), dn = clamp((e - f.hitAt) / 0.1, 0, 1);
+      ax = e < f.hitAt ? -2.8 * up : -2.8 + 3.0 * dn; ay = 0.1; bx = ax; by = -0.1;
+    }
+  } else if (st === 'cs1') {
+    kat = 0;
+    const sw = f.hit ? clamp((e - f.hitAt) / 0.14, 0, 1) : 0;
+    ax = -0.2; ay = 1.8 - sw * 2.9; bx = ax; by = -ay * 0.2; yaw = f.hit ? -0.3 * sw : 0.5 * clamp(e / f.hitAt, 0, 1);
+  } else if (st === 'cs2') {
+    kat = 0;
+    if (e < f.hitAt) { const k = clamp(e / (f.hitAt - 0.15), 0, 1); ax = -0.8 - 2.2 * k; ay = 0.05; bx = -0.3; }
+    else { const k = clamp((e - f.hitAt) / 0.08, 0, 1); ax = -3.0 + 3.0 * k; ay = 0; bx = -0.2; }
+  } else if (st === 'cs3') {
+    kat = 0; ax = e < 0.2 ? -1.0 : 1.15; ay = 0.1; bx = -0.5;
+  }
+  f.yawOff = yaw;
+  f.arm.rotation.set(ax, ay, 0); f.arm2.rotation.set(bx, by, 0);
+  f.kat.rotation.x += (kat - f.kat.rotation.x) * Math.min(1, dt * 16);
+}
+// a purple plus sign or three, circling the body, for an ailment that stops all healing
+// while the power is on, red-black haki hangs round his body
+function crimAura(f, dt) {
+  const on = f.role === 'crim' && alive(f) && stormOn(f);
+  if (!f.rAura) {
+    if (!on) return;
+    const g = new T.Group(), a = glow(0xff1f30, 0.2), b = glow(0x1a0308, 0.22);
+    f.rAuraM = [a, b];
+    mesh(new T.CylinderGeometry(1.15, 1.35, 3.1, 20, 1, true), a, g, 0, 1.55, 0, false);
+    mesh(new T.CylinderGeometry(1.45, 1.1, 3.4, 20, 1, true), b, g, 0, 1.6, 0, false);
+    f.root.add(g); f.rAura = g;
+  }
+  f.rAura.visible = on;
+  if (!on) return;
+  f.rAura.rotation.y = clock * 1.8; f.rAura.scale.set(1 + Math.sin(clock * 7) * 0.05, 1 + Math.sin(clock * 5) * 0.06, 1 + Math.sin(clock * 7) * 0.05);
+  f.rAuraM[0].opacity = 0.2 + Math.sin(clock * 9) * 0.07; f.rAuraM[1].opacity = 0.22 + Math.sin(clock * 6) * 0.06;
+  if (near(f)) {
+    if ((f.auraT = (f.auraT || 0) - dt) <= 0) { f.auraT = 0.07; hakiCrackle(f, 2, { at: () => [f.x, 0, f.z], R: [0.7, 1.3], H: [0.1, 2.8] }); }
+    if (Math.random() < dt * 14) burst(f.x + rand(-0.9, 0.9), rand(0.2, 2.4), f.z + rand(-0.9, 0.9), Math.random() < 0.6 ? 0xff2a3a : 0x2a0710, 1, 2.2);
+  }
+}
+function noHealFx(f) {
+  const on = f.noHeal > 0 && alive(f);
+  if (!f.nhFx) {
+    if (!on) return;
+    const g = new T.Group(), m = glow(0xa56bff, 0.92);
+    for (let i = 0; i < 3; i++) { const c = new T.Group(); c.userData.a = i * TAU / 3; mesh(box(0.55, 0.16, 0.06), m, c, 0, 0, 0, false); mesh(box(0.16, 0.55, 0.06), m, c, 0, 0, 0, false); g.add(c); }
+    f.root.add(g); f.nhFx = g;
+  }
+  f.nhFx.visible = on;
+  if (on) f.nhFx.children.forEach((c, i) => { const a = clock * 1.6 + c.userData.a; c.position.set(Math.cos(a) * 1.25, 1.7 + Math.sin(clock * 2 + i) * 0.25, Math.sin(a) * 1.25); c.rotation.y = Math.PI / 2 - a; });
+}
 /* ---------- the blue getter that turns into a leopard attacker ---------- */
 const LEO_CD = { g1: 14, g2: 20, b1: 12, b2: 24 };
 const LEO_RANGE = 16, LEO_R1 = 6.5, LEO_STAB = 22, LEO_B2_RANGE = 22, LEO_B2_R = [6.5, 8.5];
@@ -2098,6 +2430,7 @@ function leoSetForm(f, form) {
 }
 // the claw-mark ailment: a slice of maximum health on arrival, long-press buttons sealed while it lasts
 function inflictClaw(o, seconds, by) {
+  if (crimNull(o)) return false;
   if (!alive(o) || !(o.hp > 0)) return false;
   if (unshaken(o) || o.role === 'oni' || gumShielded(o) || snakeSafe(o) || (o.role === 'haki' && (inEnemyArea(o) || hakiSolid(o)))) { say(o, '状態異常無効'); return false; }
   if (o.role === 'quake' || gumNormal(o) || o.role === 'leo') seconds *= 0.2;
@@ -2408,6 +2741,7 @@ function attack(f) {
   if (f.role === 'oni') return twinAttack(f);
   if (f.role === 'quake') return quakeAttack(f);
   if (f.role === 'leo') return leoAttack(f);
+  if (f.role === 'crim') return crimAttack(f);
   if (f.role === 'snake') {
     const st = clock - f.lastAtk < 0.85 ? (f.step + 1) % 3 : 0;
     if (st === 0) f.kept = f.human ? f.atkHeld : (f.hp < f.max * 0.4 && R() < 0.5);
@@ -2695,7 +3029,7 @@ function dustJets(x, z, R, n, { delay = 0, tall = 1 } = {}) {
 }
 // rocks that heave up out of the floor, hang there for a moment and sink away again
 const ROCK_TONES = [0x7a4a26, 0x62391d, 0x8a5a30, 0x4f2e17];
-let rockMats = null;
+let rockMats = null, sandMats = null;
 function makeRock(root, i, x, z, h, w, delay, visK, tilt = 0.4) {
   rockMats = rockMats || ROCK_TONES.map(c => mat(c));
   const slab = Math.random() < 0.55, y0 = -h / 2 - 0.2;
@@ -2935,6 +3269,7 @@ function answer(o, by) {
 }
 // whether a finishing blow leaves the fighter standing
 function survives(o, by, before) {
+  if (o.role === 'crim' && stormOn(o) && before > 1) { o.hp = 1; say(o, '耐えた！', 'big'); return true; }
   if (o.role === 'haki' && !o.reviveUsed && by !== o) {
     o.reviveUsed = true; o.revFlag = true; o.hp = Math.round(o.max * 0.15);
     shockwave(o.x, o.z, 5, 0xff3a4a, 0.55); flare(o.x, 1.6, o.z, 1.8, [0xffffff, 0xff3a4a, 0xff9aa2]);
@@ -3000,6 +3335,7 @@ function warnLine(f, width, length, life) {
   addFx(m, life, () => {});
 }
 function mend(f, amount) {
+  if (f.noHeal > 0) return;
   const gain = Math.min(f.max - f.hp, Math.round(amount));
   if (gain <= 0 || !alive(f)) return;
   f.hp += gain;
@@ -3013,8 +3349,9 @@ function empower(f, seconds, short) {
 // using a skill makes the storm swordsman hit harder, up to double, until knocked out
 const rouse = f => f.atkUp = Math.min(1, f.atkUp + 0.2);
 function inflictFaint(o, seconds) {
+  if (crimNull(o)) return false;
   if (!alive(o) || o.state === 'down' || o.state === 'blown') return false;
-  if (o.role === 'haki') { say(o, '気絶無効'); return false; }
+  if (o.role === 'haki' || o.role === 'crim') { say(o, '気絶無効'); return false; }
   if (snakeSafe(o)) { say(o, '状態異常無効'); return false; }
   if (o.role === 'oni') { say(o, '状態異常無効'); return false; }
   if (gumShielded(o)) { say(o, '状態異常無効'); return false; }
@@ -3050,6 +3387,7 @@ function skill1(f) {
   if (f.s1 > 0 || busy(f) || capturingState(f)) return false;
   if (f.role === 'quake') return quakeSkill(f, 1);
   if (f.role === 'haki') return hakiRoar(f);
+  if (f.role === 'crim') return crimS1(f);
   if (f.role === 'snake') return snakeSkill1(f);
   if (f.role === 'leo') return f.form === 'beast' ? leoB1(f) : leoMarkStart(f);
   if (f.role === 'gum') return f.form === 'normal' ? morph(f, 'snake') : release(f);
@@ -3194,6 +3532,7 @@ function skill2(f) {
   if (f.s2 > 0 || busy(f) || capturingState(f)) return false;
   if (f.role === 'quake') return quakeSkill(f, 2);
   if (f.role === 'haki') return hakiRun(f);
+  if (f.role === 'crim') return f.combo > 0 ? crimChase(f) : crimGryph(f);
   if (f.role === 'snake') return snakeSkill2(f);
   if (f.role === 'leo') return f.form === 'beast' ? leoB2(f) : leoZig(f);
   if (f.role === 'gum') return f.form === 'normal' ? morph(f, 'bound') : barrage(f);
@@ -3408,7 +3747,7 @@ function blast(f, radius, amount, burnTime, launch) {
   }
 }
 function dodge(f) {
-  if (['dead', 'down', 'blown', 'faint', 'dodge', 'skill1', 'skill2', 'charge', 'counter', 'gather', 'thrust', 'focus', 'ranbu', 'plant', 'spent', 'morph', 'barrage', 'quake', 'aura', 'sdash', 'lmark', 'lkick', 'lzig', 'bstab', 'bblast'].includes(f.state) || f.faint > 0 || f.spentT > 0) return false;
+  if (['dead', 'down', 'blown', 'faint', 'dodge', 'skill1', 'skill2', 'charge', 'counter', 'gather', 'thrust', 'focus', 'ranbu', 'plant', 'spent', 'morph', 'barrage', 'quake', 'aura', 'sdash', 'lmark', 'lkick', 'lzig', 'bstab', 'bblast', 'cs1', 'cs2', 'cs3'].includes(f.state) || f.faint > 0 || f.spentT > 0) return false;
   // the dodge button always ends a capture, even while the dodge itself is recharging
   if (f.dg > 0) { if (!capturingState(f)) return false; leaveCapture(f); return true; }
   leaveCapture(f);
@@ -3431,7 +3770,7 @@ const ignoresFoes = f => flameOn(f) || ghostCap(f) || f.role === 'haki' || leoHi
 const leoAlone = (t, h) => h.role === 'leo' && inEnemyArea(h) && !F.some(q => q !== h && q.team === h.team && alive(q) && dist(q, t) < AREA);
 const soloPull = (t, h) => !ignoresFoes(h) && guarded(t, h.team);
 const pullWeight = f => styleOf(f) === 'getter' ? 1.5 : 1;
-const pullPower = (t, h) => pullWeight(h) * (flameOn(h) ? 1.5 : 1) * (ghostCap(h) ? 1.5 : 1) * (leoAlone(t, h) ? 1.5 : 1) * (hakiAlone(h) ? 1.5 : 1)
+const pullPower = (t, h) => pullWeight(h) * (flameOn(h) ? 1.5 : 1) * (ghostCap(h) ? 1.5 : 1) * (leoAlone(t, h) ? 1.5 : 1) * (hakiAlone(h) ? 1.5 : 1) * (h.role === 'crim' && stormOn(h) ? 1.5 : 1)
   + (soloPull(t, h) ? 0 : crewOf(t, h.team).filter(f => f !== h).reduce((sum, f) => sum + HELP * pullWeight(f), 0));
 // an owned gauge refills only while its owners are inside and no opponent is
 function refillPower(t) {
@@ -3460,6 +3799,7 @@ function startCapture(f) {
   return true;
 }
 function ignite(o, by, seconds) {
+  if (crimNull(o)) return;
   if (!alive(o) || unshaken(o)) return;
   if (snakeSafe(o)) { say(o, '状態異常無効'); return; }
   if (gumShielded(o)) { say(o, '状態異常無効'); return; }
@@ -3489,7 +3829,7 @@ function updateBurn(f, dt) {
 function damage(o, amount, by, kx, kz, react, opt = {}) {
   if (state !== 'play' || !targetable(o)) return 0;
   if (blockedByWall(opt.from || by, o, by.team)) return 0;
-  if (skillKind(opt.kind) && covered(opt.from || by, o)) return 0;
+  if (skillKind(opt.kind) && !opt.through && covered(opt.from || by, o)) return 0;
   if (o.state === 'counter') { if (cleaves(by, o)) strip(o); counterSuccess(o); return 0; }
   if (wardBlocks(o, by)) return 0;
   const leoB = o.role === 'leo' && by !== o && by.team !== o.team && leoBuffed(by);
@@ -3515,6 +3855,7 @@ function damage(o, amount, by, kx, kz, react, opt = {}) {
   if (by.role === 'gum' && by.form === 'bound' && by.hp >= by.max * 0.5) m *= 1.3;
   if (by.role === 'snake' && kind === 'normal' && inTre(by)) m *= 1.5;
   if (by.powT > 0) m *= 1.3;
+  if (by.role === 'crim' && inEnemyArea(by)) m *= 1.3;
   if (tbOn(by) && tbKind(by) === 'atk') m *= 1 + TB_ATK;   // team boost: a raised base attack
   if (by.role === 'leo') {
     if (defRaised(o)) m *= 1.3;
@@ -3527,6 +3868,7 @@ function damage(o, amount, by, kx, kz, react, opt = {}) {
     if (flameOn(o)) m *= 0.7;
     if (raider) m *= 0.7;
     if (o.role === 'snake' && inTre(o)) m *= 0.7;
+    if (o.role === 'crim') { if (inEnemyArea(o)) m *= 0.7; if (capturingState(o)) m *= 0.7; }
     if (o.role === 'leo') { if (leoB) m *= 0.7; if (o.form === 'beast' && o.hp >= o.max * 0.5) m *= 0.5; if (o.form === 'getter' && favoured(o, by)) m *= 0.5; }
     if (tbOn(o) && tbKind(o) === 'heal') m *= 1 - TB_GUARD;
     if (o.state === 'charge' || (o.role === 'flame' && o.state === 'skill2')) m *= 0.5;
@@ -3568,6 +3910,7 @@ function damage(o, amount, by, kx, kz, react, opt = {}) {
   if (by.role === 'snake' && by !== o && dealt > 0) snakeStrike(by, o, kind);
   if (o.role === 'leo' && by !== o && by.team !== o.team && dealt > 0) leoReact(o, by, leoB);
   if (by.role === 'leo' && by !== o && dealt > 0 && o.hp > 0) leoStrike(by, o, kind, opt, dealt);
+  if (by.role === 'crim' && by !== o && by.team !== o.team && dealt > 0 && favoured(by, o)) mend(by, by.max * 0.05);
   if (opt.weaken && !sBuff && dealt > 0 && !(o.weak > 0) && o.hp > 0) { o.weak = 20; say(o, '攻撃-30%'); }
   // placeholder for the pirate-crew trait: no such fighter is in the roster yet
   if (o.role === 'quake' && by.d.crew === 'dark' && by !== o) { by.atkUp = by.shiftT = by.wrathT = 0; if (!(by.weak > 0)) by.weak = 10; }
@@ -3583,11 +3926,11 @@ function damage(o, amount, by, kx, kz, react, opt = {}) {
   }
   // the storm swordsman only shrugs off staggers during the first skill
   const rushing = o.role === 'storm' && o.state === 'skill1';
-  const armored = ['skill1', 'skill2', 'charge', 'gather', 'thrust', 'focus', 'ranbu', 'morph', 'barrage', 'quake', 'aura', 'lmark', 'lkick', 'lzig', 'bstab', 'bblast'].includes(o.state) && !rushing;
+  const armored = ['skill1', 'skill2', 'charge', 'gather', 'thrust', 'focus', 'ranbu', 'morph', 'barrage', 'quake', 'aura', 'lmark', 'lkick', 'lzig', 'bstab', 'bblast', 'cs1', 'cs2', 'cs3'].includes(o.state) && !rushing;
   const bigSolid = o.role === 'quake' && buffedBy(by);   // not staggered or blown away by a powered-up attacker
-  const holdsFlag = o.role === 'gum' && o.form === 'snake' && capturingState(o);
+  const holdsFlag = (o.role === 'gum' && o.form === 'snake' && capturingState(o)) || sheltered(o);
   // nothing moves him during the second skill, and an opponent he has the edge on cannot stagger or launch him
-  const rooted = (o.role === 'oni' && (o.state === 'focus' || o.state === 'ranbu')) || hakiSolid(o) || (o.role === 'snake' && inTre(o)) || (o.role === 'leo' && capturingState(o));
+  const rooted = (o.role === 'oni' && (o.state === 'focus' || o.state === 'ranbu')) || hakiSolid(o) || (o.role === 'snake' && inTre(o)) || (o.role === 'leo' && capturingState(o)) || (o.role === 'crim' && capturingState(o));
   const planted = (guarding && (react === 'stun' || react === 'blown')) || (o.role === 'leo' && (react === 'stun' || react === 'blown') && inEnemyArea(o));
   const mark = edge > 0 ? ' ▲' : edge < 0 ? ' ▼' : '';
   burst(o.x, 1.4, o.z, TEAM[by.team].color, big ? 10 : 5, 7);
@@ -3600,7 +3943,7 @@ function damage(o, amount, by, kx, kz, react, opt = {}) {
     // the first skill drains the target's dodge and heals its user
     o.dg = Math.max(0, o.dg) + DODGE_CD * 0.5;
     const heal = Math.min(dealt, by.healLeft, by.max - by.hp);
-    if (heal > 0 && alive(by)) { by.hp += heal; by.healLeft -= heal; if (mine(by)) floatText(by.x, 2.8, by.z, '+' + Math.round(heal), 'heal'); }
+    if (heal > 0 && alive(by) && !(by.noHeal > 0)) { by.hp += heal; by.healLeft -= heal; if (mine(by)) floatText(by.x, 2.8, by.z, '+' + Math.round(heal), 'heal'); }
   }
   if (o.hp <= 0) {
     if (o.human && o.lag > 0 && by !== o) { o.dying = { by, left: o.lag }; o.inv = Math.max(o.inv, o.lag + 0.05); return dealt; }
@@ -3629,13 +3972,13 @@ function gumHit(by, o, dealt, kind) {
   if (by.hitLog.length >= 6 && by.steadyT <= 0) { by.hitLog = []; by.steadyT = 20; by.wardG = 20; say(by, 'よろけ無効・防御+30%'); }
   if (gumNormalAtk(by) && kind === 'skill2') {
     const heal = Math.min(dealt * 0.7, by.healLeft, by.max - by.hp);
-    if (heal > 0 && alive(by)) { by.hp += heal; by.healLeft -= heal; if (mine(by)) floatText(by.x, 2.8, by.z, '+' + Math.round(heal), 'heal'); }
+    if (heal > 0 && alive(by) && !(by.noHeal > 0)) { by.hp += heal; by.healLeft -= heal; if (mine(by)) floatText(by.x, 2.8, by.z, '+' + Math.round(heal), 'heal'); }
     o.dg = Math.max(0, o.dg) + DODGE_CD * 0.2;
   }
 }
 function knockOut(o, by) {
   o.hp = 0; o.state = 'dead'; o.t = RESPAWN; o.cap = null; o.burn = null; o.flame = 0; o.stats.down++;
-  Object.assign(o, { claw: 0, slowT: 0, haste: 0, hasteT: 0, powT: 0, defT: 0, koOff: 0, stone: 0, ward: 0, storm: 0, atkUp: 0, guardT: 0, braceT: 0, shiftT: 0, wrathT: 0, wardT: 0, faint: 0, spentT: 0, slip: 0, vib: 0, steadyT: 0, wardG: 0, gumUp: 0, weak: 0, surge: 0, hitLog: [], defDown: 0, saved: 0 });
+  Object.assign(o, { claw: 0, combo: 0, noHeal: 0, cdCut: 0, moved: false, slowT: 0, haste: 0, hasteT: 0, powT: 0, defT: 0, koOff: 0, stone: 0, ward: 0, storm: 0, atkUp: 0, guardT: 0, braceT: 0, shiftT: 0, wrathT: 0, wardT: 0, faint: 0, spentT: 0, slip: 0, vib: 0, steadyT: 0, wardG: 0, gumUp: 0, weak: 0, surge: 0, hitLog: [], defDown: 0, saved: 0 });
   (o.roarList || []).forEach(e => e.defDown = 0); o.roarList = [];
   walls.filter(w => w.shield && w.by === o).forEach(dropWall);
   if (o.role === 'gum' && o.form !== 'normal') setForm(o, 'normal');
@@ -3643,12 +3986,13 @@ function knockOut(o, by) {
   // in the round form every knock-out also winds the second skill back and restores health
   if (by.role === 'gum' && by.form === 'bound' && by !== o && alive(by) && !(by.koOff > 0)) { by.s2 = Math.max(0, by.s2 - by.d.cd2 * 0.3); mend(by, by.max * (by.lastKind === 'skill2' ? 0.35 : 0.15)); }
   if (by.role === 'storm' && by !== o && alive(by) && !(by.koOff > 0)) { by.s2 = Math.max(0, by.s2 - by.d.cd2 * 0.3); mend(by, by.max * 0.15); }
+  if (by.role === 'crim' && by !== o && alive(by) && by.lastKind === 'skill2') { mend(by, by.max * 0.5); crimShave(by, 0.5); }
   by.stats.ko++; by.stats.score += 1000; points[by.team] += 8000;
   if (by.team !== o.team) tbAdd(by.team, TB_KO);
   burst(o.x, 1.5, o.z, TEAM[o.team].color, 30, 12); shockwave(o.x, o.z, 4, 0xffffff, 0.4);
   feed(`${who(by)}が${who(o)}をKO`, by.team);
   o.dying = null; o.koHold = 0; o.hurtLog = [];
-  if (near(o)) { floatText(o.x, 1.9, o.z, 'KO', 'ko'); sfx.ko(); }
+  if (near(o)) { floatText(o.x, 1.9, o.z, o.finKO ? 'K.O.' : 'KO', o.finKO ? 'ko2' : 'ko'); sfx.ko(); }
   if (by !== o && by.human) { by.koHold = KO_HOLD; if (by === P) koSlow = KO_SLOW; }
 }
 function hitArc(f, reach, arc, amount, kb, react, opt = {}) {
@@ -3702,24 +4046,36 @@ function raiseWall(f) {
 }
 function dropWall(w) { scene.remove(w.root); dropFlames(w.root); w.el.remove(); if (w.own) w.own.forEach(m => m.dispose()); walls = walls.filter(o => o !== w); }
 // a dome over a treasure area: keeps enemy attacks and enemy fighters out
+// gripping a flag inside his rock mound: only being blown out or shaken by vibration makes a fighter let go
+const sheltered = o => capturingState(o) && o.cap && walls.some(w => w.shield && w.team === o.team && w.tre === o.cap && dist(o, w) < w.r);
 function raiseShield(f, t) {
   walls.filter(w => w.shield && w.tre === t && w.team === f.team).forEach(dropWall);
-  const root = new T.Group(), R = 4.4, rocks = []; root.position.set(t.x, 0, t.z);
-  // four big rocks standing round the flag, not on it, each touching the next
-  const a0 = rand(0, TAU), d = 2.5;
-  rockMats = rockMats || ROCK_TONES.map(c => mat(c));
-  for (let i = 0; i < 4; i++) {
-    const a = a0 + i / 4 * TAU, h = rand(2.9, 4.4), y0 = -h / 2 - 0.2;
-    const m = mesh(box(3.7, h, 2.0), rockMats[i % 4], root, Math.sin(a) * d, y0, Math.cos(a) * d, false);
-    m.rotation.set(rand(-0.1, 0.1), a, rand(-0.1, 0.1));
-    rocks.push({ m, h, vis: h * rand(0.65, 0.8), delay: rand(0, 0.2), rise: rand(0.22, 0.34), rx: m.rotation.x, rz: m.rotation.z, y0 });
+  const root = new T.Group(), R = 5.3, rocks = []; root.position.set(t.x, 0, t.z);
+  // a rocky mound of sandstone round the flag: eight lumps shoulder to shoulder, flat-topped and uneven, with an open hollow in the middle
+  // (inside the hollow there is nothing to hit: the flag and whoever grips it stand there)
+  const a0 = rand(0, TAU), N = 8, D = 3.7;
+  sandMats = sandMats || [0xb88f5c, 0xa6804f, 0xc49d68, 0x95713f].map(c => mat(c));
+  for (let i = 0; i < N; i++) {
+    const a = a0 + i / N * TAU, h = rand(3.4, 5.0), y0 = -h / 2 - 0.2, g = new T.Group(), M = sandMats[i % 4];
+    const base = mesh(geo('rock', () => new T.DodecahedronGeometry(1, 0)), M, g, 0, -h * 0.12, 0, false); base.scale.set(1.75, h * 0.42, 1.45); base.rotation.y = rand(0, 1);
+    const mid = mesh(geo('rock', () => new T.DodecahedronGeometry(1, 0)), sandMats[(i + 1) % 4], g, rand(-0.3, 0.3), h * 0.18, rand(-0.2, 0.2), false); mid.scale.set(1.35, h * 0.32, 1.1); mid.rotation.y = rand(0, 3);
+    mesh(box(2.3, h * 0.1, 1.7), sandMats[(i + 2) % 4], g, rand(-0.15, 0.15), h * 0.46, 0, false);
+    g.position.set(Math.sin(a) * D, y0, Math.cos(a) * D); g.rotation.set(rand(-0.06, 0.06), a, rand(-0.06, 0.06));
+    root.add(g);
+    rocks.push({ m: g, h, vis: h * rand(0.72, 0.82), delay: rand(0, 0.25), rise: rand(0.22, 0.34), rx: g.rotation.x, rz: g.rotation.z, y0 });
+  }
+  // a few small stones piled against the outside
+  for (let i = 0; i < 5; i++) {
+    const a = rand(0, TAU), h = rand(0.8, 1.4), m = mesh(geo('rock', () => new T.DodecahedronGeometry(1, 0)), sandMats[i % 4], root, Math.sin(a) * 5.0, -h, Math.cos(a) * 5.0, false);
+    m.scale.set(rand(0.7, 1.0), h * 0.6, rand(0.7, 1.0)); m.rotation.y = rand(0, 3);
+    rocks.push({ m, h, vis: h * 0.8, delay: rand(0.1, 0.35), rise: 0.25, rx: 0, rz: 0, y0: -h });
   }
   cracks(t.x, t.z, 6); groundStain(t.x, t.z, 6.5, 3);
   dustJets(t.x, t.z, 6.5, 12, { delay: 0.2, tall: 1.2 });
   scene.add(root);
   const el = document.createElement('div'); el.className = 'wall'; el.innerHTML = '<i></i>'; el.firstElementChild.style.background = '#c99a62'; el.style.borderColor = '#e8cfa6'; $('world').appendChild(el);
   const hp = Math.round(f.max * 0.5);
-  walls.push({ x: t.x, z: t.z, r: R, team: f.team, by: f, hp, max: hp, t: 10, age: -0.2, shake: 0, root, rocks, spin: [], el, shield: true, tre: t, own: [], barY: 5.2 });
+  walls.push({ x: t.x, z: t.z, r: R, hollow: 2.0, team: f.team, by: f, hp, max: hp, t: 10, age: -0.2, shake: 0, root, rocks, spin: [], el, shield: true, tre: t, own: [], barY: 5.2 });
   F.forEach(o => { if (o.team !== f.team && alive(o)) constrain(o); });
 }
 function hitWall(w, by, amount, kind) {
@@ -3879,9 +4235,10 @@ function updateFighter(f, dt) {
   f.guardT -= dt; f.braceT -= dt; f.shiftT -= dt; f.wrathT -= dt; f.wardT -= dt; f.slip -= dt; f.vib = Math.max(0, f.vib - dt); f.steadyT -= dt; f.wardG -= dt;
   f.surge = Math.max(0, (f.surge || 0) - dt); f.weak = Math.max(0, (f.weak || 0) - dt); f.defDown = Math.max(0, (f.defDown || 0) - dt);
   f.stone = f.faint > 0 ? Math.max(0, (f.stone || 0) - dt) : 0;
-  f.claw = Math.max(0, (f.claw || 0) - dt); f.slowT = Math.max(0, (f.slowT || 0) - dt); f.hasteT = Math.max(0, (f.hasteT || 0) - dt); f.powT = Math.max(0, (f.powT || 0) - dt); f.defT = Math.max(0, (f.defT || 0) - dt); f.koOff = Math.max(0, (f.koOff || 0) - dt);
+  f.noHeal = Math.max(0, (f.noHeal || 0) - dt); f.claw = Math.max(0, (f.claw || 0) - dt); f.slowT = Math.max(0, (f.slowT || 0) - dt); f.hasteT = Math.max(0, (f.hasteT || 0) - dt); f.powT = Math.max(0, (f.powT || 0) - dt); f.defT = Math.max(0, (f.defT || 0) - dt); f.koOff = Math.max(0, (f.koOff || 0) - dt);
   if (f.claw > 0) { f.kept = false; if (!f.human) f.holding = false; }
   if (f.role === 'leo' && alive(f) && inEnemyArea(f)) { f.weak = 0; f.defDown = 0; f.slowT = 0; }
+  if (f.role === 'crim') crimTick(f, dt);
   if (f.markFx && !(f.state === 'lmark' && mine(f))) f.markFx.visible = false;
   if (f.role === 'haki' && f.state !== 'dead') hakiTick(f, dt);
   if (f.role === 'snake' && f.state !== 'skill2' && f.state !== 'sdash') f.lift = 0;
@@ -3917,6 +4274,44 @@ function updateFighter(f, dt) {
     f.el += dt; f.t -= dt;
     while (f.state === 'quake' && f.tick < f.ticks && f.el >= f.hitAt + f.tick * QUAKE_GAP) { quakePulse(f, f.tick); f.tick++; f.hit = true; }
     if (f.t <= 0 && f.state === 'quake') f.state = 'free';
+  } else if (f.state === 'attack' && f.role === 'crim') {
+    f.el += dt; f.t -= dt;
+    if (f.step === 0) {
+      if (f.el < 0.3) { vx = Math.sin(f.face) * 3; vz = Math.cos(f.face) * 3; }
+      if (f.shot === 0 && f.el >= f.hitAt) { crimCut(f, 0); f.shot = 1; f.hit = true; }
+      if (f.shot === 1 && f.el >= 0.76) { crimCut(f, 1); f.shot = 2; }
+    } else if (f.step === 1) {
+      if (f.el < f.hitAt + 0.05) { vx = Math.sin(f.face) * f.lunge; vz = Math.cos(f.face) * f.lunge; }
+      if (!f.hit && f.el >= f.hitAt) { f.hit = true; crimCut(f, 2); }
+    } else {
+      if (!f.hit && near(f) && (f.crk -= dt) <= 0) { f.crk = 0.05; hakiCrackle(f, 2, { at: hakiHand(f, -0.5, 0.4, 2.6), R: [0.3, 0.9], H: [-0.7, 0.7] }); }
+      if (!f.hit && f.el >= f.hitAt) { f.hit = true; crimVertical(f); }
+    }
+    if (f.t <= 0 && f.state === 'attack') { f.state = 'free'; if (!f.human && f.heavy) f.wait = srand(0.7, 1.4) * levelOf(f.team).wait; }
+  } else if (f.state === 'cs1') {
+    f.el += dt; f.t -= dt; f.inv = Math.max(f.inv, 0.15);
+    if (near(f) && f.el < f.hitAt + 0.1 && (f.crk -= dt) <= 0) { f.crk = 0.04; hakiCrackle(f, 3, { at: hakiHand(f, f.hit ? -0.8 : 0.8, 1.0, 0.9), R: [0.3, 1.0], H: [-0.5, 0.8] }); }
+    if (!f.hit && f.el >= f.hitAt) { f.hit = true; crimBlast(f); }
+    if (f.t <= 0 && f.state === 'cs1') f.state = 'free';
+  } else if (f.state === 'cs2') {
+    f.el += dt; f.t -= dt; f.inv = Math.max(f.inv, 0.15);
+    if (!f.hit && near(f) && (f.crk -= dt) <= 0) { f.crk = 0.03; hakiCrackle(f, 3, { at: hakiHand(f, -0.4, 0.5, 2.8), R: [0.4, 1.4], H: [-0.8, 0.8] }); }
+    if (!f.hit && f.el >= f.hitAt) { f.hit = true; crimThrust(f); }
+    if (f.t <= 0 && f.state === 'cs2') f.state = 'free';
+  } else if (f.state === 'cs3') {
+    f.el += dt; f.inv = Math.max(f.inv, 0.2);
+    const m = f.mark && alive(f.mark) ? f.mark : null;
+    if (!f.moved && f.el >= 0.18) {
+      f.moved = true;
+      flare(f.x, 1.5, f.z, 1.6, [0xffffff, 0xff3a4a, 0x8a1020]);
+      let tx, tz;
+      if (m) { const a = angTo(m, f); tx = m.x + Math.sin(a) * 2.0; tz = m.z + Math.cos(a) * 2.0; f.face = Math.atan2(m.x - tx, m.z - tz); }
+      else { tx = f.x + Math.sin(f.face) * 10; tz = f.z + Math.cos(f.face) * 10; }
+      f.x = tx; f.z = tz; constrain(f);
+      flare(f.x, 1.5, f.z, 1.8, [0xffffff, 0xff3a4a, 0x8a1020]);
+    }
+    if (!f.hit && f.el >= 0.42) { f.hit = true; crimCrack(f); }
+    if (f.el >= 0.95) f.state = 'free';
   } else if (f.state === 'attack' && f.role === 'leo') {
     f.el += dt; f.t -= dt;
     if (f.step === 0 && f.human && !f.atkHeld) f.kept = false;
@@ -4336,7 +4731,7 @@ function updateMeats(dt) {
     const m = meats[i];
     const f = F.find(o => alive(o) && dist(o, m) < o.r + 1);
     if (!f) continue;
-    const gain = Math.min(f.max - f.hp, Math.round(f.max * MEAT_HEAL));
+    const gain = f.noHeal > 0 ? 0 : Math.min(f.max - f.hp, Math.round(f.max * MEAT_HEAL));
     f.hp += gain;
     burst(m.x, 1.2, m.z, 0x63e68a, 20, 7);
     if (mine(f)) { floatText(f.x, 2.8, f.z, '+' + Math.ceil(gain), 'heal'); sfx.eat(); }
@@ -4413,6 +4808,10 @@ function think(f) {
     } else if (f.role === 'snake') {
       if (open && gap > 3 && gap < 12 && R() < 0.22 * eager) skill1(f);
       else if (open && gap > 9 && gap < SNAKE_S2_RANGE - 2 && R() < 0.18 * eager) skill2(f);
+    } else if (f.role === 'crim') {
+      if (f.combo > 0) { if (gap > 5 && gap < CRIM_CHASE - 3 && R() < 0.3 * eager) skill2(f); else if (open && gap > 3 && gap < CRIM_R1 - 3 && R() < 0.15 * eager) skill1(f); }
+      else if (open && gap > 3 && gap < CRIM_R1 - 3 && R() < 0.2 * eager) skill1(f);
+      else if (open && gap > 5 && gap < CRIM_R2 - 3 && R() < 0.17 * eager) skill2(f);
     } else if (f.role === 'haki') {
       if (open && gap > 3 && gap < HAKI_RANGE - 3 && R() < 0.2 * eager) skill1(f);
       else if (gap < 14 && R() < 0.15 * eager) skill2(f);
@@ -4568,10 +4967,11 @@ function captured(t, h, helpers = []) {
   h.stats.cap++; h.stats.score += 2000;
   if (h.role === 'gum' && h.form === 'snake') { mend(h, h.max * 0.3); h.s2 = Math.max(0, h.s2 - h.d.cd2 * 0.3); }
   if (h.role === 'leo') { mend(h, h.max * 0.3); const k2 = h.form === 'beast' ? 'b2' : 'g2', o2 = k2 === 'b2' ? 'g2' : 'b2'; h.s2 = Math.max(0, h.s2 - LEO_CD[k2] * 0.3); h.lc[o2] = Math.max(0, h.lc[o2] - LEO_CD[o2] * 0.3); }
+  if (h.role === 'crim') { mend(h, h.max * 0.3); empower(h, STORM_FULL, false); }
   if (h.role === 'haki') { mend(h, h.max * 0.3); h.s2 = Math.max(0, h.s2 - h.d.cd2 * 0.2); }
   if (h.role === 'flame') {
     const heal = Math.min(h.max - h.hp, h.max * 0.3);
-    h.hp += heal; h.s2 = Math.max(0, h.s2 - h.d.cd2 * 0.2);
+    h.hp += h.noHeal > 0 ? 0 : heal; h.s2 = Math.max(0, h.s2 - h.d.cd2 * 0.2);
     if (mine(h) && heal > 0) floatText(h.x, 2.8, h.z, '+' + Math.round(heal), 'heal');
   }
   helpers.forEach(f => f.stats.score += 800);
@@ -4936,12 +5336,17 @@ function stampBtnEl(i) {
   if (STAMPS[i][1]) b.appendChild(document.createTextNode(STAMPS[i][1]));
   return b;
 }
+// react the instant a finger lands, so a tap still works while another finger is on the stick or a skill button
+function tapNow(el, fn) {
+  el.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); fn(); });
+  el.addEventListener('click', e => { if (e.detail === 0) fn(); });   // keyboard
+}
 function drawStampTray() {
   const tray = $('stamps'); tray.textContent = '';
   for (let k = 0; k < 8; k++) {
     if (k >= myStamps.length) { tray.appendChild(document.createElement('button')); continue; }
     const i = myStamps[k], b = stampBtnEl(i);
-    b.addEventListener('click', () => { if (link) link.send({ t: 'stamp', i }); tray.hidden = true; });
+    tapNow(b, () => { if (link) link.send({ t: 'stamp', i }); tray.hidden = true; });
     tray.appendChild(b);
   }
 }
@@ -4963,7 +5368,7 @@ function drawStampPick() {
 $('stampCount').textContent = myStamps.length;
 drawStampPick(); drawStampTray();
 $('stampPickBtn').addEventListener('click', () => { $('stampPick').hidden = !$('stampPick').hidden; });
-$('stampBtn').addEventListener('click', e => { e.currentTarget.blur(); $('stamps').hidden = !$('stamps').hidden; });
+tapNow($("stampBtn"), () => { $('stamps').hidden = !$('stamps').hidden; });
 function showStamp(seat, i) {
   const f = F[seat];
   if (!f || !STAMPS[i] || !(inMatch() || state === 'ending')) return;
@@ -5053,6 +5458,8 @@ const SKILLS = {
   quake: { s1: ['鬨の轟', 'cross'], s2: ['潮壁の陣（盾）', 'counter'] },
   snake: { s1: ['ひれ伏しなさい', 'cross'], s2: ['恋煩いの吐息', 'star'] },
   haki: { s1: ['覇王の咆哮', 'cross'], s2: ['天裂き（長押し）', 'flurry'] },
+  crim: { s1: ['緋断ち', 'slash'], s2: ['鷲獅子の一閃', 'thrust'] },
+  'crim:combo': { s1: ['緋断ち', 'slash'], s2: ['緋走り（コンボ）', 'cross'] },
   leo: { s1: ['嵐脚（長押し）', 'kick'], s2: ['剃刀', 'zig'] },
   'leo:getter': { s1: ['嵐脚（長押し）', 'kick'], s2: ['剃刀', 'zig'] },
   'leo:beast': { s1: ['手銃', 'claw'], s2: ['六王銃', 'roar'] },
@@ -5127,12 +5534,14 @@ function updateEffects(dt) {
   }
 }
 function animate(f, dt) {
-  f.root.visible = f.state !== 'dead' && !(f.state === 'lkick' && f.el >= 0.1 && f.el < 0.22);
+  f.root.visible = f.state !== 'dead' && !(f.state === 'lkick' && f.el >= 0.1 && f.el < 0.22) && !(f.state === 'cs3' && f.el >= 0.05 && f.el < 0.2);
   if (!f.root.visible) return;
   f.root.position.set(f.x, 0, f.z);
+  noHealFx(f);
   if (f.role === 'oni' && f.state === 'ranbu') f.model.rotation.y = f.face + f.el * RANBU_SPIN;
   else if (f.role === 'snake' && f.state === 'skill1' && f.el >= f.hitAt) f.model.rotation.y = f.face + (f.el - f.hitAt) / SNAKE_S1.gap * TAU;
   else if (f.role === 'haki' && f.yawOff && (f.state === 'attack' || f.state === 'skill1')) f.model.rotation.y = f.face + f.yawOff;
+  else if (f.role === 'crim' && f.yawOff && (f.state === 'attack' || f.state === 'cs1')) f.model.rotation.y = f.face + f.yawOff;
   else f.model.rotation.y += angDiff(f.face, f.model.rotation.y) * Math.min(1, dt * 20);
   f.walk = f.moving ? f.walk + dt * 13 : f.walk * 0.8;
   const s = Math.sin(f.walk), kneel = f.state === 'cap';
@@ -5197,6 +5606,16 @@ function animate(f, dt) {
     else if (st === 'bblast') { tilt = -0.15; y = -0.15; f.legs[0].rotation.x = -0.5; f.legs[1].rotation.x = 0.5; }
     y += f.lift || 0;
   }
+  if (f.role === 'crim') {
+    if (f.state === 'cs1') { y = -0.4; tilt = f.hit ? 0.45 : -0.1; f.legs[0].rotation.x = f.hit ? -0.95 : 0.8; f.legs[1].rotation.x = f.hit ? 0.5 : -0.3; }
+    else if (f.state === 'cs2') { y = f.hit ? -0.2 : 0; tilt = f.hit ? 0.5 : -0.12; f.legs[0].rotation.x = f.hit ? -0.9 : 0.1; f.legs[1].rotation.x = f.hit ? 0.5 : -0.1; }
+    else if (f.state === 'cs3') { y = -0.55; tilt = 0.35; f.legs[0].rotation.x = -0.8; f.legs[1].rotation.x = 0.5; }
+    else if (f.state === 'attack') {
+      if (f.step === 1 && f.el < f.hitAt + 0.15) { tilt = 0.25; f.legs[1].rotation.x = -0.7; f.legs[0].rotation.x = 0.4; }
+      else if (f.step === 0 && f.el < 0.3) { tilt = 0.2; f.legs[0].rotation.x = -0.6; f.legs[1].rotation.x = 0.4; }
+      else if (f.step === 2) { tilt = f.el < f.hitAt ? -0.15 : 0.35; f.legs[0].rotation.x = f.el < f.hitAt ? 0.2 : -0.7; f.legs[1].rotation.x = f.el < f.hitAt ? -0.1 : 0.4; }
+    }
+  }
   if (f.role === 'haki' && f.state === 'aura') { y = -0.12; tilt = 0.75; f.legs[0].rotation.x = -0.9 + s * 0.5; f.legs[1].rotation.x = 0.8 - s * 0.5; }
   if (f.role === 'haki' && f.state === 'skill1') { y = f.hit ? -0.25 : -0.12; tilt = f.hit ? 0.5 : -0.18; f.legs[0].rotation.x = f.hit ? -0.95 : 0.75; f.legs[1].rotation.x = f.hit ? 0.5 : -0.25; }
   if (f.role === 'haki' && f.state === 'attack' && f.el < f.hitAt + 0.1) { tilt = 0.25; f.legs[f.step === 1 ? 1 : 0].rotation.x = -0.7; f.legs[f.step === 1 ? 0 : 1].rotation.x = 0.4; }
@@ -5239,6 +5658,7 @@ function animate(f, dt) {
   else if (f.role === 'snake' && !swap && f.state !== 'faint' && f.state !== 'spent') snakePose(f);
   else if (f.role === 'leo' && !swap && f.state !== 'faint' && f.state !== 'spent') leoPose(f);
   else if (f.role === 'haki' && !swap && f.state !== 'faint' && f.state !== 'spent') hakiPose(f, dt, s);
+  else if (f.role === 'crim' && !swap && f.state !== 'faint' && f.state !== 'spent') crimPose(f, dt, s);
   else if (f.role === 'quake' && (f.state === 'quake' || f.state === 'attack')) quakePose(f);
   else if (f.role === 'storm' && f.state === 'skill1') f.arm.rotation.set(0, f.hit ? 1.9 - clamp((f.el - f.slashAt) / 0.18, 0, 1) * 3.8 : 1.9, 0);   // left to right
   else if (f.state === 'gather') { f.arm.rotation.set(-0.3, -0.12, 0); f.arm.position.z = -0.4; }
@@ -5463,9 +5883,10 @@ function animateGale(f, dt) {
         jag(arc, [Math.sin(a) * 0.55, y, Math.cos(a) * 0.55], [Math.sin(a + rand(-0.6, 0.6)) * out, y + rand(-0.3, 1.2), Math.cos(a + rand(-0.6, 0.6)) * out], 0.38, 0.12);
       }
     }
-    if (Math.random() < dt * 12) burst(f.x + rand(-1, 1), rand(0.2, 2.2), f.z + rand(-1, 1), Math.random() < 0.6 ? 0x2fd69c : 0xeafff6, 1, 2.2);
+    if (Math.random() < dt * 12) burst(f.x + rand(-1, 1), rand(0.2, 2.2), f.z + rand(-1, 1), Math.random() < 0.6 ? (w.red ? 0xff2a3a : 0x2fd69c) : (w.red ? 0x2a0710 : 0xeafff6), 1, 2.2);
   }
   w.pulse = Math.max(0, w.pulse - dt);
+  if (!w.orb) return;
   w.orb.visible = charging;
   if (!charging) return;
   // the ball at the point of the blade grows with the charge, drawing in streaks and hoops
@@ -5582,9 +6003,15 @@ function drawHud() {
     scaleX(gb.firstElementChild, tb[team].g);
     if (gb.classList.contains('boost') !== (tb[team].t > 0)) gb.classList.toggle('boost', tb[team].t > 0);
   }
+  const crimOn = [0, 1].map(k => F.some(q => q.role === 'crim' && alive(q) && q.team === k));
   for (const f of F) {
     const face = f.faceEl, dead = f.state === 'dead', ratio = clamp(f.hp / f.max, 0, 1);
     face.classList.toggle('dead', dead);
+    { // the "can be knocked out" mark: three orange triangles pointing at the body centre
+      const mark = P.role === 'crim' && alive(P) && f.team !== P.team && !dead && f.hp > 0 && f.hp <= f.max * 0.3;
+      if (mark && !f.koMark) { const e = document.createElement('div'); e.className = 'koMark'; e.hidden = true; e.innerHTML = '<i></i><i></i><i></i>'; $('world').appendChild(e); f.koMark = e; }
+      if (f.koMark) { const ks = mark ? toScreen(f.x, 1.5, f.z) : null; hide(f.koMark, !ks); if (ks) f.koMark.style.transform = `translate(${ks[0].toFixed(1)}px,${ks[1].toFixed(1)}px)`; }
+    }
     const tab = face.querySelector('.tbTab'), on = tb[f.team].t > 0;
     if (tab) {
       hide(tab, !on);
@@ -5604,8 +6031,8 @@ function drawHud() {
     hide(f.plate, !sp);
     if (sp) { f.plate.style.transform = `translate(${sp[0].toFixed(1)}px,${sp[1].toFixed(1)}px)`; scaleX(f.plate.querySelector('i'), ratio); }
     const talk = f.stamp && f.stamp.until > performance.now() ? f.stamp.text : '';
-    let bubble = f.plate.querySelector('.talk');
-    if (!bubble) { bubble = document.createElement('q'); bubble.className = 'talk'; f.plate.appendChild(bubble); }
+    let bubble = face.querySelector('.talk');
+    if (!bubble) { bubble = document.createElement('q'); bubble.className = 'talk'; face.appendChild(bubble); }
     text(bubble, talk); hide(bubble, !talk);
   }
   for (const w of walls) {
@@ -5657,6 +6084,14 @@ function drawHud() {
   if (P.wardT > 0) chips.push(`<span style="--c:#2456a8">防御+${SURGE * 100}% ${Math.ceil(P.wardT)}</span>`);
   if (P.surge > 0) chips.push(`<span style="--c:#b8431c">攻撃+50% ${Math.ceil(P.surge)}</span>`);
   if (P.weak > 0) chips.push(`<span style="--c:#5a5f6e">攻撃-30% ${Math.ceil(P.weak)}</span>`);
+  if (P.noHeal > 0) chips.push(`<span style="--c:#6b3fa0">回復不能 ${Math.ceil(P.noHeal)}</span>`);
+  if (P.role === 'crim' && alive(P)) {
+    chips.push('<span style="--c:#8c1a2a">気絶無効</span>');
+    if (P.combo > 0) chips.push(`<span style="--c:#b8431c">緋走り 残り${Math.ceil(P.combo)}秒</span>`);
+    if (stormOn(P)) chips.push('<span style="--c:#8c1a2a">赤髪の覇気状態・耐える・パラメーター減少無効</span>');
+    if (capturingState(P)) chips.push('<span style="--c:#8c1a2a">奪取中 被ダメ-30%・よろけなし</span>');
+    if (inEnemyArea(P)) chips.push('<span style="--c:#4a5578">敵エリア 与ダメ+30%・被ダメ-30%</span>');
+  }
   if (P.role === 'haki' && alive(P)) {
     chips.push('<span style="--c:#8c1a2a">気絶無効</span>');
     if (P.state === 'aura') chips.push(`<span style="--c:#8c1a2a">被ダメ-70%・軽減分 ${Math.round(P.saved)}</span>`);
@@ -5709,7 +6144,8 @@ function drawHud() {
   put($('pCap'), 'd', blocked, (e, v) => e.setAttribute('aria-disabled', v));
   put($('capLabel'), 'l', capturing ? '奪取中' : !blocked ? '奪取' : enemyStops ? '敵がいる' : mateHolds ? '味方が奪取中' : '火柱', (e, v) => e.innerHTML = v + '<span class="key"> F</span>');
   const counter = capturing && P.role === 'flame';
-  const set = SKILLS[P.role === 'gum' || P.role === 'leo' ? P.role + ':' + P.form : P.role] || SKILLS.basic;
+  const set = SKILLS[P.role === 'crim' ? (P.combo > 0 ? 'crim:combo' : 'crim') : P.role === 'gum' || P.role === 'leo' ? P.role + ':' + P.form : P.role] || SKILLS.basic;
+  { const cb = P.role === 'crim' && P.combo > 0 && alive(P); $('pS2').classList.toggle('combo', cb); css($('pS2'), '--cb', cb ? +(P.combo / CRIM_COMBO).toFixed(3) : 0); }
   setSkillButton('pS2', 'L', counter ? set.counter : set.s2);
   $('pS2').classList.toggle('counter', counter);
   ['pAtk', 'pS1'].forEach(id => $(id).classList.toggle('off', capturing || stuck));
